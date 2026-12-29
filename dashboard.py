@@ -546,61 +546,101 @@ def render_pity_section(df: pd.DataFrame, cfg: GameConfig):
             render_pity_cards(df[df["account"] == acc], cfg)
 
 
-def render_executive_summary(df: pd.DataFrame, cfg: GameConfig, stats: dict, single_account: bool, pity_history: pd.DataFrame | None = None):
-    items = []
-    start, end = df["datetime"].min().strftime("%b %Y"), df["datetime"].max().strftime("%b %Y")
-    overall = f"<b>Period:</b> {start} – {end} · 5★ rate {stats['rate_5']:.2f}% ({stats['n5']} of {stats['total']:,} {plural_lc(cfg.pull_word)})"
-    if stats["avg_pity_5"] is not None:
-        overall += f" · avg 5★ pity {stats['avg_pity_5']:.1f}"
-    items.append(overall + ".")
-
+def _summary_facts(df: pd.DataFrame, cfg: GameConfig, history: pd.DataFrame) -> dict:
+    """Headline numbers of ONE account; `history` is its unfiltered-by-date data (current pity)."""
     five = df[df["is_5star"]]
-    if stats["wins"] + stats["losses"] > 0:
-        g5 = int((five["win_50_50"] == "Guaranteed").sum())
-        exp = f" vs {stats['expected']:.0f}% expected" if stats["expected"] is not None else ""
-        items.append(
-            f"<b>5★ rate-up:</b> won {stats['wins']}, lost {stats['losses']} "
-            f"({stats['win_rate']:.0f}% win rate{exp}); {g5} more came from guarantees."
-        )
-
-    eff = (df[df["is_5star"] & df["pity"].notna()].groupby("banner_type", observed=True)
-           .agg(five=("pity", "size"), ppf=("pity", "mean")))
-    eff = eff[eff["five"] >= MIN_5STAR_COMPARE]
-    if len(eff) >= 2:
-        ppf = eff["ppf"]
-        best, worst = ppf.idxmin(), ppf.idxmax()
-        if best != worst:
-            items.append(
-                f"<b>Banner efficiency:</b> {best} is the most efficient ({ppf[best]:.1f} {plural_lc(cfg.pull_word)} per 5★), "
-                f"{worst} the least ({ppf[worst]:.1f}); banners with fewer than {MIN_5STAR_COMPARE} 5★ are not compared."
-            )
-
-    monthly = df.groupby("year_month").size()
-    items.append(
-        f"<b>Activity:</b> busiest month was {monthly.idxmax()} ({monthly.max():,} {plural_lc(cfg.pull_word)}); "
-        f"latest {cfg.pull_word.lower()} on {df['datetime'].max():%Y-%m-%d}."
-    )
-
-    pity_source = df if pity_history is None else pity_history
-    for acc in account_order(df):
-        acc_df = pity_source[pity_source["account"] == acc]
-        parts = []
-        for banner, short in cfg.summary_banners:
-            pity = current_pity(acc_df, banner, 5)
-            if pity is None:
-                continue
+    eff = five[five["pity"].notna()].groupby("banner_type", observed=True)["pity"].agg(["size", "mean"])
+    eff = eff[eff["size"] >= MIN_5STAR_COMPARE]["mean"]
+    pity = {}
+    for banner, short in cfg.summary_banners:
+        value = current_pity(history, banner, 5)
+        if value is not None:
             hard, soft = cfg.hard_pity[banner], cfg.soft_pity.get(banner)
-            state = ""
-            if soft:
-                state = " (in soft pity)" if pity >= soft else f" ({soft - pity} to soft pity)"
-            parts.append(f"{short} <b>{pity}/{hard}</b>{state}")
-        if parts:
-            label = "Current 5★ pity" if single_account else f"Current 5★ pity · {html.escape(str(acc))}"
-            items.append(f"<b>{label}:</b> " + " · ".join(parts) + ".")
+            state = "" if not soft else " (in soft pity)" if value >= soft else f" ({soft - value} to soft pity)"
+            pity[short] = (value, hard, state)
+    monthly = df.groupby("year_month").size()
+    return {
+        "stats": build_summary_stats(df, cfg),
+        "start": df["datetime"].min(), "end": df["datetime"].max(),
+        "guaranteed": int((five["win_50_50"] == "Guaranteed").sum()),
+        "eff": eff, "month": monthly.idxmax(), "month_n": int(monthly.max()), "pity": pity,
+    }
 
-    body = "".join(f"<li>{item}</li>" for item in items)
-    with st.expander("Executive Summary", expanded=True):
-        html_md(f'<ul class="summary-list">{body}</ul>')
+
+def _single_summary(f: dict, cfg: GameConfig) -> str:
+    st_, w = f["stats"], plural_lc(cfg.pull_word)
+    text = (f"<b>Period:</b> {f['start']:%b %Y} – {f['end']:%b %Y} · 5★ rate {st_['rate_5']:.2f}% "
+            f"({st_['n5']} of {st_['total']:,} {w})")
+    if st_["avg_pity_5"] is not None:
+        text += f" · avg 5★ pity {st_['avg_pity_5']:.1f}"
+    items = [text + "."]
+    if st_["wins"] + st_["losses"] > 0:
+        exp = f" vs {st_['expected']:.0f}% expected" if st_["expected"] is not None else ""
+        items.append(f"<b>5★ rate-up:</b> won {st_['wins']}, lost {st_['losses']} "
+                     f"({st_['win_rate']:.0f}% win rate{exp}); {f['guaranteed']} more came from guarantees.")
+    eff = f["eff"]
+    if len(eff) >= 2 and eff.idxmin() != eff.idxmax():
+        items.append(f"<b>Banner efficiency:</b> {eff.idxmin()} is the most efficient ({eff.min():.1f} {w} per 5★), "
+                     f"{eff.idxmax()} the least ({eff.max():.1f}); banners with fewer than {MIN_5STAR_COMPARE} 5★ are not compared.")
+    items.append(f"<b>Activity:</b> busiest month was {f['month']} ({f['month_n']:,} {w}); "
+                 f"latest {cfg.pull_word.lower()} on {f['end']:%Y-%m-%d}.")
+    if f["pity"]:
+        items.append("<b>Current 5★ pity:</b> "
+                     + " · ".join(f"{k} <b>{v}/{h}</b>{t}" for k, (v, h, t) in f["pity"].items()) + ".")
+    return '<ul class="summary-list">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+def _comparison_summary(facts: dict, cfg: GameConfig) -> str:
+    """One column per account; the best value of a comparable row is highlighted."""
+    accounts = list(facts)
+    rows = []
+
+    def row(label, texts, values=None, best=None):
+        marks = set()
+        known = [v for v in (values or []) if v is not None]
+        if best and len(known) > 1 and len(set(known)) > 1:
+            marks = {i for i, v in enumerate(values) if v == best(known)}
+        cells = "".join(
+            f'<td style="text-align:right; padding:0.35rem 0.6rem;'
+            f'{" color:#f0c24b; font-weight:750;" if i in marks else ""}">{t}</td>' for i, t in enumerate(texts))
+        rows.append(f'<tr style="border-top:1px solid #24364d;"><td style="padding:0.35rem 0.6rem;">{label}</td>{cells}</tr>')
+
+    all_ = [facts[a] for a in accounts]
+    stats = [f["stats"] for f in all_]
+    row(f"Total {plural_lc(cfg.pull_word)}", [f"{x['total']:,}" for x in stats])
+    row("5★ obtained", [f"{x['n5']:,}" for x in stats])
+    row("5★ rate", [f"{x['rate_5']:.2f}%" for x in stats], [round(x["rate_5"], 2) for x in stats], max)
+    pity = [None if x["avg_pity_5"] is None else round(x["avg_pity_5"], 1) for x in stats]
+    row("Avg 5★ pity (lower is better)", ["–" if v is None else f"{v:.1f}" for v in pity], pity, min)
+    decided = [x["wins"] + x["losses"] > 0 for x in stats]
+    rate = [round(x["win_rate"]) if d else None for x, d in zip(stats, decided)]
+    row("5★ rate-up win rate", [f"{x['win_rate']:.0f}% ({x['wins']}W / {x['losses']}L)" if d else "–"
+                                for x, d in zip(stats, decided)], rate, max)
+    row("5★ from guarantees", [str(f["guaranteed"]) for f in all_])
+    row("Most efficient banner", [f"{f['eff'].idxmin()} ({f['eff'].min():.1f})" if len(f["eff"]) else "–" for f in all_])
+    row("Busiest month", [f"{f['month']} ({f['month_n']:,})" for f in all_])
+    row(f"Latest {cfg.pull_word.lower()}", [f"{f['end']:%Y-%m-%d}" for f in all_])
+    for _, short in cfg.summary_banners:
+        if any(short in f["pity"] for f in all_):
+            row(f"Current 5★ pity · {short}",
+                [f"{f['pity'][short][0]}/{f['pity'][short][1]}" if short in f["pity"] else "–" for f in all_])
+
+    head = "".join(f'<th style="text-align:right; padding:0.35rem 0.6rem;">{html.escape(str(a))}</th>' for a in accounts)
+    return ('<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.85rem;">'
+            f'<tr><th style="text-align:left; padding:0.35rem 0.6rem;">Metric</th>{head}</tr>{"".join(rows)}</table></div>')
+
+
+def render_executive_summary(df: pd.DataFrame, cfg: GameConfig, pity_history: pd.DataFrame | None = None):
+    """Bullet summary for one account, side-by-side comparison for several."""
+    history = df if pity_history is None else pity_history
+    accounts = account_order(df)
+    facts = {a: _summary_facts(df[df["account"] == a], cfg, history[history["account"] == a]) for a in accounts}
+    title = "Executive Summary" if len(accounts) == 1 else f"Executive Summary · Comparison of {len(accounts)} accounts"
+    with st.expander(title, expanded=True):
+        if len(accounts) == 1:
+            html_md(_single_summary(facts[accounts[0]], cfg))
+        else:
+            html_md(_comparison_summary(facts, cfg))
 
 
 # ============================================================================
@@ -642,33 +682,48 @@ def insight_total_pull(df, cfg, k):
     summary["pct_5star"] = (summary["pull_5star"] / summary["total_pull"] * 100).round(2)
     summary["pct_4star"] = (summary["pull_4star"] / summary["total_pull"] * 100).round(2)
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([1, 2])
+    total = int(summary["total_pull"].sum())
     with col1:
-        # 100% stacked: compares rarity mix without the largest account flattening the others.
-        ranked = summary.sort_values("total_pull", ascending=False)
-        labels = [f"{a}<br>{int(t):,} {plural_lc(w)}" for a, t in zip(ranked["account"], ranked["total_pull"])]
-        fig = go.Figure()
-        for r in (3, 4, 5):
-            share = ranked[f"pull_{r}star"] / ranked["total_pull"] * 100
-            fig.add_trace(go.Bar(
-                y=labels, x=share, orientation="h", name=f"{r}★", marker_color=RARITY_COLORS[r],
-                customdata=ranked[f"pull_{r}star"],
-                hovertemplate=f"{r}★: %{{x:.2f}}% (%{{customdata:,}} {plural_lc(w)})<extra></extra>",
-            ))
-        apply_layout(fig, f"{w} Rarity Mix per Account (100%)", "Share of total (%)", None,
-                     barmode="stack", legend=True, height=380)
-        fig.update_xaxes(range=[0, 100])
-        fig.update_yaxes(autorange="reversed")
+        counts = [int(summary[f"pull_{r}star"].sum()) for r in (5, 4, 3)]
+        fig = go.Figure(go.Pie(
+            labels=[f"{r}★  {c:,} ({c / total * 100:.2f}%)" for r, c in zip((5, 4, 3), counts)], values=counts,
+            hole=0.68, sort=False, direction="clockwise", textinfo="none",
+            marker=dict(colors=[RARITY_COLORS[r] for r in (5, 4, 3)]),
+            hovertemplate="%{label}<extra></extra>"))
+        apply_layout(fig, "Rarity Share", height=420, legend=True)
+        fig.update_layout(legend=dict(orientation="h", y=-0.05, x=0.5, xanchor="center", yanchor="top"),
+                          margin=dict(b=90))
+        fig.add_annotation(text=f"<b style='font-size:26px'>{total:,}</b><br>{plural_lc(w)}",
+                           x=0.5, y=0.5, xref="paper", yref="paper", showarrow=False)
         show(fig, k, "total_pull")
-        top = summary.sort_values("total_pull", ascending=False).iloc[0]
-        if len(summary) > 1:
-            chart_note(f"<b>{html.escape(str(top['account']))}</b> has the most {plural_lc(w)} ({int(top['total_pull']):,}). "
-                       f"5★ share ranges from {summary['pct_5star'].min():.2f}% to {summary['pct_5star'].max():.2f}%.")
-        else:
-            chart_note(f"{int(top['total_pull']):,} {plural_lc(w)}: {int(top['pull_5star'])} five-star ({top['pct_5star']:.2f}%), "
-                       f"{int(top['pull_4star'])} four-star, {int(top['pull_3star'])} three-star.")
-
     with col2:
+        fig = go.Figure()
+        palette = ["#5b8fd6", "#6bbf7a", "#d96c8a", "#55c2b2", "#e08a4f"]
+        for i, acc in enumerate(account_order(df)):
+            d = df[df["account"] == acc].sort_values("datetime", kind="stable")
+            d = d.assign(total=range(1, len(d) + 1))
+            fig.add_trace(go.Scatter(
+                x=d["datetime"], y=d["total"], mode="lines", name=str(acc), line=dict(color=palette[i % 5], width=2.5),
+                fill="tozeroy" if df["account"].nunique() == 1 else None,
+                fillcolor="rgba(91,143,214,0.10)",
+                hovertemplate=f"%{{x|%d %b %Y}}: %{{y:,}} {plural_lc(w)}<extra></extra>"))
+            five = d[d["is_5star"]]
+            fig.add_trace(go.Scatter(
+                x=five["datetime"], y=five["total"], mode="markers", name="5★ obtained", legendgroup="five",
+                showlegend=i == 0, marker=dict(color=RARITY_COLORS[5], size=8, line=dict(color="white", width=1)),
+                customdata=five["item_name"], hovertemplate="%{customdata} · %{x|%d %b %Y}<extra></extra>"))
+        apply_layout(fig, f"Account Progress: cumulative {plural_lc(w)}", None, None, height=420, legend=True)
+        show(fig, k, "total_progress")
+    top = summary.sort_values("total_pull", ascending=False).iloc[0]
+    if len(summary) > 1:
+        chart_note(f"<b>{html.escape(str(top['account']))}</b> has the most {plural_lc(w)} ({int(top['total_pull']):,}). "
+                   f"5★ share ranges from {summary['pct_5star'].min():.2f}% to {summary['pct_5star'].max():.2f}%.")
+    else:
+        chart_note(f"{int(top['total_pull']):,} {plural_lc(w)}: {int(top['pull_5star'])} five-star ({top['pct_5star']:.2f}%), "
+                   f"{int(top['pull_4star'])} four-star, {int(top['pull_3star'])} three-star.")
+
+    with st.container():
         if summary["adventure_rank"].notna().any():
             _account_card("Account Progress", summary.sort_values("adventure_rank", ascending=False), lambda r: [
                 ("Adventure Rank", _lvl(r["adventure_rank"]), " gx-gold"),
@@ -1301,6 +1356,8 @@ def insight_banner_performance(df, cfg, k):
     # expected = mean of the per-pull expected chance (banner + date), so a banner that spans eras is judged fairly
     base_pct = _with_era(dec, cfg).groupby("banner_type")["expected_rateup"].mean().rename("baseline_pct")
     perf = perf.merge(base_pct, on="banner_type", how="left")
+    order = order_banners(cfg, perf["banner_type"])
+    perf = perf.set_index("banner_type").loc[order].reset_index()
     colors = [banner_color(cfg, b) for b in perf["banner_type"]]
 
     def hbar(x, title, text, xtitle):
@@ -1336,27 +1393,19 @@ def insight_banner_performance(df, cfg, k):
         else:
             chart_note(f"Mean pity of the 5★ obtained (unfinished streak excluded). Marker = expected pulls per 5★. Ranking needs at least {MIN_5STAR_COMPARE} 5★ on two banners.")
     with col3:
-        wr5 = _winrate_rows(df, cfg, five_only=True)
-        if wr5.empty:
+        rate = perf["win_rate_5star_pct"]
+        if rate.isna().all():
             st.info("No decisive 5★ rate-up outcomes in the current selection.")
         else:
-            ylab = [lab.replace("<br>5★", "").replace(" · ", "<br>") for lab in wr5["label"]]
-            fig = go.Figure(go.Bar(y=ylab, x=wr5["win_rate"], orientation="h",
-                                   marker_color=[banner_color(cfg, b) for b in wr5["banner_type"]],
-                                   marker_opacity=[0.4 if n < LOW_SAMPLE else 1 for n in wr5["n"]],
-                                   text=[f"{v:.0f}% (n={int(n)})" for v, n in zip(wr5["win_rate"], wr5["n"])],
-                                   textposition="outside"))
-            apply_layout(fig, "5★ Rate-up Win Rate", "Win rate (%)", None, height=340)
-            fig.update_yaxes(autorange="reversed")
-            base = wr5.dropna(subset=["baseline"])
-            if len(base):
-                fig.add_trace(tick_marker("Expected rate-up chance",
-                                          y=[ylab[i] for i in base.index], x=base["baseline"]))
-            fig.update_xaxes(range=[0, 125])
+            fig = hbar(rate.fillna(0), "5★ Rate-up Win Rate",
+                       [f"{v:.0f}% (n={int(n)})" if pd.notna(v) else "N/A" for v, n in zip(rate, perf["n"])],
+                       "Win rate (%)")
+            base = perf.dropna(subset=["baseline_pct"])
+            fig.add_trace(tick_marker("Expected rate-up chance", y=base["banner_type"], x=base["baseline_pct"]))
+            fig.update_xaxes(range=[0, 125], tickvals=[0, 25, 50, 75, 100])
             fig.update_layout(showlegend=False)
             show(fig, k, "banner_wr")
-            chart_note(f"Marker = expected 5★ rate-up chance. {_era_note(wr5)}"
-                       "Banners without a rate-up mechanic (Standard, Beginners) are not shown.")
+            chart_note("Marker = expected 5★ rate-up chance (average over the pulls).")
     data_details(perf)
 
 
@@ -1563,7 +1612,6 @@ def render_game(cfg: GameConfig, path: Path):
         st.warning("No pulls match the current filters. Adjust the account, banners or date range.")
         return
 
-    single = display_df["account"].nunique() == 1
     stats = build_summary_stats(display_df, cfg)
     render_hero(
         cfg,
@@ -1583,7 +1631,7 @@ def render_game(cfg: GameConfig, path: Path):
     # Full available history for selected accounts and banners; date filter is
     # deliberately excluded for current pity and hazard-rate exposure.
     pity_history = filter_banners(scope_df, banner_filter)
-    render_executive_summary(display_df, cfg, stats, single, pity_history)
+    render_executive_summary(display_df, cfg, pity_history)
 
     block_label("Detailed Analysis")
     st.caption("Choose an analysis group, then open a tab to view its charts and data details.")

@@ -290,10 +290,10 @@ def insight_timeline(df, outdir, ctx):
     ticks = list(range(0, len(pivot), step))
     ax.set_xticks(ticks)
     ax.set_xticklabels([pd.Period(pivot.index[i], "M").strftime("%b '%y") for i in ticks], rotation=45, ha="right")
-    ax.set_ylabel(f"{cfg.pull_word}s per month")
+    ax.set_ylabel(f"{plural(cfg.pull_word)} per month")
     ax.set_ylim(0, bottom.max() * 1.12)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
-    ax.set_title(f"Monthly {cfg.pull_word}s by Banner")
+    ax.set_title(f"Monthly {plural(cfg.pull_word)} by Banner")
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
 
     finish(fig, outdir / "02_timeline.png", ctx, f"{cfg.pull_word} Timeline")
@@ -538,7 +538,7 @@ def insight_banner_performance(df, outdir, ctx):
     ax.set_yticks(y)
     ax.set_yticklabels(banners)
     ax.invert_yaxis()
-    ax.set_title(f"Total {cfg.pull_word}s")
+    ax.set_title(f"Total {plural(cfg.pull_word)}")
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     vgrid(ax)
 
