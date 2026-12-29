@@ -42,6 +42,7 @@ import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from matplotlib.patches import Wedge
 from matplotlib.patches import Patch
 
 if __package__:  # imported as part of the package (dashboard.py, python -m pipeline) ...
@@ -525,57 +526,50 @@ def insight_banner_performance(df, outdir, ctx):
     perf = perf.sort_values("_o").drop(columns="_o").reset_index(drop=True)
     save_csv(perf, outdir / "06_banner_performance.csv")
 
-    banners = perf["banner_type"].tolist()
-    colors = [cfg.banner_colors.get(b, "#999999") for b in banners]
-    y = np.arange(len(perf))
+    totals = dict(zip(perf["banner_type"], perf["total_pull"]))
+    panels = [
+        ("pull_per_5star", "expected_pull_per_5star", "pull_5star", "Avg pity per 5\u2605  (lower = better)", True, "{:.1f}"),
+        ("win_rate_5star_pct", "baseline_5star_pct", "n_decisive", "5\u2605 Rate-up Win Rate  (higher = better)", False, "{:.0f}%"),
+    ]
+    decided = perf["banner_type"].map(dec.groupby("banner_type").size())
+    data = perf.assign(n_decisive=decided)
+    tables = [data.dropna(subset=[actual, expected]) for actual, expected, *_ in panels]
+    n_rows = max(1, *(len(t) for t in tables))
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 0.62 * len(perf) + 2.8), sharey=True)
-
-    ax = axes[0]
-    bars = ax.barh(y, perf["total_pull"], 0.62, color=colors)
-    label_h(ax, bars, perf["total_pull"])
-    ax.set_xlim(0, perf["total_pull"].max() * 1.18)
-    ax.set_yticks(y)
-    ax.set_yticklabels(banners)
-    ax.invert_yaxis()
-    ax.set_title(f"Total {plural(cfg.pull_word)}")
-    ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
-    vgrid(ax)
-
-    ax = axes[1]
-    vals = perf["pull_per_5star"]
-    bars = ax.barh(y, vals.fillna(0), 0.62, color=colors)
-    for yi, v, n5, exp in zip(y, vals, perf["pull_5star"], perf["expected_pull_per_5star"]):
-        if pd.isna(v):
-            ax.text(1, yi, "N/A", va="center", fontsize=8.5, color=MUTED)
-        else:
-            ax.annotate(f"{v:.1f} (n={int(n5)})", (v, yi), xytext=(4, 0), textcoords="offset points", va="center", fontsize=8.5)
-        if pd.notna(exp):
-            ax.plot([exp, exp], [yi - 0.42, yi + 0.42], color=INK, linewidth=2)
-    vmax = np.nanmax([vals.max(), perf["expected_pull_per_5star"].max()])  # NaN when no banner has a 5* or a rate
-    ax.set_xlim(0, 1 if pd.isna(vmax) else max(vmax * 1.3, 1))
-    ax.set_title("Avg pity per 5\u2605  (lower = better)")
-    ax.legend(handles=[Line2D([0], [0], color=INK, linewidth=2, label="Expected (1 \u00f7 consolidated rate)")],
-              loc="lower right", fontsize=8, frameon=False)
-    vgrid(ax)
-
-    ax = axes[2]
-    vals = perf["win_rate_5star_pct"]
-    ax.barh(y, vals.fillna(0), 0.62, color=colors)
-    for yi, v, base in zip(y, vals, perf["baseline_5star_pct"]):
-        if pd.isna(v):
-            ax.text(1, yi, "N/A", va="center", fontsize=8.5, color=MUTED)
-        else:
-            ax.annotate(f"{v:.0f}%", (v, yi), xytext=(4, 0), textcoords="offset points", va="center", fontsize=8.5)
-        if pd.notna(base):
-            ax.plot([base, base], [yi - 0.42, yi + 0.42], color=INK, linewidth=2)
-    ax.set_xlim(0, 118)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.xaxis.set_major_formatter(mticker.PercentFormatter(decimals=0))
-    ax.set_title("5\u2605 Rate-up Win Rate")
-    vgrid(ax)
-    ax.legend(handles=[Line2D([0], [0], color=INK, linewidth=2, label="Expected 5\u2605 rate-up chance (per-pull average)")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.09))
+    fig, axes = plt.subplots(1, 2, figsize=(15, 0.85 * n_rows + 2.8))
+    for ax, rows, (actual, expected, count, title, lower_is_better, fmt) in zip(axes, tables, panels):
+        ax.set_title(title)
+        vgrid(ax)
+        if rows.empty:
+            ax.text(0.5, 0.5, "N/A", transform=ax.transAxes, ha="center", color=MUTED)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            continue
+        y = np.arange(len(rows))
+        ends = []
+        for yi, (_, r) in zip(y, rows.iterrows()):
+            v, e = r[actual], r[expected]
+            diff = v - e
+            good = diff <= 0 if lower_is_better else diff >= 0
+            ax.plot([e, v], [yi, yi], color="#4f9d69" if good else "#d1545a", linewidth=4, zorder=2)
+            ax.scatter(e, yi, s=110, facecolor="white", edgecolor=MUTED, linewidth=2, zorder=3)
+            ax.scatter(v, yi, s=140, color=cfg.banner_colors.get(r["banner_type"], "#999999"), zorder=4)
+            ax.annotate(f"{fmt.format(v)}  ({diff:+.1f}, n={int(r[count])})", (max(v, e), yi), xytext=(12, 0),
+                        textcoords="offset points", va="center", fontsize=8.5)
+            ends += [v, e]
+        span = max(max(ends) - min(ends), 10)
+        ax.set_xlim(min(ends) - span * 0.2, max(ends) + span * 0.7)
+        if not lower_is_better:   # a win rate has no ticks above 100%
+            ax.set_xticks([t for t in ax.get_xticks() if ax.get_xlim()[0] <= t <= 100])
+        ax.set_yticks(y)
+        ax.set_yticklabels([f"{b}\n{totals[b]:,} {plural(cfg.pull_word).lower()}" for b in rows["banner_type"]])
+        ax.set_ylim(len(rows) - 0.5, -0.5)
+    fig.legend(handles=[
+        Line2D([0], [0], marker="o", linestyle="", color=INK, markersize=9, label="Yours (banner colour)"),
+        Line2D([0], [0], marker="o", linestyle="", markerfacecolor="white", markeredgecolor=MUTED, markersize=9, label="Expected"),
+        Line2D([0], [0], color="#4f9d69", linewidth=4, label="Luckier than expected"),
+        Line2D([0], [0], color="#d1545a", linewidth=4, label="Unluckier"),
+    ], loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.04))
 
     finish(fig, outdir / "06_banner_performance.png", ctx, "Banner Performance")
     return perf
@@ -589,36 +583,65 @@ def insight_luck_score(df, outdir, ctx):
     luck = compute_luck(df, ctx.cfg)
     save_csv(luck, outdir / "07_luck_score.csv")
 
-    metrics = [("Pity efficiency", "avg_pity_luck", LUCK_COLORS["pity"]),
-               ("Rate-up win luck", "win_rate_luck", LUCK_COLORS["win"]),
-               ("Luck Score", "luck_score", LUCK_COLORS["score"])]
-    fig, ax = plt.subplots(figsize=(max(7.5, 2.6 * len(luck) + 3.5), 5))
-    x = np.arange(len(luck))
-    w = 0.26
-    top = 100.0
-    for i, (name, col, color) in enumerate(metrics):
-        vals = pd.to_numeric(luck[col], errors="coerce")
-        bars = ax.bar(x + (i - 1) * w, vals.fillna(0), w * 0.92, color=color, label=name)
-        for b, v in zip(bars, vals):
-            if pd.isna(v):
-                ax.annotate("N/A", (b.get_x() + b.get_width() / 2, 0), xytext=(0, 3), textcoords="offset points",
-                            ha="center", fontsize=8.5, color=MUTED)
-            else:
-                ax.annotate(f"{v:.0f}", (b.get_x() + b.get_width() / 2, v), xytext=(0, 3), textcoords="offset points",
-                            ha="center", fontsize=9, fontweight="bold" if col == "luck_score" else "normal", color=INK,
-                            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
-                top = max(top, v)
-    ax.axhline(50, color=INK, linestyle="--", linewidth=1, label="Neutral = 50")
-    ax.set_xticks(x)
-    ax.set_xticklabels([f"{a}*" if small else str(a) for a, small in zip(luck["account"], luck["small_sample"])])
-    ax.set_ylim(0, top * 1.12)
-    ax.set_ylabel("Score  (50 = as expected)")
-    ax.set_title("Luck Score per Account")
-    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
+    zones = [(0, 45, "#d1545a", "Below average"), (45, 55, "#d9a441", "About average"),
+             (55, 70, "#3aa99f", "Above average"), (70, 100, "#4f9d69", "Very lucky")]
+    n = len(luck)
+    fig, axes = plt.subplots(2, n, figsize=(max(7.5, 5.5 * n), 6.2), squeeze=False,
+                             gridspec_kw={"height_ratios": [3, 1]})
+
+    def angle(score):   # 0 = left end of the half circle, 100 = right end
+        return 180 - 1.8 * score
+
+    for i, r in enumerate(luck.to_dict("records")):
+        ax = axes[0][i]
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_xlim(-1.3, 1.3)
+        ax.set_ylim(-0.48, 1.22)
+        for lo, hi, color, _ in zones:
+            ax.add_patch(Wedge((0, 0), 1.0, angle(hi), angle(lo), width=0.3, facecolor=color,
+                               edgecolor="white", linewidth=2))
+        for tick in (0, 45, 55, 70, 100):
+            a_ = np.radians(angle(tick))
+            ax.text(1.13 * np.cos(a_), 1.13 * np.sin(a_), str(tick), ha="center", va="center", fontsize=8, color=MUTED)
+        score = r["luck_score"]
+        if pd.isna(score):
+            value, verdict, color = "N/A", "No scored 5\u2605", MUTED
+        else:
+            a_ = np.radians(angle(min(max(score, 0), 100)))
+            ax.annotate("", xy=(0.84 * np.cos(a_), 0.84 * np.sin(a_)), xytext=(0, 0),
+                        arrowprops=dict(arrowstyle="wedge,tail_width=0.7", color=INK), zorder=4)
+            ax.add_patch(plt.Circle((0, 0), 0.06, color=INK, zorder=5))
+            value = f"{score:.1f}"
+            verdict, color = next((label, c) for lo, hi, c, label in reversed(zones)
+                                  if score > lo or lo == 0 or (lo == 45 and score >= 45))
+            if r["small_sample"]:
+                verdict, color = "Sample too small", MUTED
+        ax.text(0, -0.22, value, ha="center", va="center", fontsize=28, fontweight="bold", color=INK)
+        ax.text(0, -0.43, verdict, ha="center", va="center", fontsize=11, fontweight="bold", color=color)
+        ax.set_title(str(r["account"]), loc="center")
+
+        ax = axes[1][i]
+        parts = [("Pity efficiency (60%)", r["avg_pity_luck"], LUCK_COLORS["pity"]),
+                 ("Rate-up win luck (40%)", r["win_rate_luck"], LUCK_COLORS["win"])]
+        for yi, (label, v, c) in enumerate(parts):
+            ax.barh(yi, 100, 0.5, color=GRID)
+            ax.barh(yi, 0 if pd.isna(v) else v, 0.5, color=c)
+            ax.text(103, yi, "N/A" if pd.isna(v) else f"{v:.1f}", va="center", fontsize=10, fontweight="bold")
+        ax.axvline(50, color=INK, linewidth=1.5, linestyle="--")
+        ax.set_yticks([0, 1])
+        ax.set_yticklabels([p_[0] for p_ in parts])
+        ax.set_xlim(0, 115)
+        ax.set_xticks([50])
+        ax.set_xticklabels(["neutral = 50"])
+        ax.set_ylim(1.5, -0.5)
+        ax.grid(False)
+        ax.spines["left"].set_visible(False)
+        ax.spines["bottom"].set_visible(False)
 
     finish(fig, outdir / "07_luck_score.png", ctx, "Luck Score",
            note="60% pity efficiency + 40% rate-up win luck  \u00b7  5\u2605 only  \u00b7  win rate vs the expected chance of each pull "
-                "(banner + date; Genshin Character 55.17% from 5.0)  \u00b7  * = fewer than 5 scored 5\u2605")
+                "(banner + date; Genshin Character 55.17% from 5.0)  \u00b7  grey verdict = fewer than 5 scored 5\u2605")
     return luck
 
 

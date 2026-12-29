@@ -1358,55 +1358,106 @@ def insight_banner_performance(df, cfg, k):
     perf = perf.merge(base_pct, on="banner_type", how="left")
     order = order_banners(cfg, perf["banner_type"])
     perf = perf.set_index("banner_type").loc[order].reset_index()
-    colors = [banner_color(cfg, b) for b in perf["banner_type"]]
+    totals = dict(zip(perf["banner_type"], perf["total_pull"]))
 
-    def hbar(x, title, text, xtitle):
-        fig = go.Figure(go.Bar(y=perf["banner_type"], x=x, orientation="h", marker_color=colors, text=text, textposition="outside"))
-        apply_layout(fig, title, xtitle, None, height=340)
-        fig.update_yaxes(autorange="reversed")
+    def label(banner):
+        return f"{banner}<br>{int(totals[banner]):,} {plural_lc(w)}"
+
+    def dumbbell(rows, actual, expected, title, xtitle, lower_is_better, fmt, count):
+        """Your value vs the expected one per banner; the line is green when luckier, red when not."""
+        fig = go.Figure()
+        labels, texts, ends = [], [], []
+        for _, r in rows.iterrows():
+            y, v, e = label(r["banner_type"]), r[actual], r[expected]
+            diff = v - e
+            good = diff <= 0 if lower_is_better else diff >= 0
+            fig.add_trace(go.Scatter(x=[e, v], y=[y, y], mode="lines", showlegend=False, hoverinfo="skip",
+                                     line=dict(width=5, color="#6bbf7a" if good else "#e5686b")))
+            labels.append(y)
+            ends.append(max(v, e))
+            texts.append(f"{fmt.format(v)} ({diff:+.1f}, n={int(r[count])})")
+        fig.add_trace(go.Scatter(x=rows[expected], y=labels, mode="markers", name="Expected",
+                                 marker=dict(size=14, color="#121e2f", line=dict(width=2.5, color=TEXT_SECONDARY)),
+                                 hovertemplate="Expected: %{x:.1f}<extra></extra>"))
+        fig.add_trace(go.Scatter(x=rows[actual], y=labels, mode="markers", name="Yours",
+                                 marker=dict(size=16, color=[banner_color(cfg, b) for b in rows["banner_type"]]),
+                                 hovertemplate="Yours: %{x:.1f}<extra></extra>"))
+        for y, x, text in zip(labels, ends, texts):
+            fig.add_annotation(x=x, y=y, text=text, showarrow=False, xanchor="left", xshift=12)
+        apply_layout(fig, title, xtitle, None, height=130 + 75 * len(rows), legend=True)
+        low = min(rows[actual].min(), rows[expected].min())
+        high = max(ends)
+        span = max(high - low, 10)
+        fig.update_xaxes(range=[low - span * 0.2, high + span * 0.9])
+        if not lower_is_better:   # a win rate has no ticks above 100%
+            fig.update_xaxes(tickvals=list(range(0, 101, 10 if span < 50 else 20)))
+        fig.update_yaxes(categoryorder="array", categoryarray=labels, autorange="reversed")
         return fig
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
     with col1:
-        fig = hbar(perf["total_pull"], f"Total {pull_plural(w)}", [f"{v:,}" for v in perf["total_pull"]], pull_plural(w))
-        fig.update_xaxes(range=[0, perf["total_pull"].max() * 1.25])
-        show(fig, k, "banner_total")
-        top = perf.sort_values("total_pull", ascending=False).iloc[0]
-        chart_note(f"<b>{top['banner_type']}</b> takes {top['total_pull'] / perf['total_pull'].sum() * 100:.0f}% of all {plural_lc(w)} ({int(top['total_pull']):,}).")
-    with col2:
-        vals = perf["pull_per_5star"]
-        fig = hbar(vals.fillna(0), "Avg pity per 5★ (lower = better)",
-                   [f"{v:.1f} (n={int(n)})" if pd.notna(v) else "N/A" for v, n in zip(vals, perf["pull_5star"])], f"{pull_plural(w)} per 5★")
-        exp_pts = perf.dropna(subset=["expected_pull_per_5star"])
-        if len(exp_pts):
-            fig.add_trace(tick_marker("Expected (1 ÷ rate)", y=exp_pts["banner_type"], x=exp_pts["expected_pull_per_5star"]))
-            fig.update_layout(showlegend=False)
-        fig.update_xaxes(range=[0, max(np.nanmax([vals.max(), perf["expected_pull_per_5star"].max()]) * 1.3, 1)])
-        show(fig, k, "banner_eff")
-        eff = perf.dropna(subset=["pull_per_5star"])
-        eff = eff[eff["pull_5star"] >= MIN_5STAR_COMPARE]
-        if len(eff) > 1:
-            b, wst = eff.loc[eff["pull_per_5star"].idxmin()], eff.loc[eff["pull_per_5star"].idxmax()]
-            chart_note(f"Most efficient: <b>{b['banner_type']}</b> ({b['pull_per_5star']:.1f}). Least: <b>{wst['banner_type']}</b> ({wst['pull_per_5star']:.1f}). "
-                       f"Marker = expected pulls per 5★ (1 ÷ consolidated rate). Mean pity of the 5★ obtained, so the unfinished streak is excluded; "
-                       f"banners with fewer than {MIN_5STAR_COMPARE} 5★ are not ranked.")
+        rows = perf.dropna(subset=["pull_per_5star", "expected_pull_per_5star"])
+        if rows.empty:
+            st.info("No 5★ to compare in the current selection.")
         else:
-            chart_note(f"Mean pity of the 5★ obtained (unfinished streak excluded). Marker = expected pulls per 5★. Ranking needs at least {MIN_5STAR_COMPARE} 5★ on two banners.")
-    with col3:
-        rate = perf["win_rate_5star_pct"]
-        if rate.isna().all():
+            show(dumbbell(rows, "pull_per_5star", "expected_pull_per_5star", "Avg pity per 5★ (lower = better)",
+                          f"{pull_plural(w)} per 5★", True, "{:.1f}", "pull_5star"), k, "banner_eff")
+            chart_note("Expected = 1 ÷ consolidated 5★ rate. The unfinished streak after the last 5★ is not counted.")
+    with col2:
+        rows = perf.dropna(subset=["win_rate_5star_pct", "baseline_pct"])
+        if rows.empty:
             st.info("No decisive 5★ rate-up outcomes in the current selection.")
         else:
-            fig = hbar(rate.fillna(0), "5★ Rate-up Win Rate",
-                       [f"{v:.0f}% (n={int(n)})" if pd.notna(v) else "N/A" for v, n in zip(rate, perf["n"])],
-                       "Win rate (%)")
-            base = perf.dropna(subset=["baseline_pct"])
-            fig.add_trace(tick_marker("Expected rate-up chance", y=base["banner_type"], x=base["baseline_pct"]))
-            fig.update_xaxes(range=[0, 125], tickvals=[0, 25, 50, 75, 100])
-            fig.update_layout(showlegend=False)
-            show(fig, k, "banner_wr")
-            chart_note("Marker = expected 5★ rate-up chance (average over the pulls).")
+            show(dumbbell(rows, "win_rate_5star_pct", "baseline_pct", "5★ Rate-up Win Rate (higher = better)",
+                          "Win rate (%)", False, "{:.0f}%", "n"), k, "banner_wr")
+            chart_note("Expected = 5★ rate-up chance averaged over the pulls. Difference in percentage points.")
+    missing = perf[perf["pull_per_5star"].isna() | perf["expected_pull_per_5star"].isna()]
+    if len(missing):
+        st.caption("Not charted (no 5★ or no expected rate): "
+                   + ", ".join(f"{r.banner_type} ({r.total_pull:,} {plural_lc(w)})" for r in missing.itertuples()))
     data_details(perf)
+
+
+LUCK_ZONES = [(0, 45, DANGER), (45, 55, ACCENT_GOLD), (55, 70, ACCENT_TEAL), (70, 100, SUCCESS)]
+
+
+def _luck_gauge(r: dict):
+    """Speedometer of one account's Luck Score on the four interpretation zones."""
+    score = r["luck_score"]
+    if pd.isna(score):
+        label, color = "No scored 5★", TEXT_MUTED
+    else:
+        label, color = luck_verdict(score, int(r["n_5star"]))
+    fig = go.Figure(go.Indicator(
+        mode="gauge" if pd.isna(score) else "gauge+number",
+        value=0 if pd.isna(score) else float(score),
+        number=dict(valueformat=".1f", font=dict(size=46, color=TEXT_PRIMARY)),
+        domain=dict(x=[0.08, 0.92], y=[0, 0.86]),
+        gauge=dict(
+            axis=dict(range=[0, 100], tickvals=[0, 45, 55, 70, 100], tickfont=dict(color=TEXT_SECONDARY)),
+            bar=dict(color=TEXT_PRIMARY, thickness=0.22), bgcolor="rgba(0,0,0,0)", borderwidth=0,
+            steps=[dict(range=[lo, hi], color=c) for lo, hi, c in LUCK_ZONES],
+            threshold=dict(line=dict(color=TEXT_PRIMARY, width=3), thickness=0.9, value=50))))
+    apply_layout(fig, f"{html.escape(str(r['account']))} · <span style='color:{color}'>{label}</span>", height=320)
+    return fig
+
+
+def _luck_components(r: dict):
+    """The two parts of the score as meters with a neutral mark at 50."""
+    parts = []
+    for name, col, color in LUCK_SERIES[:2]:
+        value = r[col]
+        width = 0 if pd.isna(value) else min(max(float(value), 0), 100)
+        text = "N/A" if pd.isna(value) else f"{value:.1f}"
+        weight = "60%" if col == "avg_pity_luck" else "40%"
+        parts.append(
+            f'<div style="margin:0.35rem 0 0.7rem;"><div style="display:flex; justify-content:space-between; font-size:0.82rem;">'
+            f'<span>{name} <span style="color:{TEXT_MUTED};">({weight})</span></span><b>{text}</b></div>'
+            f'<div style="position:relative; height:10px; border-radius:5px; background:{DIVIDER}; margin-top:4px;">'
+            f'<div style="width:{width}%; height:100%; border-radius:5px; background:{color};"></div>'
+            f'<div style="position:absolute; left:50%; top:-3px; width:2px; height:16px; background:{TEXT_PRIMARY};"></div>'
+            f'</div></div>')
+    html_md("".join(parts))
 
 
 def insight_luck_score(df, cfg, k):
@@ -1417,16 +1468,13 @@ def insight_luck_score(df, cfg, k):
     luck = luck_table(df, cfg)
     col1, col2 = st.columns([3, 2])
     with col1:
-        fig = go.Figure()
-        for name, col, color in LUCK_SERIES:
-            vals = pd.to_numeric(luck[col], errors="coerce")
-            fig.add_trace(go.Bar(x=luck["account"], y=vals, name=name, marker_color=color,
-                                 text=[f"{v:.0f}" if pd.notna(v) else "N/A" for v in vals], textposition="outside"))
-        fig.add_hline(y=50, line_dash="dash", line_color=TEXT_PRIMARY, annotation_text="Neutral = 50",
-                      annotation_font_color=TEXT_SECONDARY)
-        apply_layout(fig, "Luck Score per Account", "Account", "Score (50 = as expected)", barmode="group", legend=True)
-        fig.update_yaxes(range=[0, max(100, pd.to_numeric(luck[["avg_pity_luck", "win_rate_luck", "luck_score"]].stack(), errors="coerce").max() * 1.15)])
-        show(fig, k, "luck")
+        rows = luck.to_dict("records")
+        per_row = 1 if len(rows) == 1 else 2
+        for start in range(0, len(rows), per_row):
+            for offset, (column, r) in enumerate(zip(st.columns(per_row), rows[start:start + per_row])):
+                with column:
+                    show(_luck_gauge(r), k, f"luck_{start + offset}" if start + offset else "luck")
+                    _luck_components(r)
         ranked = luck.dropna(subset=["luck_score"])
         if len(ranked):
             lead = ranked.iloc[0]
