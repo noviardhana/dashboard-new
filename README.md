@@ -11,6 +11,8 @@ Analytics, an interactive dashboard and an optional auto-updating Google Sheet b
 ![Plotly](https://img.shields.io/badge/Charts-Plotly-3F4F75?logo=plotly&logoColor=white)
 ![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
+**🔗 Live app: [novi-dashboard-hoyo.streamlit.app](https://novi-dashboard-hoyo.streamlit.app/)**
+
 [Features](#-features) · [Quick Start](#-quick-start) · [Outputs](#-outputs) · [Automation](#-automation-github-actions) · [Troubleshooting](#-troubleshooting)
 
 </div>
