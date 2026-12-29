@@ -1,0 +1,30 @@
+# Secrets
+credentials/
+secret*.toml
+.env*
+!.env.example
+service_account*.json
+# Google Cloud default key name
+haha-498910-*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.*_cache/
+.ipynb_checkpoints/
+
+# Generated locally
+# (*.tmp = half-written lookup files; report*.md = CI report built on the runner)
+*.tmp
+*.log
+report*.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,2822 @@
+[
+ {
+  "kind": "characters",
+  "start": "2020-09-28 00:00:00",
+  "end": "2020-10-18 18:00:00",
+  "featured": [
+   "venti",
+   "barbara",
+   "fischl",
+   "xiangling"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2020-10-20 18:00:00",
+  "end": "2020-11-10 16:00:00",
+  "featured": [
+   "klee",
+   "xingqiu",
+   "sucrose",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2020-11-11 06:00:00",
+  "end": "2020-12-01 16:00:00",
+  "featured": [
+   "tartaglia",
+   "ningguang",
+   "beidou",
+   "diona"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2020-12-01 18:00:00",
+  "end": "2020-12-22 15:00:00",
+  "featured": [
+   "zhongli",
+   "xinyan",
+   "razor",
+   "chongyun"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2020-12-23 06:00:00",
+  "end": "2021-01-12 16:00:00",
+  "featured": [
+   "albedo",
+   "fischl",
+   "bennett",
+   "sucrose"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-01-12 18:00:00",
+  "end": "2021-02-02 15:00:00",
+  "featured": [
+   "ganyu",
+   "xingqiu",
+   "xiangling",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-02-03 06:00:00",
+  "end": "2021-02-17 16:00:00",
+  "featured": [
+   "xiao",
+   "diona",
+   "xinyan",
+   "beidou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-02-17 18:00:00",
+  "end": "2021-03-02 16:00:00",
+  "featured": [
+   "keqing",
+   "barbara",
+   "bennett",
+   "ningguang"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-03-02 18:00:00",
+  "end": "2021-03-16 15:00:00",
+  "featured": [
+   "hu_tao",
+   "xingqiu",
+   "xiangling",
+   "chongyun"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-03-17 06:00:00",
+  "end": "2021-04-06 16:00:00",
+  "featured": [
+   "venti",
+   "sucrose",
+   "razor",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-04-06 18:00:00",
+  "end": "2021-04-27 15:00:00",
+  "featured": [
+   "tartaglia",
+   "rosaria",
+   "fischl",
+   "barbara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-04-28 06:00:00",
+  "end": "2021-05-18 17:59:59",
+  "featured": [
+   "zhongli",
+   "yanfei",
+   "noelle",
+   "diona"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-05-18 18:00:00",
+  "end": "2021-06-08 15:00:00",
+  "featured": [
+   "eula",
+   "xingqiu",
+   "beidou",
+   "xinyan"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-06-09 06:00:00",
+  "end": "2021-06-29 17:59:59",
+  "featured": [
+   "klee",
+   "fischl",
+   "sucrose",
+   "barbara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-06-29 18:00:00",
+  "end": "2021-07-20 14:59:59",
+  "featured": [
+   "kaedehara_kazuha",
+   "bennett",
+   "razor",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-07-21 06:00:00",
+  "end": "2021-08-10 17:59:59",
+  "featured": [
+   "kamisato_ayaka",
+   "chongyun",
+   "ningguang",
+   "yanfei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-08-10 18:00:00",
+  "end": "2021-08-31 14:59:59",
+  "featured": [
+   "yoimiya",
+   "sayu",
+   "diona",
+   "xinyan"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-09-01 06:00:00",
+  "end": "2021-09-21 17:59:59",
+  "featured": [
+   "raiden_shogun",
+   "xiangling",
+   "sucrose",
+   "kujou_sara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-09-21 18:00:00",
+  "end": "2021-10-12 14:59:59",
+  "featured": [
+   "sangonomiya_kokomi",
+   "rosaria",
+   "beidou",
+   "xingqiu"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-10-13 06:00:00",
+  "end": "2021-11-02 17:59:59",
+  "featured": [
+   "tartaglia",
+   "ningguang",
+   "chongyun",
+   "yanfei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-11-02 18:00:00",
+  "end": "2021-11-23 14:59:59",
+  "featured": [
+   "hu_tao",
+   "thoma",
+   "diona",
+   "sayu"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-11-24 06:00:00",
+  "end": "2021-12-14 17:59:59",
+  "featured": [
+   "albedo",
+   "eula",
+   "rosaria",
+   "noelle",
+   "bennett"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2021-12-14 18:00:00",
+  "end": "2022-01-04 17:59:59",
+  "featured": [
+   "arataki_itto",
+   "gorou",
+   "xiangling",
+   "barbara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-01-05 06:00:00",
+  "end": "2022-01-25 17:59:59",
+  "featured": [
+   "shenhe",
+   "xiao",
+   "yun_jin",
+   "ningguang",
+   "chongyun"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-01-25 18:00:00",
+  "end": "2022-02-15 14:59:59",
+  "featured": [
+   "zhongli",
+   "ganyu",
+   "xingqiu",
+   "beidou",
+   "yanfei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-02-16 06:00:00",
+  "end": "2022-03-08 17:59:59",
+  "featured": [
+   "yae_miko",
+   "thoma",
+   "diona",
+   "fischl"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-03-08 18:00:00",
+  "end": "2022-03-29 14:59:59",
+  "featured": [
+   "raiden_shogun",
+   "sangonomiya_kokomi",
+   "bennett",
+   "xinyan",
+   "kujou_sara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-03-30 06:00:00",
+  "end": "2022-04-19 17:59:59",
+  "featured": [
+   "kamisato_ayato",
+   "venti",
+   "yun_jin",
+   "xiangling",
+   "sucrose"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-04-19 18:00:00",
+  "end": "2022-05-31 05:59:59",
+  "featured": [
+   "kamisato_ayaka",
+   "sayu",
+   "razor",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-05-31 09:00:00",
+  "end": "2022-06-21 17:59:59",
+  "featured": [
+   "yelan",
+   "xiao",
+   "barbara",
+   "noelle",
+   "yanfei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-06-21 18:00:00",
+  "end": "2022-07-12 14:59:59",
+  "featured": [
+   "arataki_itto",
+   "chongyun",
+   "gorou",
+   "kuki_shinobu"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-07-13 06:00:00",
+  "end": "2022-08-02 17:59:59",
+  "featured": [
+   "kaedehara_kazuha",
+   "klee",
+   "ningguang",
+   "thoma",
+   "shikanoin_heizou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-08-02 18:00:00",
+  "end": "2022-08-23 14:59:59",
+  "featured": [
+   "yoimiya",
+   "yun_jin",
+   "xinyan",
+   "bennett"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-08-24 06:00:00",
+  "end": "2022-09-09 17:59:59",
+  "featured": [
+   "tighnari",
+   "zhongli",
+   "collei",
+   "fischl",
+   "diona"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-09-09 18:00:00",
+  "end": "2022-09-27 14:59:59",
+  "featured": [
+   "ganyu",
+   "sangonomiya_kokomi",
+   "xingqiu",
+   "sucrose",
+   "dori"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-09-28 06:00:00",
+  "end": "2022-10-14 17:59:59",
+  "featured": [
+   "cyno",
+   "venti",
+   "sayu",
+   "candace",
+   "kuki_shinobu"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-10-14 18:00:00",
+  "end": "2022-11-01 14:59:59",
+  "featured": [
+   "nilou",
+   "albedo",
+   "barbara",
+   "xiangling",
+   "beidou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-11-02 06:00:00",
+  "end": "2022-11-18 17:59:59",
+  "featured": [
+   "nahida",
+   "yoimiya",
+   "bennett",
+   "razor",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-11-18 18:00:00",
+  "end": "2022-12-06 14:59:59",
+  "featured": [
+   "yae_miko",
+   "tartaglia",
+   "thoma",
+   "shikanoin_heizou",
+   "layla"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-12-07 06:00:00",
+  "end": "2022-12-27 17:59:59",
+  "featured": [
+   "wanderer",
+   "arataki_itto",
+   "faruzan",
+   "yanfei",
+   "gorou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2022-12-27 18:00:00",
+  "end": "2023-01-17 14:59:59",
+  "featured": [
+   "raiden_shogun",
+   "kamisato_ayato",
+   "sayu",
+   "rosaria",
+   "kujou_sara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-01-18 06:00:00",
+  "end": "2023-02-07 17:59:59",
+  "featured": [
+   "alhaitham",
+   "xiao",
+   "xinyan",
+   "yun_jin",
+   "yaoyao"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-02-07 18:00:00",
+  "end": "2023-02-28 14:59:59",
+  "featured": [
+   "hu_tao",
+   "yelan",
+   "beidou",
+   "ningguang",
+   "xingqiu"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-03-01 06:00:00",
+  "end": "2023-03-21 17:59:59",
+  "featured": [
+   "dehya",
+   "cyno",
+   "bennett",
+   "collei",
+   "barbara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-03-21 18:00:00",
+  "end": "2023-04-11 14:59:59",
+  "featured": [
+   "shenhe",
+   "kamisato_ayaka",
+   "diona",
+   "sucrose",
+   "mika"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-04-12 06:00:00",
+  "end": "2023-05-02 17:59:59",
+  "featured": [
+   "nahida",
+   "nilou",
+   "kuki_shinobu",
+   "dori",
+   "layla"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-05-02 18:00:00",
+  "end": "2023-05-23 14:59:59",
+  "featured": [
+   "baizhu",
+   "ganyu",
+   "kaveh",
+   "candace",
+   "fischl"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-05-24 06:00:00",
+  "end": "2023-06-13 17:59:59",
+  "featured": [
+   "yoimiya",
+   "yae_miko",
+   "kirara",
+   "yun_jin",
+   "chongyun"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-06-13 18:00:00",
+  "end": "2023-07-04 14:59:59",
+  "featured": [
+   "alhaitham",
+   "kaedehara_kazuha",
+   "yaoyao",
+   "shikanoin_heizou",
+   "xiangling"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-07-05 06:00:00",
+  "end": "2023-07-25 17:59:59",
+  "featured": [
+   "eula",
+   "klee",
+   "mika",
+   "razor",
+   "thoma"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-07-25 18:00:00",
+  "end": "2023-08-15 17:59:59",
+  "featured": [
+   "sangonomiya_kokomi",
+   "wanderer",
+   "yanfei",
+   "faruzan",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-08-16 06:00:00",
+  "end": "2023-09-05 17:59:59",
+  "featured": [
+   "lyney",
+   "yelan",
+   "bennett",
+   "barbara",
+   "lynette"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-09-05 18:00:00",
+  "end": "2023-09-26 14:59:59",
+  "featured": [
+   "tartaglia",
+   "zhongli",
+   "freminet",
+   "sayu",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-09-27 06:00:00",
+  "end": "2023-10-17 17:59:59",
+  "featured": [
+   "neuvillette",
+   "hu_tao",
+   "fischl",
+   "xingqiu",
+   "diona"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-10-17 18:00:00",
+  "end": "2023-11-07 14:59:59",
+  "featured": [
+   "wriothesley",
+   "venti",
+   "chongyun",
+   "thoma",
+   "dori"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-11-08 06:00:00",
+  "end": "2023-11-28 17:59:59",
+  "featured": [
+   "furina",
+   "baizhu",
+   "charlotte",
+   "collei",
+   "beidou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-11-28 18:00:00",
+  "end": "2023-12-19 14:59:59",
+  "featured": [
+   "cyno",
+   "kamisato_ayato",
+   "kuki_shinobu",
+   "xiangling",
+   "kirara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2023-12-20 06:00:00",
+  "end": "2024-01-09 17:59:59",
+  "featured": [
+   "navia",
+   "kamisato_ayaka",
+   "sucrose",
+   "candace",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-01-09 18:00:00",
+  "end": "2024-01-30 14:59:00",
+  "featured": [
+   "raiden_shogun",
+   "yoimiya",
+   "bennett",
+   "kujou_sara",
+   "chevreuse"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-01-31 06:00:00",
+  "end": "2024-02-20 17:59:00",
+  "featured": [
+   "xianyun",
+   "nahida",
+   "gaming",
+   "faruzan",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-02-20 18:00:00",
+  "end": "2024-03-12 14:59:00",
+  "featured": [
+   "xiao",
+   "yae_miko",
+   "yaoyao",
+   "xinyan",
+   "ningguang"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-03-13 06:00:00",
+  "end": "2024-04-02 17:59:00",
+  "featured": [
+   "chiori",
+   "arataki_itto",
+   "yun_jin",
+   "gorou",
+   "dori"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-04-02 18:00:00",
+  "end": "2024-04-23 14:59:00",
+  "featured": [
+   "neuvillette",
+   "kaedehara_kazuha",
+   "barbara",
+   "xingqiu",
+   "yanfei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-04-24 06:00:00",
+  "end": "2024-05-14 17:59:00",
+  "featured": [
+   "arlecchino",
+   "lyney",
+   "freminet",
+   "lynette",
+   "xiangling"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-05-14 18:00:00",
+  "end": "2024-06-04 14:59:00",
+  "featured": [
+   "wanderer",
+   "baizhu",
+   "layla",
+   "faruzan",
+   "beidou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-06-05 06:00:00",
+  "end": "2024-06-25 17:59:00",
+  "featured": [
+   "clorinde",
+   "alhaitham",
+   "sethos",
+   "bennett",
+   "thoma"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-06-25 18:00:00",
+  "end": "2024-07-16 14:59:00",
+  "featured": [
+   "sigewinne",
+   "furina",
+   "noelle",
+   "gaming",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-07-17 06:00:00",
+  "end": "2024-08-06 17:59:00",
+  "featured": [
+   "navia",
+   "nilou",
+   "kirara",
+   "kaveh",
+   "ningguang"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-08-06 18:00:00",
+  "end": "2024-08-27 14:59:00",
+  "featured": [
+   "emilie",
+   "yelan",
+   "yanfei",
+   "xiangling",
+   "razor"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-08-28 06:00:00",
+  "end": "2024-09-17 17:59:00",
+  "featured": [
+   "mualani",
+   "kaedehara_kazuha",
+   "kachina",
+   "xinyan",
+   "bennett"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-09-17 18:00:00",
+  "end": "2024-10-08 14:59:00",
+  "featured": [
+   "kinich",
+   "raiden_shogun",
+   "thoma",
+   "kujou_sara",
+   "chevreuse"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-10-09 06:00:00",
+  "end": "2024-10-29 17:59:00",
+  "featured": [
+   "xilonen",
+   "chiori",
+   "dori",
+   "candace",
+   "collei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-10-29 18:00:00",
+  "end": "2024-11-19 14:59:00",
+  "featured": [
+   "nahida",
+   "hu_tao",
+   "sethos",
+   "xingqiu",
+   "kuki_shinobu"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-11-20 06:00:00",
+  "end": "2024-12-10 17:59:00",
+  "featured": [
+   "chasca",
+   "lyney",
+   "ororon",
+   "sucrose",
+   "barbara"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2024-12-10 18:00:00",
+  "end": "2024-12-31 14:59:00",
+  "featured": [
+   "neuvillette",
+   "zhongli",
+   "shikanoin_heizou",
+   "fischl",
+   "yaoyao"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-01-01 06:00:00",
+  "end": "2025-01-21 17:59:00",
+  "featured": [
+   "mavuika",
+   "citlali",
+   "kachina",
+   "bennett",
+   "diona"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-01-21 18:00:00",
+  "end": "2025-02-11 14:59:00",
+  "featured": [
+   "arlecchino",
+   "clorinde",
+   "lan_yan",
+   "chevreuse",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-02-12 06:00:00",
+  "end": "2025-03-04 17:59:00",
+  "featured": [
+   "yumemizuki_mizuki",
+   "sigewinne",
+   "gorou",
+   "sayu",
+   "xiangling"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-03-04 18:00:00",
+  "end": "2025-03-25 14:59:00",
+  "featured": [
+   "wriothesley",
+   "furina",
+   "charlotte",
+   "chongyun",
+   "mika"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-03-26 06:00:00",
+  "end": "2025-04-15 17:59:00",
+  "featured": [
+   "varesa",
+   "xianyun",
+   "iansan",
+   "chevreuse",
+   "gaming"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-04-15 18:00:00",
+  "end": "2025-05-06 14:59:00",
+  "featured": [
+   "xilonen",
+   "venti",
+   "faruzan",
+   "beidou",
+   "yanfei"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-05-07 06:00:00",
+  "end": "2025-05-27 17:59:00",
+  "featured": [
+   "escoffier",
+   "navia",
+   "ifa",
+   "ororon",
+   "layla"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-05-27 18:00:00",
+  "end": "2025-06-17 14:59:00",
+  "featured": [
+   "kinich",
+   "raiden_shogun",
+   "thoma",
+   "kujou_sara",
+   "lynette"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-06-18 06:00:00",
+  "end": "2025-07-08 17:59:00",
+  "featured": [
+   "skirk",
+   "shenhe",
+   "dahlia",
+   "candace",
+   "diona"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-07-08 18:00:00",
+  "end": "2025-07-29 14:59:00",
+  "featured": [
+   "mavuika",
+   "emilie",
+   "iansan",
+   "yaoyao",
+   "xiangling"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-07-30 06:00:00",
+  "end": "2025-08-19 17:59:00",
+  "featured": [
+   "ineffa",
+   "citlali",
+   "sethos",
+   "xingqiu",
+   "fischl"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-08-19 18:00:00",
+  "end": "2025-09-09 14:59:00",
+  "featured": [
+   "mualani",
+   "chasca",
+   "ifa",
+   "ororon",
+   "bennett"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-09-10 06:00:00",
+  "end": "2025-09-30 17:59:00",
+  "featured": [
+   "lauma",
+   "nahida",
+   "barbara",
+   "kuki_shinobu",
+   "kaveh"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-09-30 18:00:00",
+  "end": "2025-10-21 17:59:00",
+  "featured": [
+   "flins",
+   "yelan",
+   "aino",
+   "sucrose",
+   "dori"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-10-22 06:00:00",
+  "end": "2025-11-11 17:59:00",
+  "featured": [
+   "nefer",
+   "furina",
+   "xingqiu",
+   "collei",
+   "yaoyao"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-11-11 18:00:00",
+  "end": "2025-12-02 14:59:00",
+  "featured": [
+   "arlecchino",
+   "zhongli",
+   "lan_yan",
+   "rosaria",
+   "yun_jin"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-12-03 06:00:00",
+  "end": "2025-12-23 17:59:00",
+  "featured": [
+   "durin",
+   "venti",
+   "bennett",
+   "faruzan",
+   "jahoda"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2025-12-23 18:00:00",
+  "end": "2026-01-13 14:59:00",
+  "featured": [
+   "varesa",
+   "xilonen",
+   "iansan",
+   "chevreuse",
+   "gaming"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-01-14 06:00:00",
+  "end": "2026-02-03 17:59:00",
+  "featured": [
+   "columbina",
+   "ineffa",
+   "fischl",
+   "sethos",
+   "ifa"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-02-03 18:00:00",
+  "end": "2026-02-24 14:59:00",
+  "featured": [
+   "zibai",
+   "neuvillette",
+   "illuga",
+   "aino",
+   "gorou"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-02-25 06:00:00",
+  "end": "2026-03-17 17:59:00",
+  "featured": [
+   "varka",
+   "flins",
+   "bennett",
+   "xiangling",
+   "sucrose"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-03-17 18:00:00",
+  "end": "2026-04-07 14:59:00",
+  "featured": [
+   "skirk",
+   "escoffier",
+   "dahlia",
+   "candace",
+   "charlotte"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-04-08 06:00:00",
+  "end": "2026-04-28 17:59:00",
+  "featured": [
+   "linnea",
+   "chasca",
+   "illuga",
+   "aino",
+   "noelle"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-04-28 18:00:00",
+  "end": "2026-05-19 14:59:00",
+  "featured": [
+   "lauma",
+   "nefer",
+   "xingqiu",
+   "kirara",
+   "jahoda"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-05-20 06:00:00",
+  "end": "2026-06-09 17:59:00",
+  "featured": [
+   "nicole",
+   "durin",
+   "prune",
+   "fischl",
+   "razor"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-06-09 18:00:00",
+  "end": "2026-06-30 14:59:00",
+  "featured": [
+   "lohen",
+   "mavuika",
+   "mika",
+   "xiangling",
+   "bennett"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-07-01 06:00:00",
+  "end": "2026-07-21 17:59:00",
+  "featured": [
+   "sandrone",
+   "citlali",
+   "beidou",
+   "diona",
+   "freminet"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-07-21 18:00:00",
+  "end": "2026-08-11 14:59:00",
+  "featured": [
+   "columbina",
+   "raiden_shogun",
+   "jahoda",
+   "ororon",
+   "sethos"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-08-12 06:00:00",
+  "end": "2026-09-01 17:59:00",
+  "featured": [
+   "odette",
+   "arlecchino",
+   "alyosha",
+   "sucrose",
+   "lynette"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-09-01 18:00:00",
+  "end": "2026-09-22 14:59:00",
+  "featured": [
+   "flins",
+   "ineffa",
+   "aino",
+   "iansan",
+   "lan_yan"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-09-23 06:00:00",
+  "end": "2026-10-13 17:59:59",
+  "featured": [
+   "vesna",
+   "vodyanitsa",
+   "diona",
+   "faruzan",
+   "chongyun"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-10-13 18:00:00",
+  "end": "2026-11-03 14:59:59",
+  "featured": [
+   "skirk",
+   "escoffier",
+   "dahlia",
+   "candace",
+   "mika"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-11-04 06:00:00",
+  "end": "2026-11-24 17:59:59",
+  "featured": [
+   "mitya",
+   "furina",
+   "valeriy",
+   "charlotte",
+   "rosaria"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-11-24 18:00:00",
+  "end": "2026-12-15 14:59:59",
+  "featured": [
+   "zibai",
+   "linnea",
+   "illuga",
+   "aino",
+   "ningguang"
+  ]
+ },
+ {
+  "kind": "characters",
+  "start": "2026-12-16 06:00:00",
+  "end": "2027-01-05 17:59:59",
+  "featured": [
+   "anastasya",
+   "danica",
+   "alyosha",
+   "layla",
+   "sucrose"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2020-09-28 00:00:00",
+  "end": "2020-10-18 18:00:00",
+  "featured": [
+   "aquila_favonia",
+   "amos_bow",
+   "the_flute",
+   "the_bell",
+   "the_widsith",
+   "the_stringless",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2020-10-20 18:00:00",
+  "end": "2020-11-10 16:00:00",
+  "featured": [
+   "lost_prayer_to_the_sacred_winds",
+   "wolfs_gravestone",
+   "sacrificial_sword",
+   "sacrificial_bow",
+   "sacrificial_greatsword",
+   "sacrificial_fragments",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2020-11-11 06:00:00",
+  "end": "2020-12-01 16:00:00",
+  "featured": [
+   "skyward_harp",
+   "memory_of_dust",
+   "the_flute",
+   "rainslasher",
+   "eye_of_perception",
+   "rust",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2020-12-01 18:00:00",
+  "end": "2020-12-22 15:00:00",
+  "featured": [
+   "vortex_vanquisher",
+   "the_unforged",
+   "lions_roar",
+   "the_bell",
+   "favonius_codex",
+   "favonius_warbow",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2020-12-23 06:00:00",
+  "end": "2021-01-12 16:00:00",
+  "featured": [
+   "summit_shaper",
+   "skyward_atlas",
+   "favonius_sword",
+   "favonius_greatsword",
+   "favonius_lance",
+   "sacrificial_fragments",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-01-12 18:00:00",
+  "end": "2021-02-02 15:00:00",
+  "featured": [
+   "amos_bow",
+   "skyward_pride",
+   "sacrificial_sword",
+   "the_bell",
+   "dragons_bane",
+   "eye_of_perception",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-02-03 06:00:00",
+  "end": "2021-02-23 16:00:00",
+  "featured": [
+   "primordial_jade_winged-spear",
+   "primordial_jade_cutter",
+   "the_flute",
+   "sacrificial_greatsword",
+   "rust",
+   "eye_of_perception",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-02-23 18:00:00",
+  "end": "2021-03-16 15:00:00",
+  "featured": [
+   "wolfs_gravestone",
+   "staff_of_homa",
+   "lithic_blade",
+   "lithic_spear",
+   "lions_roar",
+   "sacrificial_bow",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-03-17 06:00:00",
+  "end": "2021-04-06 16:00:00",
+  "featured": [
+   "elegy_for_the_end",
+   "skyward_blade",
+   "the_alley_flash",
+   "wine_and_song",
+   "favonius_greatsword",
+   "favonius_warbow",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-04-06 18:00:00",
+  "end": "2021-04-27 15:00:00",
+  "featured": [
+   "skyward_harp",
+   "lost_prayer_to_the_sacred_winds",
+   "alley_hunter",
+   "favonius_codex",
+   "favonius_lance",
+   "sacrificial_greatsword",
+   "favonius_sword"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-04-28 06:00:00",
+  "end": "2021-05-18 17:59:59",
+  "featured": [
+   "summit_shaper",
+   "memory_of_dust",
+   "lithic_blade",
+   "lithic_spear",
+   "sacrificial_bow",
+   "eye_of_perception",
+   "the_flute"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-05-18 18:00:00",
+  "end": "2021-06-08 15:00:00",
+  "featured": [
+   "song_of_broken_pines",
+   "aquila_favonia",
+   "rust",
+   "sacrificial_fragments",
+   "dragons_bane",
+   "rainslasher",
+   "sacrificial_sword"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-06-09 06:00:00",
+  "end": "2021-06-29 17:59:59",
+  "featured": [
+   "lost_prayer_to_the_sacred_winds",
+   "skyward_pride",
+   "mitternachts_waltz",
+   "lions_roar",
+   "the_bell",
+   "favonius_lance",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-06-29 18:00:00",
+  "end": "2021-07-20 14:59:59",
+  "featured": [
+   "freedom-sworn",
+   "skyward_atlas",
+   "the_alley_flash",
+   "wine_and_song",
+   "alley_hunter",
+   "favonius_greatsword",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-07-21 06:00:00",
+  "end": "2021-08-10 17:59:59",
+  "featured": [
+   "mistsplitter_reforged",
+   "skyward_spine",
+   "favonius_sword",
+   "sacrificial_greatsword",
+   "favonius_lance",
+   "favonius_codex",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-08-10 18:00:00",
+  "end": "2021-08-31 14:59:59",
+  "featured": [
+   "thundering_pulse",
+   "skyward_blade",
+   "sacrificial_sword",
+   "rainslasher",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-09-01 06:00:00",
+  "end": "2021-09-21 17:59:59",
+  "featured": [
+   "engulfing_lightning",
+   "the_unforged",
+   "lions_roar",
+   "the_bell",
+   "favonius_lance",
+   "the_widsith",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-09-21 18:00:00",
+  "end": "2021-10-12 14:59:59",
+  "featured": [
+   "primordial_jade_cutter",
+   "everlasting_moonglow",
+   "the_flute",
+   "favonius_greatsword",
+   "dragons_bane",
+   "favonius_codex",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-10-13 06:00:00",
+  "end": "2021-11-02 17:59:59",
+  "featured": [
+   "polar_star",
+   "memory_of_dust",
+   "akuoumaru",
+   "favonius_sword",
+   "favonius_lance",
+   "eye_of_perception",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-11-02 18:00:00",
+  "end": "2021-11-23 14:59:59",
+  "featured": [
+   "staff_of_homa",
+   "elegy_for_the_end",
+   "wavebreakers_fin",
+   "mouuns_moon",
+   "sacrificial_sword",
+   "rainslasher",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-11-24 06:00:00",
+  "end": "2021-12-14 17:59:59",
+  "featured": [
+   "freedom-sworn",
+   "song_of_broken_pines",
+   "wine_and_song",
+   "alley_hunter",
+   "lions_roar",
+   "sacrificial_greatsword",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2021-12-14 18:00:00",
+  "end": "2022-01-04 17:59:59",
+  "featured": [
+   "redhorn_stonethresher",
+   "skyward_harp",
+   "the_alley_flash",
+   "mitternachts_waltz",
+   "the_bell",
+   "favonius_lance",
+   "sacrificial_fragments"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-01-05 06:00:00",
+  "end": "2022-01-25 17:59:59",
+  "featured": [
+   "calamity_queller",
+   "primordial_jade_winged-spear",
+   "lithic_spear",
+   "the_flute",
+   "favonius_greatsword",
+   "the_widsith",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-01-25 18:00:00",
+  "end": "2022-02-15 14:59:59",
+  "featured": [
+   "amos_bow",
+   "vortex_vanquisher",
+   "lithic_blade",
+   "favonius_sword",
+   "dragons_bane",
+   "favonius_codex",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-02-16 06:00:00",
+  "end": "2022-03-08 17:59:59",
+  "featured": [
+   "kaguras_verity",
+   "primordial_jade_cutter",
+   "wavebreakers_fin",
+   "sacrificial_sword",
+   "rainslasher",
+   "eye_of_perception",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-03-08 18:00:00",
+  "end": "2022-03-29 14:59:59",
+  "featured": [
+   "engulfing_lightning",
+   "everlasting_moonglow",
+   "akuoumaru",
+   "mouuns_moon",
+   "lions_roar",
+   "favonius_lance",
+   "sacrificial_fragments"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-03-30 06:00:00",
+  "end": "2022-04-19 17:59:59",
+  "featured": [
+   "haran_geppaku_futsu",
+   "elegy_for_the_end",
+   "the_flute",
+   "sacrificial_greatsword",
+   "dragons_bane",
+   "the_widsith",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-04-19 18:00:00",
+  "end": "2022-05-31 05:59:59",
+  "featured": [
+   "mistsplitter_reforged",
+   "the_unforged",
+   "favonius_sword",
+   "the_bell",
+   "favonius_lance",
+   "favonius_codex",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-05-31 09:00:00",
+  "end": "2022-06-21 17:59:59",
+  "featured": [
+   "aqua_simulacra",
+   "primordial_jade_winged-spear",
+   "lithic_spear",
+   "sacrificial_sword",
+   "favonius_greatsword",
+   "eye_of_perception",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-06-21 18:00:00",
+  "end": "2022-07-12 14:59:59",
+  "featured": [
+   "redhorn_stonethresher",
+   "memory_of_dust",
+   "lithic_blade",
+   "lions_roar",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-07-13 06:00:00",
+  "end": "2022-08-02 17:59:59",
+  "featured": [
+   "freedom-sworn",
+   "lost_prayer_to_the_sacred_winds",
+   "the_alley_flash",
+   "mitternachts_waltz",
+   "rainslasher",
+   "favonius_lance",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-08-02 18:00:00",
+  "end": "2022-08-23 14:59:59",
+  "featured": [
+   "thundering_pulse",
+   "summit_shaper",
+   "wine_and_song",
+   "alley_hunter",
+   "the_flute",
+   "sacrificial_greatsword",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-08-24 06:00:00",
+  "end": "2022-09-09 17:59:59",
+  "featured": [
+   "hunters_path",
+   "vortex_vanquisher",
+   "favonius_sword",
+   "the_bell",
+   "favonius_lance",
+   "favonius_codex",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-09-09 18:00:00",
+  "end": "2022-09-27 14:59:59",
+  "featured": [
+   "amos_bow",
+   "everlasting_moonglow",
+   "sacrificial_sword",
+   "favonius_greatsword",
+   "dragons_bane",
+   "eye_of_perception",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-09-28 06:00:00",
+  "end": "2022-10-14 17:59:59",
+  "featured": [
+   "staff_of_the_scarlet_sands",
+   "elegy_for_the_end",
+   "makhaira_aquamarine",
+   "lions_roar",
+   "favonius_lance",
+   "sacrificial_fragments",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-10-14 18:00:00",
+  "end": "2022-11-01 14:59:59",
+  "featured": [
+   "key_of_khaj-nisut",
+   "primordial_jade_cutter",
+   "xiphos_moonlight",
+   "wandering_evenstar",
+   "rainslasher",
+   "dragons_bane",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-11-02 06:00:00",
+  "end": "2022-11-18 17:59:59",
+  "featured": [
+   "a_thousand_floating_dreams",
+   "thundering_pulse",
+   "the_flute",
+   "sacrificial_greatsword",
+   "favonius_lance",
+   "the_widsith",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-11-18 18:00:00",
+  "end": "2022-12-06 14:59:59",
+  "featured": [
+   "kaguras_verity",
+   "polar_star",
+   "favonius_sword",
+   "the_bell",
+   "dragons_bane",
+   "favonius_codex",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-12-07 06:00:00",
+  "end": "2022-12-27 17:59:59",
+  "featured": [
+   "tulaytullahs_remembrance",
+   "redhorn_stonethresher",
+   "wavebreakers_fin",
+   "sacrificial_sword",
+   "favonius_greatsword",
+   "eye_of_perception",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2022-12-27 18:00:00",
+  "end": "2023-01-17 14:59:59",
+  "featured": [
+   "engulfing_lightning",
+   "haran_geppaku_futsu",
+   "akuoumaru",
+   "mouuns_moon",
+   "lions_roar",
+   "favonius_lance",
+   "sacrificial_fragments"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-01-18 06:00:00",
+  "end": "2023-02-07 17:59:59",
+  "featured": [
+   "light_of_foliar_incision",
+   "primordial_jade_winged-spear",
+   "lithic_spear",
+   "the_flute",
+   "rainslasher",
+   "the_widsith",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-02-07 18:00:00",
+  "end": "2023-02-28 14:59:59",
+  "featured": [
+   "staff_of_homa",
+   "aqua_simulacra",
+   "lithic_blade",
+   "favonius_sword",
+   "dragons_bane",
+   "favonius_codex",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-03-01 06:00:00",
+  "end": "2023-03-21 17:59:59",
+  "featured": [
+   "beacon_of_the_reed_sea",
+   "staff_of_the_scarlet_sands",
+   "the_alley_flash",
+   "alley_hunter",
+   "sacrificial_greatsword",
+   "dragons_bane",
+   "eye_of_perception"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-03-21 18:00:00",
+  "end": "2023-04-11 14:59:59",
+  "featured": [
+   "calamity_queller",
+   "mistsplitter_reforged",
+   "wine_and_song",
+   "sacrificial_sword",
+   "the_bell",
+   "favonius_lance",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-04-12 06:00:00",
+  "end": "2023-05-02 17:59:59",
+  "featured": [
+   "key_of_khaj-nisut",
+   "a_thousand_floating_dreams",
+   "xiphos_moonlight",
+   "favonius_greatsword",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-05-02 18:00:00",
+  "end": "2023-05-23 14:59:59",
+  "featured": [
+   "jadefalls_splendor",
+   "amos_bow",
+   "makhaira_aquamarine",
+   "wandering_evenstar",
+   "lions_roar",
+   "favonius_lance",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-05-24 06:00:00",
+  "end": "2023-06-13 17:59:59",
+  "featured": [
+   "thundering_pulse",
+   "kaguras_verity",
+   "akuoumaru",
+   "the_flute",
+   "dragons_bane",
+   "the_widsith",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-06-13 18:00:00",
+  "end": "2023-07-04 14:59:59",
+  "featured": [
+   "freedom-sworn",
+   "light_of_foliar_incision",
+   "wavebreakers_fin",
+   "mouuns_moon",
+   "favonius_sword",
+   "sacrificial_greatsword",
+   "favonius_codex"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-07-05 06:00:00",
+  "end": "2023-07-25 17:59:59",
+  "featured": [
+   "song_of_broken_pines",
+   "lost_prayer_to_the_sacred_winds",
+   "the_alley_flash",
+   "alley_hunter",
+   "rainslasher",
+   "favonius_lance",
+   "eye_of_perception"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-07-25 18:00:00",
+  "end": "2023-08-15 17:59:59",
+  "featured": [
+   "everlasting_moonglow",
+   "tulaytullahs_remembrance",
+   "wine_and_song",
+   "lions_roar",
+   "the_bell",
+   "dragons_bane",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-08-16 06:00:00",
+  "end": "2023-09-05 17:59:59",
+  "featured": [
+   "the_first_great_magic",
+   "aqua_simulacra",
+   "sacrificial_sword",
+   "favonius_greatsword",
+   "favonius_lance",
+   "sacrificial_fragments",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-09-05 18:00:00",
+  "end": "2023-09-26 14:59:59",
+  "featured": [
+   "polar_star",
+   "vortex_vanquisher",
+   "the_flute",
+   "sacrificial_greatsword",
+   "dragons_bane",
+   "the_widsith",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-09-27 06:00:00",
+  "end": "2023-10-17 17:59:59",
+  "featured": [
+   "tome_of_the_eternal_flow",
+   "staff_of_homa",
+   "the_dockhands_assistant",
+   "portable_power_saw",
+   "mitternachts_waltz",
+   "favonius_lance",
+   "favonius_codex"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-10-17 18:00:00",
+  "end": "2023-11-07 14:59:59",
+  "featured": [
+   "cashflow_supervision",
+   "elegy_for_the_end",
+   "prospectors_drill",
+   "range_gauge",
+   "favonius_sword",
+   "rainslasher",
+   "eye_of_perception"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-11-08 06:00:00",
+  "end": "2023-11-28 17:59:59",
+  "featured": [
+   "splendor_of_tranquil_waters",
+   "jadefalls_splendor",
+   "sacrificial_sword",
+   "the_bell",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-11-28 18:00:00",
+  "end": "2023-12-19 14:59:59",
+  "featured": [
+   "staff_of_the_scarlet_sands",
+   "haran_geppaku_futsu",
+   "lions_roar",
+   "the_widsith",
+   "favonius_warbow",
+   "favonius_greatsword",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2023-12-20 06:00:00",
+  "end": "2024-01-09 17:59:59",
+  "featured": [
+   "verdict",
+   "mistsplitter_reforged",
+   "akuoumaru",
+   "mouuns_moon",
+   "the_flute",
+   "dragons_bane",
+   "favonius_codex"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-01-09 18:00:00",
+  "end": "2024-01-30 14:59:00",
+  "featured": [
+   "engulfing_lightning",
+   "thundering_pulse",
+   "wavebreakers_fin",
+   "favonius_sword",
+   "rainslasher",
+   "eye_of_perception",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-01-31 06:00:00",
+  "end": "2024-02-20 17:59:00",
+  "featured": [
+   "cranes_echoing_call",
+   "a_thousand_floating_dreams",
+   "lithic_spear",
+   "sacrificial_sword",
+   "sacrificial_greatsword",
+   "sacrificial_fragments",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-02-20 18:00:00",
+  "end": "2024-03-12 14:59:00",
+  "featured": [
+   "primordial_jade_winged-spear",
+   "kaguras_verity",
+   "lithic_blade",
+   "lions_roar",
+   "favonius_lance",
+   "the_widsith",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-03-13 06:00:00",
+  "end": "2024-04-02 17:59:00",
+  "featured": [
+   "uraku_misugiri",
+   "redhorn_stonethresher",
+   "the_alley_flash",
+   "alley_hunter",
+   "the_bell",
+   "dragons_bane",
+   "favonius_codex"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-04-02 18:00:00",
+  "end": "2024-04-23 14:59:00",
+  "featured": [
+   "tome_of_the_eternal_flow",
+   "freedom-sworn",
+   "wine_and_song",
+   "mitternachts_waltz",
+   "the_flute",
+   "favonius_greatsword",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-04-24 06:00:00",
+  "end": "2024-05-14 17:59:00",
+  "featured": [
+   "crimson_moons_semblance",
+   "the_first_great_magic",
+   "the_dockhands_assistant",
+   "portable_power_saw",
+   "dragons_bane",
+   "eye_of_perception",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-05-14 18:00:00",
+  "end": "2024-06-04 14:59:00",
+  "featured": [
+   "tulaytullahs_remembrance",
+   "jadefalls_splendor",
+   "prospectors_drill",
+   "range_gauge",
+   "favonius_sword",
+   "rainslasher",
+   "sacrificial_fragments"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-06-05 06:00:00",
+  "end": "2024-06-25 17:59:00",
+  "featured": [
+   "absolution",
+   "light_of_foliar_incision",
+   "lithic_spear",
+   "sacrificial_sword",
+   "sacrificial_greatsword",
+   "the_widsith",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-06-25 18:00:00",
+  "end": "2024-07-16 14:59:00",
+  "featured": [
+   "silvershower_heartstrings",
+   "splendor_of_tranquil_waters",
+   "lithic_blade",
+   "lions_roar",
+   "favonius_lance",
+   "favonius_codex",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-07-17 06:00:00",
+  "end": "2024-08-06 17:59:00",
+  "featured": [
+   "verdict",
+   "key_of_khaj-nisut",
+   "xiphos_moonlight",
+   "the_bell",
+   "dragons_bane",
+   "eye_of_perception",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-08-06 18:00:00",
+  "end": "2024-08-27 14:59:00",
+  "featured": [
+   "lumidouce_elegy",
+   "aqua_simulacra",
+   "makhaira_aquamarine",
+   "wandering_evenstar",
+   "the_flute",
+   "favonius_lance",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-08-28 06:00:00",
+  "end": "2024-09-17 17:59:00",
+  "featured": [
+   "surfs_up",
+   "freedom-sworn",
+   "favonius_sword",
+   "favonius_greatsword",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-09-17 18:00:00",
+  "end": "2024-10-08 14:59:00",
+  "featured": [
+   "fang_of_the_mountain_king",
+   "engulfing_lightning",
+   "sacrificial_sword",
+   "rainslasher",
+   "favonius_lance",
+   "the_widsith",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-10-09 06:00:00",
+  "end": "2024-10-29 17:59:00",
+  "featured": [
+   "peak_patrol_song",
+   "uraku_misugiri",
+   "sturdy_bone",
+   "mountain-bracing_bolt",
+   "sacrificial_greatsword",
+   "favonius_codex",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-10-29 18:00:00",
+  "end": "2024-11-19 14:59:00",
+  "featured": [
+   "a_thousand_floating_dreams",
+   "staff_of_homa",
+   "fruitful_hook",
+   "lions_roar",
+   "dragons_bane",
+   "eye_of_perception",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-11-20 06:00:00",
+  "end": "2024-12-10 17:59:00",
+  "featured": [
+   "astral_vultures_crimson_plumage",
+   "the_first_great_magic",
+   "waveriding_whirl",
+   "flower-wreathed_feathers",
+   "the_flute",
+   "the_bell",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2024-12-10 18:00:00",
+  "end": "2024-12-31 14:59:00",
+  "featured": [
+   "tome_of_the_eternal_flow",
+   "vortex_vanquisher",
+   "mitternachts_waltz",
+   "favonius_sword",
+   "favonius_greatsword",
+   "dragons_bane",
+   "sacrificial_fragments"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-01-01 06:00:00",
+  "end": "2025-01-21 17:59:00",
+  "featured": [
+   "a_thousand_blazing_suns",
+   "starcallers_watch",
+   "lithic_blade",
+   "sacrificial_sword",
+   "favonius_lance",
+   "favonius_codex",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-01-21 18:00:00",
+  "end": "2025-02-11 14:59:00",
+  "featured": [
+   "crimson_moons_semblance",
+   "absolution",
+   "lithic_spear",
+   "lions_roar",
+   "rainslasher",
+   "the_widsith",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-02-12 06:00:00",
+  "end": "2025-03-04 17:59:00",
+  "featured": [
+   "sunny_morning_sleep-in",
+   "silvershower_heartstrings",
+   "akuoumaru",
+   "wavebreakers_fin",
+   "mouuns_moon",
+   "the_flute",
+   "eye_of_perception"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-03-04 18:00:00",
+  "end": "2025-03-25 14:59:00",
+  "featured": [
+   "splendor_of_tranquil_waters",
+   "cashflow_supervision",
+   "favonius_sword",
+   "sacrificial_greatsword",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-03-26 06:00:00",
+  "end": "2025-04-15 17:59:00",
+  "featured": [
+   "vivid_notions",
+   "cranes_echoing_call",
+   "sturdy_bone",
+   "fruitful_hook",
+   "mountain-bracing_bolt",
+   "waveriding_whirl",
+   "flower-wreathed_feathers"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-04-15 18:00:00",
+  "end": "2025-05-06 14:59:00",
+  "featured": [
+   "peak_patrol_song",
+   "elegy_for_the_end",
+   "sacrificial_sword",
+   "the_bell",
+   "favonius_lance",
+   "favonius_codex",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-05-07 06:00:00",
+  "end": "2025-05-27 17:59:00",
+  "featured": [
+   "symphonist_of_scents",
+   "verdict",
+   "the_dockhands_assistant",
+   "portable_power_saw",
+   "prospectors_drill",
+   "range_gauge",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-05-27 18:00:00",
+  "end": "2025-06-17 14:59:00",
+  "featured": [
+   "fang_of_the_mountain_king",
+   "engulfing_lightning",
+   "lions_roar",
+   "favonius_greatsword",
+   "dragons_bane",
+   "eye_of_perception",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-06-18 06:00:00",
+  "end": "2025-07-08 17:59:00",
+  "featured": [
+   "azurelight",
+   "calamity_queller",
+   "xiphos_moonlight",
+   "makhaira_aquamarine",
+   "wandering_evenstar",
+   "favonius_lance",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-07-08 18:00:00",
+  "end": "2025-07-29 14:59:00",
+  "featured": [
+   "a_thousand_blazing_suns",
+   "calamity_queller",
+   "the_flute",
+   "rainslasher",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-07-30 06:00:00",
+  "end": "2025-08-19 17:59:00",
+  "featured": [
+   "fractured_halo",
+   "starcallers_watch",
+   "sturdy_bone",
+   "mountain-bracing_bolt",
+   "sacrificial_greatsword",
+   "favonius_codex",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-08-19 18:00:00",
+  "end": "2025-09-09 14:59:00",
+  "featured": [
+   "surfs_up",
+   "astral_vultures_crimson_plumage",
+   "fruitful_hook",
+   "waveriding_whirl",
+   "flower-wreathed_feathers",
+   "favonius_sword",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-09-10 06:00:00",
+  "end": "2025-09-30 17:59:00",
+  "featured": [
+   "nightweavers_looking_glass",
+   "a_thousand_floating_dreams",
+   "the_flute",
+   "sacrificial_greatsword",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-09-30 18:00:00",
+  "end": "2025-10-21 17:59:00",
+  "featured": [
+   "bloodsoaked_ruins",
+   "aqua_simulacra",
+   "lions_roar",
+   "favonius_greatsword",
+   "favonius_lance",
+   "favonius_codex",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-10-22 06:00:00",
+  "end": "2025-11-11 17:59:00",
+  "featured": [
+   "reliquary_of_truth",
+   "splendor_of_tranquil_waters",
+   "moonweavers_dawn",
+   "sacrificers_staff",
+   "dawning_frost",
+   "the_bell",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-11-11 18:00:00",
+  "end": "2025-12-02 14:59:00",
+  "featured": [
+   "crimson_moons_semblance",
+   "vortex_vanquisher",
+   "the_dockhands_assistant",
+   "portable_power_saw",
+   "range_gauge",
+   "dragons_bane",
+   "sacrificial_fragments"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-12-03 06:00:00",
+  "end": "2025-12-23 17:59:00",
+  "featured": [
+   "athame_artis",
+   "the_daybreak_chronicles",
+   "the_alley_flash",
+   "prospectors_drill",
+   "wine_and_song",
+   "rainslasher",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2025-12-23 18:00:00",
+  "end": "2026-01-13 14:59:00",
+  "featured": [
+   "vivid_notions",
+   "peak_patrol_song",
+   "fruitful_hook",
+   "alley_hunter",
+   "favonius_sword",
+   "favonius_lance",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-01-14 06:00:00",
+  "end": "2026-02-03 17:59:00",
+  "featured": [
+   "nocturnes_curtain_call",
+   "fractured_halo",
+   "mountain-bracing_bolt",
+   "waveriding_whirl",
+   "mitternachts_waltz",
+   "the_flute",
+   "sacrificial_greatsword"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-02-03 18:00:00",
+  "end": "2026-02-24 14:59:00",
+  "featured": [
+   "lightbearing_moonshard",
+   "tome_of_the_eternal_flow",
+   "xiphos_moonlight",
+   "favonius_greatsword",
+   "dragons_bane",
+   "eye_of_perception",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-02-25 06:00:00",
+  "end": "2026-03-17 17:59:00",
+  "featured": [
+   "gest_of_the_mighty_wolf",
+   "bloodsoaked_ruins",
+   "sacrificers_staff",
+   "favonius_sword",
+   "favonius_greatsword",
+   "sacrificial_fragments",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-03-17 18:00:00",
+  "end": "2026-04-07 14:59:00",
+  "featured": [
+   "azurelight",
+   "symphonist_of_scents",
+   "the_flute",
+   "the_bell",
+   "favonius_lance",
+   "favonius_codex",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-04-08 06:00:00",
+  "end": "2026-04-28 17:59:00",
+  "featured": [
+   "golden_frostbound_oath",
+   "astral_vultures_crimson_plumage",
+   "flower-wreathed_feathers",
+   "lions_roar",
+   "sacrificial_greatsword",
+   "dragons_bane",
+   "eye_of_perception"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-04-28 18:00:00",
+  "end": "2026-05-19 14:59:00",
+  "featured": [
+   "nightweavers_looking_glass",
+   "reliquary_of_truth",
+   "dawning_frost",
+   "sacrificial_sword",
+   "rainslasher",
+   "favonius_lance",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-05-20 06:00:00",
+  "end": "2026-06-09 17:59:00",
+  "featured": [
+   "angelos_heptades",
+   "athame_artis",
+   "moonweavers_dawn",
+   "mitternachts_waltz",
+   "the_bell",
+   "dragons_bane",
+   "the_widsith"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-06-09 18:00:00",
+  "end": "2026-06-30 14:59:00",
+  "featured": [
+   "disaster_and_remorse",
+   "a_thousand_blazing_suns",
+   "the_alley_flash",
+   "wine_and_song",
+   "alley_hunter",
+   "rainslasher",
+   "favonius_lance"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-07-01 06:00:00",
+  "end": "2026-07-21 17:59:00",
+  "featured": [
+   "a_teaspoon_of_transcendence",
+   "starcallers_watch",
+   "favonius_sword",
+   "rainslasher",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-07-21 18:00:00",
+  "end": "2026-08-11 14:59:00",
+  "featured": [
+   "nocturnes_curtain_call",
+   "engulfing_lightning",
+   "waveriding_whirl",
+   "sacrificial_sword",
+   "the_bell",
+   "favonius_lance",
+   "favonius_warbow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-08-12 06:00:00",
+  "end": "2026-09-01 17:59:00",
+  "featured": [
+   "whitelake_frostfeather",
+   "crimson_moons_semblance",
+   "favonius_sword",
+   "the_bell",
+   "dragons_bane",
+   "sacrificial_fragments",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-09-01 18:00:00",
+  "end": "2026-09-22 14:59:00",
+  "featured": [
+   "bloodsoaked_ruins",
+   "fractured_halo",
+   "the_flute",
+   "favonius_greatsword",
+   "favonius_lance",
+   "eye_of_perception",
+   "the_stringless"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-09-23 06:00:00",
+  "end": "2026-10-13 17:59:59",
+  "featured": [
+   "beyond_the_chrysalis",
+   "hymn_of_the_maelstrom",
+   "new_bough",
+   "winters_heavy_heart",
+   "breezeborne_refrain",
+   "favonius_greatsword",
+   "dragons_bane"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-10-13 18:00:00",
+  "end": "2026-11-03 14:59:59",
+  "featured": [
+   "azurelight",
+   "symphonist_of_scents",
+   "sturdy_bone",
+   "sacrificial_greatsword",
+   "favonius_lance",
+   "the_widsith",
+   "sacrificial_bow"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-11-04 06:00:00",
+  "end": "2026-11-24 17:59:59",
+  "featured": [
+   "starsealed_edict",
+   "splendor_of_tranquil_waters",
+   "the_dockhands_assistant",
+   "prospectors_drill",
+   "dawning_frost",
+   "rainslasher",
+   "rust"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-11-24 18:00:00",
+  "end": "2026-12-15 14:59:59",
+  "featured": [
+   "lightbearing_moonshard",
+   "golden_frostbound_oath",
+   "portable_power_saw",
+   "range_gauge",
+   "sacrificial_sword",
+   "favonius_lance",
+   "eye_of_perception"
+  ]
+ },
+ {
+  "kind": "weapons",
+  "start": "2026-12-16 06:00:00",
+  "end": "2027-01-05 17:59:59",
+  "featured": [
+   "silverdawn",
+   "torrents_of_spring",
+   "breezeborne_refrain",
+   "lions_roar",
+   "rainslasher",
+   "favonius_lance",
+   "sacrificial_fragments"
+  ]
+ }
+]

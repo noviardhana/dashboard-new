@@ -1,0 +1,4 @@
+banner_type,count,mean,median,min,max,std
+Character Event,54,58.22,75.0,1.0,84.0,27.97
+Weapon Event,21,49.95,64.0,3.0,70.0,22.49
+Standard,13,62.23,76.0,5.0,80.0,25.8
