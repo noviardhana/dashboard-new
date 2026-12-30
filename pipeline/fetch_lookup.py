@@ -88,16 +88,27 @@ def parse_banners(js_text: str) -> list:
     return out
 
 
+def parse_hsr_banners(raw: dict) -> list:
+    """index.json -> [{type, start, end, rateup, rateup4}] of the dated event banners (times are Unix seconds)."""
+    return [{"type": b["gacha_type"], "start": b["start_time"], "end": b["end_time"], "rateup": b["rateup"],
+             "rateup4": b.get("rateup4") or []}
+            for b in raw.get("banners", []) if b.get("start_time") and b.get("end_time") and b.get("rateup")]
+
+
 def fetch_gi_banners(path) -> str:
     """Same safety rule as the lookups: never replace a good file with a clearly smaller one."""
-    print(f"Fetching {GI_BANNERS_URL} ...")
+    return _save_banners(path, GI_BANNERS_URL, parse_banners, 100)
+
+
+def _save_banners(path, url: str, parse, minimum: int) -> str:
+    print(f"Fetching {url} ...")
     try:
-        banners = parse_banners(fetch_text(GI_BANNERS_URL))
-    except ConnectionError as exc:
+        banners = parse(fetch_text(url))
+    except (ConnectionError, ValueError, KeyError) as exc:
         log.error(f"{exc}")
         return "kept" if path.exists() else "failed"
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    if len(banners) < max(100, 0.95 * len(previous)):
+    if len(banners) < max(minimum, 0.95 * len(previous)):
         log.warning(f"only {len(banners)} banner(s) parsed; {path.name} not written")
         return "kept" if previous else "failed"
     path.write_text(json.dumps(banners, indent=1), encoding="utf-8")
@@ -109,6 +120,8 @@ def fetch_gi_banners(path) -> str:
 # Honkai: Star Rail
 # ---------------------------------------------------------------------------
 HSR_BASE_URL = "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_new/en"
+# Banners with their rate-up 5* and 4* (third-party list, GPL-3.0)
+HSR_BANNERS_URL = "https://raw.githubusercontent.com/sorrainee/hsr-warp-banner-history/main/index.json"
 HSR_SOURCES = {  # output file -> (url, minimum number of items)
     "hsr_char_full.json": (f"{HSR_BASE_URL}/characters.json", 30),
     "hsr_lc_full.json": (f"{HSR_BASE_URL}/light_cones.json", 50),
@@ -151,6 +164,9 @@ def main(argv=None) -> int:
         results[filename] = publish_lookup(out_path, lookup, min_items, force=args.force)
     if args.game == "gi":
         results["gi_banners.json"] = fetch_gi_banners(DATA_DIR / "gi_banners.json")
+    else:
+        results["hsr_banners.json"] = _save_banners(DATA_DIR / "hsr_banners.json", HSR_BANNERS_URL,
+                                                    lambda text: parse_hsr_banners(json.loads(text)), 100)
 
     results[f"achievements_lookup_{args.game}.json"] = achievements.fetch(args.game)
 

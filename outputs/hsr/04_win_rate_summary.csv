@@ -1,5 +1,7 @@
 banner_type,rarity,era,n_decisive,win_rate_pct,baseline_pct
-Character Event,5,,40,62.5,50.0
-Collab Character Event,5,,3,66.66666666666666,50.0
+Character Event,4,,229,47.59825327510917,
+Character Event,5,,34,64.70588235294117,50.0
+Collab Character Event,5,,2,50.0,50.0
 Collab Light Cone Event,5,,1,100.0,75.0
+Light Cone Event,4,,87,80.45977011494253,
 Light Cone Event,5,,11,72.72727272727273,75.0

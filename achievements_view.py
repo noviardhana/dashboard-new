@@ -9,6 +9,7 @@ import re
 import pandas as pd
 import streamlit as st
 
+from analytics.accounts import ordered_accounts, uid_names
 from pipeline.achievements import csv_path
 
 PAGE_SIZE = 15
@@ -95,9 +96,11 @@ def _render(cfg):
         st.warning(f"{path.name} not found. Run: python -m pipeline all --no-sync")
         return
     df = pd.read_csv(path, dtype={"version": str})
-    accounts = df["account"].unique().tolist()
+    names = uid_names(df)
+    accounts, default = ordered_accounts(df)
     if len(accounts) > 1:
-        df = df[df["account"] == st.selectbox("Account", accounts, key=f"{k}_ach_account")]
+        df = df[df["account"] == st.selectbox("Account (UID)", accounts, index=default, format_func=names.get,
+                                              key=f"{k}_ach_account")]
     currency = cfg.currency
     has_version = df["version"].notna().any()
     has_hidden = df["hidden"].notna().any()

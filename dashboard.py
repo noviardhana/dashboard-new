@@ -44,6 +44,7 @@ from components import block_label, chart_note, badge, kpi_card
 
 from pipeline.luck import MIN_LUCK_5STAR, compute_luck, rateup_era, rateup_expected
 from achievements_view import render_achievements
+from analytics.accounts import by_uid, uid_names
 from viewer_view import render_viewer
 from analytics.data_loader import load_data as load_normalized_data
 from analytics.metrics import build_summary_stats as metric_summary_stats, current_pity, overall_luck
@@ -398,11 +399,8 @@ def load_data(filepath: str, mtime: float, game_key: str) -> pd.DataFrame:
 
 
 def account_order(df: pd.DataFrame) -> list:
-    """Main account first (name contains 'main', otherwise the most pulls), rest A-Z."""
-    counts = df["account"].value_counts()
-    mains = [a for a in counts.index if "main" in str(a).lower()]
-    main = mains[0] if mains else counts.idxmax()
-    return [main] + sorted(a for a in df["account"].unique() if a != main)
+    """Accounts (already renamed to "UID <n>"), lowest UID first."""
+    return by_uid(df["account"].unique())
 
 
 def luck_table(df: pd.DataFrame, cfg: GameConfig) -> pd.DataFrame:
@@ -540,7 +538,7 @@ def render_pity_section(df: pd.DataFrame, cfg: GameConfig):
     if len(accounts) <= 1:
         render_pity_cards(df, cfg)
         return
-    tabs = st.tabs(accounts)
+    tabs = st.tabs(accounts, default=df.attrs.get("main_account"))
     for tab, acc in zip(tabs, accounts):
         with tab:
             render_pity_cards(df[df["account"] == acc], cfg)
@@ -1609,7 +1607,11 @@ def render_game(cfg: GameConfig, path: Path):
         st.warning(f"{path.name} contains no usable rows.")
         return
 
+    names = uid_names(df)
+    df = df.assign(account=df["account"].map(names).astype("string"))
     accounts = account_order(df)
+    main_account = names.get("main", accounts[0])
+    df.attrs["main_account"] = main_account
 
     # ---- Full-width filter panel -------------------------------------------
     with st.container(border=True, key=f"{k}_filter_panel"):
@@ -1621,7 +1623,7 @@ def render_game(cfg: GameConfig, path: Path):
             scope = st.selectbox(
                 "Account",
                 accounts + (["All accounts"] if len(accounts) > 1 else []),
-                index=0,
+                index=accounts.index(main_account),
                 key=f"{k}_scope",
                 help="Choose one account or combine all accounts.",
             )
@@ -1761,6 +1763,8 @@ def main():
     st.sidebar.markdown("---")
     st.sidebar.caption("Each game is analysed independently. Filters apply only to the selected game.")
 
+    if page != "Viewer":
+        st.session_state.pop("vw_shown", None)
     if page == "Achievements":
         render_achievements(GAMES[game])
     elif page == "Viewer":

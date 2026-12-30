@@ -14,10 +14,19 @@ def pull(i, item_id, kind="character", ts="2025-03-01T00:00:00Z"):
     return {"id": str(i), "item_id": item_id, "type": kind, "timestamp": ts, "official": True}
 
 
+def _ts(day):
+    return pd.Timestamp(day, tz="UTC").timestamp()
+
+
+HSR_BANNERS = [   # Blade's rerun, with one rate-up 4*
+    {"type": "11", "start": _ts("2025-07-23"), "end": _ts("2025-08-13"), "rateup": 1205, "rateup4": [1001]},
+]
+
+
 def rows(pulls, game="gi", banner="character", lookups=None):
     account = {"uid": 800000000, "banners": {banner: pulls}}
     lookups = lookups or {"character": CHARS, "weapon": WEAPONS}
-    return preprocess.build_rows(game, account, "main", lookups, "Asia/Jakarta", BANNERS)
+    return preprocess.build_rows(game, account, "main", lookups, "Asia/Jakarta", BANNERS, HSR_BANNERS)
 
 
 def test_pity_counts_per_banner_and_resets():
@@ -73,3 +82,11 @@ def test_star_rail_celestial_invitation():
     out = rows([pull(0, 1205, ts="2026-01-01T00:00:00Z"), pull(1, 1310, ts="2026-01-02T00:00:00Z")],
                game="hsr", lookups=lookups)
     assert [r["win_50_50"] for r in out] == ["Lose", "Guaranteed"]
+
+
+def test_star_rail_four_star_rate_up():
+    lookups = {"character": {"1001": {"name": "March 7th", "rarity": 4}, "1008": {"name": "Arlan", "rarity": 4}}}
+    got = rows([pull(0, 1008, ts="2025-07-25T00:00:00Z"), pull(1, 1001, ts="2025-07-26T00:00:00Z"),
+                pull(2, 1001, ts="2025-07-27T00:00:00Z"), pull(3, 1001, ts="2026-01-01T00:00:00Z")],
+               game="hsr", lookups=lookups)
+    assert [r["win_50_50"] for r in got] == ["Lose", "Guaranteed", "Win", None]

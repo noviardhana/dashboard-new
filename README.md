@@ -44,10 +44,12 @@ Analytics, an interactive dashboard and an optional auto-updating Google Sheet b
 
 | Feature | Description |
 |---|---|
-| **Analytics** | Pulls by rarity, monthly timeline, 5★ pity, 50/50 win rate, top items, Luck Score |
-| **Dashboard** (Streamlit) | Game picker, filters (account, banners, date range), KPIs, banner pity meters, analysis tabs (pity, hazard rate, luck, 50/50, items, history), CSV export |
+| **Viewer** (Streamlit, default page) | Banner cards, statistics and the icon grid or list of every pull, colour-coded by pity and 50/50 result |
+| **Analytics** (Streamlit) | Filters (account, banners, date range), KPIs, executive summary or account comparison, donut, dumbbell and gauge charts, CSV export |
+| **Achievements** (Streamlit) | Progress per series with filters and search |
+| **Reports** | PNG and CSV files per game in `outputs/` |
 | **Google Sheets** (optional) | One tab per account, one table per banner |
-| **CI** | GitHub Actions rebuilds data and outputs whenever a new export is pushed |
+| **CI** | GitHub Actions rebuilds data and outputs when a new export is pushed |
 
 ## 🚀 Quick Start
 
@@ -83,24 +85,27 @@ Games are detected from the files in `data/`. CI runs the Python version in `run
 
 ```
 .
-├── dashboard.py              # Streamlit dashboard (UI and chart assembly)
+├── dashboard.py              # Streamlit app: navigation and the Analytics page
+├── viewer_view.py            # dashboard page: wish / warp viewer
 ├── achievements_view.py      # dashboard page: achievements
 ├── charts.py                 # reusable Plotly chart helpers
 ├── components.py             # reusable HTML/UI helpers (KPI cards, badges)
 ├── insights.py               # "what it shows" texts for sections and charts
 ├── analytics/                # UI-independent data layer used by the dashboard
 │   ├── __init__.py
+│   ├── accounts.py           # account labels (UID), order and default
 │   ├── data_loader.py        # CSV loading, normalization, integrity checks
 │   ├── filters.py            # account / banner / date filters
 │   └── metrics.py            # current pity, rate-up stats, summary stats
 ├── pipeline/                 # data and analytics scripts
 │   ├── __init__.py
+│   ├── achievements.py       # achievement data and the 09 report
 │   ├── __main__.py           # `python -m pipeline ...`
 │   ├── config.py             # pity rules, banners, colours, paths, timezone
 │   ├── luck.py               # Luck Score formula
 │   ├── utils.py              # logging, lookup download/validation, UID masking
 │   ├── stardb.py             # StarDB export reader
-│   ├── fetch_lookup.py       # item id -> name / rarity, GI banners (--game gi|hsr)
+│   ├── fetch_lookup.py       # item names / rarity and banner lists (--game gi|hsr)
 │   ├── preprocess.py         # StarDB export -> clean CSV         (--game gi|hsr)
 │   ├── analytics_core.py     # clean CSV -> outputs/           (--game gi|hsr)
 │   └── sync_gsheet.py        # clean CSV -> Google Sheet (optional)
@@ -116,7 +121,7 @@ Games are detected from the files in `data/`. CI runs the Python version in `run
 
 </details>
 
-`pipeline/` produces the data and the PNG/CSV reports; `analytics/`, `charts.py`, `components.py` and `insights.py` are used only by the dashboard. `pipeline/config.py` is the single source of truth for per-game settings.
+`pipeline/` produces the data and the PNG/CSV reports; `analytics/`, `viewer_view.py`, `achievements_view.py`, `charts.py`, `components.py` and `insights.py` are used only by the dashboard. `pipeline/config.py` is the single source of truth for per-game settings.
 
 ### Stage order
 
@@ -133,13 +138,36 @@ The StarDB export holds only item ids, types and UTC timestamps.
 
 - **Pity** is counted per banner from the first pull in the export.
 - **50/50, Genshin** (4★ and 5★): compared with the rate-up items of the banners running at that time (Paimon.moe banner list). Pulls outside every known banner get no result.
-- **50/50, Star Rail** (5★ only, estimate): a 5★ from the standard pool (`HSR_STANDARD_5` in `pipeline/config.py`) is a loss. From 3.2, a Celestial Invitation character (`HSR_INVITATION`) obtained on the Character Event warp outside its own rate-up window is a loss too. Add new rerun windows there. Anything else is a win.
+- **50/50, Star Rail** (estimate). 4★: compared with the rate-up 4★ of the Character / Light Cone banners running at that time ([hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history), third-party, GPL-3.0; no list for Collab banners). The list's switch times are not exact, so within 24 hours of a banner change the rate-up 4★ of both banners count. 5★: a 5★ from the standard pool (`HSR_STANDARD_5` in `pipeline/config.py`) is a loss, and from 3.2 so is a Celestial Invitation character (`HSR_INVITATION`) obtained outside its own rate-up banner. Anything else is a win.
 - **Time** is converted from UTC to `DEFAULT_TZ`.
 - Adventure Rank / World Level are not in the export.
 
-## 🖼️ Viewer
+## 🖥️ Dashboard
 
-The default dashboard page: one card per banner with the current 5★ / 4★ pity, banner statistics (average pity, rate-up win rate, longest streaks) and an icon grid or list of every pull. Icons are loaded by the browser from Paimon.moe (Genshin) and StarRailRes (Star Rail), so they need an internet connection. The charts of the previous dashboard are on the **Analytics** page.
+Pick the game and the page in the sidebar. Accounts are listed by UID, lowest first, and the `main` account is selected by default. With `GACHA_MASK_UID=1`, the Viewer shows the masked UID while Analytics falls back to `main`, `account2`, ….
+
+### Viewer
+
+- One card per banner with the current 5★ / 4★ pity. Character Event is selected when a game or account is opened.
+- Statistics of the chosen banner: pulls and currency spent, average pulls per 5★ / 4★, rate-up win rate, longest streaks.
+- History as an icon grid or list, with rarity buttons, sort order and search.
+
+| Colour | Pity | 50/50 (list view) |
+|---|---|---|
+| Green | Low (before soft pity) | Win |
+| Orange | Soft pity | – |
+| Red | Hard pity | Lose |
+| Blue | – | Guaranteed |
+
+Icons are loaded by the browser from Paimon.moe (Genshin) and StarRailRes (Star Rail), so they need an internet connection.
+
+### Analytics
+
+- **Executive summary:** key facts for one account, or a side-by-side table when **All accounts** is selected.
+- **Total pulls:** rarity donut and cumulative pulls with a marker on every 5★.
+- **Banner performance:** dumbbell charts of your average pity and win rate against the expected values (green = luckier, red = unluckier).
+- **Luck Score:** one gauge per account with its two components.
+- Further tabs: timeline, pity, hazard rate, 50/50, items and history.
 
 ## 🏆 Achievements
 
@@ -148,19 +176,19 @@ The **Achievements** page of the dashboard has filters (series, completion, vers
 ## 📊 Outputs
 
 - **Clean data:** `data/data_clean_gi.csv`, `data/data_clean_hsr.csv`
-- **Analytics:** `outputs/gi/` and `outputs/hsr/`, each insight as a `.csv` + `.png` pair:
+- **Analytics:** `outputs/gi/` and `outputs/hsr/`, mostly as `.csv` + `.png` pairs (the PNG reports name accounts `main`, `account2`, …):
 
 | # | Insight |
 |---|---|
-| 01 | Total pulls and account progress |
+| 01 | Total pulls and account progress (donut and cumulative line) |
 | 02 | Timeline |
 | 03 | 5★ pity distribution |
 | 04 | 50/50 win/lose |
-| 05 | Top characters and weapons / light cones |
-| 06 | Banner performance |
-| 07 | Luck Score |
+| 05 | Top items: one file for characters, one for weapons / light cones, each with 5★ and 4★ |
+| 06 | Banner performance (dumbbell: yours vs expected) |
+| 07 | Luck Score (gauge) |
 | 08 | Radiance check (Genshin only) |
-| 09 | Achievement progress per category |
+| 09 | Unfinished achievement series: remaining, percentage and Stellar Jade / Primogems left |
 
 ### Luck Score
 
@@ -205,7 +233,7 @@ Modules accept extra options when run directly, for example `python pipeline/pre
 
 - A StarDB export (`data/stardb-export*.json`)
 - `pipeline/`, `analytics/`, `tests/`
-- `dashboard.py`, `charts.py`, `components.py`, `insights.py`
+- `dashboard.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
 - `requirements*.txt`, `pytest.ini`, `runtime.txt`
 - The workflow file
 
@@ -293,6 +321,7 @@ The suite covers:
 |---|---|
 | "No export found" | Put `stardb-export-DD-MM-YYYY.json` in `data/` |
 | `FileNotFoundError` for lookup | Run `python -m pipeline fetch` first |
+| Icons are missing in the Viewer | Check the internet connection; a brand-new item may not have an image yet |
 | Rows without rarity / name mapping | New item: re-run `python -m pipeline fetch`, then `preprocess` |
 | `ModuleNotFoundError: pipeline` / `analytics` | Run `streamlit run dashboard.py` from the project root |
 | `git push` rejected | `git pull --rebase origin main`, then push |
@@ -301,4 +330,4 @@ The suite covers:
 
 ## 🙏 Credits
 
-Pull history from [StarDB](https://stardb.gg). Genshin item data from [EnkaNetwork](https://github.com/EnkaNetwork/API-docs), Genshin banners from [Paimon.moe](https://github.com/MadeBaruna/paimon-moe), Star Rail item data from [StarRailRes](https://github.com/Mar-7th/StarRailRes). Genshin Impact and Honkai: Star Rail are trademarks of HoYoverse/miHoYo. This is an independent, unaffiliated project.
+Pull history from [StarDB](https://stardb.gg). Genshin item data from [EnkaNetwork](https://github.com/EnkaNetwork/API-docs), Genshin banners from [Paimon.moe](https://github.com/MadeBaruna/paimon-moe), Star Rail item data from [StarRailRes](https://github.com/Mar-7th/StarRailRes), Star Rail banners from [hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history) (GPL-3.0). Genshin Impact and Honkai: Star Rail are trademarks of HoYoverse/miHoYo. This is an independent, unaffiliated project.

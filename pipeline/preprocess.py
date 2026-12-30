@@ -9,7 +9,8 @@ Output: data/data_clean_gi.csv, data/data_clean_hsr.csv
 The export holds only item ids, types and UTC timestamps, so these columns are COMPUTED:
     pity / pity4 / pity5  counted per banner from the first pull in the export
     win_50_50             Genshin : rate-up items of the banners running at that time (Paimon.moe banner list)
-                          Star Rail: 5* only; a 5* from the standard pool (config.HSR_STANDARD_5) or
+                          Star Rail: 4* by the rate-up list of hsr_banners.json (not for Collab);
+                          5*: a 5* from the standard pool (config.HSR_STANDARD_5) or
                           a Celestial Invitation character off its own banner (config.HSR_INVITATION) is a loss
                           "Guaranteed" = a rate-up item right after a loss of the same rarity and banner
 Time: `datetime` is converted from UTC to --tz (default Asia/Jakarta).
@@ -51,6 +52,11 @@ LOOKUPS = {
 }
 OUT = {"gi": GI_CLEAN, "hsr": HSR_CLEAN}
 GI_BANNER_FILE = DATA_DIR / "gi_banners.json"
+HSR_BANNER_FILE = DATA_DIR / "hsr_banners.json"
+# the start / end times of the Star Rail list can be most of a day off, so around a banner change the 4* of
+# both phases count as rate-up
+HSR_SWITCH_MARGIN = 24 * 3600
+HSR_EVENT_TYPE = {"Character Event": "11", "Light Cone Event": "12"}   # no 4* rate-up list for Collab
 GI_EVENT_KIND = {"Character Event": "characters", "Weapon Event": "weapons"}
 # UTC offset of the Genshin server by the first digit of the UID (Asia/TW = 8 is the default)
 GI_SERVER_OFFSET = {"6": -5, "7": 1}
@@ -77,17 +83,24 @@ def gi_featured(banners: list, kind: str, when_utc: pd.Timestamp, uid) -> set:
     return {s for b in banners if b["kind"] == kind and b["start"] <= stamp <= b["end"] for s in b["featured"]}
 
 
-def hsr_invitation_loss(item_id: int, when_utc: pd.Timestamp, uid) -> bool:
+def hsr_running(banners: list, gacha_type: str, when_utc: pd.Timestamp, margin: int = 0) -> list:
+    """Star Rail banners of `gacha_type` running at `when_utc`, give or take `margin` seconds."""
+    stamp = when_utc.timestamp()
+    return [b for b in banners if b["type"] == gacha_type and b["start"] - margin <= stamp <= b["end"] + margin]
+
+
+def hsr_invitation_loss(item_id: int, when_utc: pd.Timestamp, uid, hsr_banners: list) -> bool:
     """True if this is a Celestial Invitation character obtained outside its own rate-up banner."""
     if int(item_id) not in HSR_INVITATION:
         return False
-    joined, windows = HSR_INVITATION[int(item_id)]
+    joined = HSR_INVITATION[int(item_id)]
     offset = GI_SERVER_OFFSET.get(str(uid)[0], 8)   # HSR servers use the same offsets and UID digits
     day = (when_utc.tz_localize(None) + pd.Timedelta(hours=offset)).strftime("%Y-%m-%d")
-    return day >= joined and not any(start <= day <= end for start, end in windows)
+    own = any(b["rateup"] == int(item_id) for b in hsr_running(hsr_banners, "11", when_utc))
+    return day >= joined and not own
 
 
-def rate_up(game: str, banner: str, item_id: int, name: str, rarity: int, when, uid, gi_banners: list):
+def rate_up(game: str, banner: str, item_id: int, name: str, rarity: int, when, uid, gi_banners: list, hsr_banners=()):
     """True = rate-up item, False = off-banner, None = not applicable / unknown."""
     if game == "gi":
         kind = GI_EVENT_KIND.get(banner)
@@ -96,15 +109,19 @@ def rate_up(game: str, banner: str, item_id: int, name: str, rarity: int, when, 
         featured = gi_featured(gi_banners, kind, when, uid)
         # the banner list names 4* separately; a time window without them can not judge a 4*
         return slug(name) in featured if featured else None
+    if rarity == 4:
+        kind = HSR_EVENT_TYPE.get(banner)
+        featured = {i for b in hsr_running(hsr_banners, kind, when, HSR_SWITCH_MARGIN) for i in b["rateup4"]} if kind else set()
+        return int(item_id) in featured if featured else None
     if rarity != 5 or banner not in ("Character Event", "Light Cone Event",
                                      "Collab Character Event", "Collab Light Cone Event"):
         return None
-    if banner == "Character Event" and hsr_invitation_loss(item_id, when, uid):
+    if banner == "Character Event" and hsr_invitation_loss(item_id, when, uid, hsr_banners):
         return False
     return int(item_id) not in HSR_STANDARD_5
 
 
-def build_rows(game: str, account: dict, label: str, lookups: dict, tz: str, gi_banners: list) -> list:
+def build_rows(game: str, account: dict, label: str, lookups: dict, tz: str, gi_banners: list, hsr_banners=()) -> list:
     rows = []
     for key, pulls in account["banners"].items():
         banner = BANNERS[game].get(key)
@@ -128,7 +145,7 @@ def build_rows(game: str, account: dict, label: str, lookups: dict, tz: str, gi_
             result = None
             if rarity in since:
                 since[rarity] = 0
-                up = rate_up(game, banner, p["item_id"], name, rarity, when, account["uid"], gi_banners)
+                up = rate_up(game, banner, p["item_id"], name, rarity, when, account["uid"], gi_banners, hsr_banners)
                 if up is not None:
                     result = ("Guaranteed" if lost[rarity] else "Win") if up else "Lose"
                     lost[rarity] = not up
@@ -197,8 +214,9 @@ def run(args) -> int:
         raise FileNotFoundError(f"Lookup files not found. Run first: python -m pipeline fetch --games {game}")
     lookups = {t: load_json(DATA_DIR / f) for t, f in LOOKUPS[game].items()}
     gi_banners = load_json(GI_BANNER_FILE) if game == "gi" else []
+    hsr_banners = load_json(HSR_BANNER_FILE) if game == "hsr" else []
 
-    df = pd.DataFrame([r for lb, a in selected for r in build_rows(game, a, lb, lookups, args.tz, gi_banners)])
+    df = pd.DataFrame([r for lb, a in selected for r in build_rows(game, a, lb, lookups, args.tz, gi_banners, hsr_banners)])
     df = df.sort_values(["account", "banner_type", "datetime", "pull_number"]).reset_index(drop=True)
     unmapped = df["rarity"].isna()
     if unmapped.any():

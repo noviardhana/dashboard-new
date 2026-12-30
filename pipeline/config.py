@@ -50,16 +50,11 @@ HSR_STANDARD_5 = {
 }
 
 # Celestial Invitation (Character Event only, from 3.2): these limited 5* joined the pool a player can lose the
-# 50/50 to. A pull of one of them after its join date is a loss, unless its own rate-up banner was running.
-# id -> (join date, [(rate-up start, rate-up end)]), server dates, both ends included.
-# ADD a window here when one of them gets a rerun.
-HSR_INVITATION = {
-    1102: ("2025-04-09", []),                              # Seele
-    1205: ("2025-04-09", [("2025-07-23", "2025-08-12")]),  # Blade
-    1208: ("2025-04-09", []),                              # Fu Xuan
-    1006: ("2026-04-22", []),                              # Silver Wolf (rerun 3.5 was before she joined)
-    1221: ("2026-04-22", []),                              # Yunli
-    1302: ("2026-04-22", []),                              # Argenti
+# 50/50 to. A pull of one of them after its join date is a loss, unless its own rate-up banner (hsr_banners.json)
+# was running. ADD a character here when the game adds one to the pool.
+HSR_INVITATION = {   # id -> join date (server date)
+    1102: "2025-04-09", 1205: "2025-04-09", 1208: "2025-04-09",   # Seele, Blade, Fu Xuan
+    1006: "2026-04-22", 1221: "2026-04-22", 1302: "2026-04-22",   # Silver Wolf, Yunli, Argenti
 }
 
 # Timezone of the `datetime` column in every data_clean*.csv, so both games are comparable.
