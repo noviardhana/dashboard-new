@@ -57,6 +57,11 @@ HSR_INVITATION = {   # id -> join date (server date)
     1006: "2026-04-22", 1221: "2026-04-22", 1302: "2026-04-22",   # Silver Wolf, Yunli, Argenti
 }
 
+# Banner changes that are wrong in hsr_banners.json: day -> real switch time (UTC; 12:00 on the Asia server).
+# On that day the old banners end and the new ones start at this moment. Add a line if a 4* around a banner
+# change is judged wrongly.
+HSR_SWITCH_FIXES = {"2025-06-11": "2025-06-11 04:00:00+00:00"}
+
 # Timezone of the `datetime` column in every data_clean*.csv, so both games are comparable.
 DEFAULT_TZ = "Asia/Jakarta"
 

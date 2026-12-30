@@ -138,7 +138,7 @@ The StarDB export holds only item ids, types and UTC timestamps.
 
 - **Pity** is counted per banner from the first pull in the export.
 - **50/50, Genshin** (4★ and 5★): compared with the rate-up items of the banners running at that time (Paimon.moe banner list). Pulls outside every known banner get no result.
-- **50/50, Star Rail** (estimate). 4★: compared with the rate-up 4★ of the Character / Light Cone banners running at that time ([hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history), third-party, GPL-3.0; no list for Collab banners). The list's switch times are not exact, so within 24 hours of a banner change the rate-up 4★ of both banners count. 5★: a 5★ from the standard pool (`HSR_STANDARD_5` in `pipeline/config.py`) is a loss, and from 3.2 so is a Celestial Invitation character (`HSR_INVITATION`) obtained outside its own rate-up banner. Anything else is a win.
+- **50/50, Star Rail** (estimate). 4★: compared with the rate-up 4★ of the Character / Light Cone banners running at that time ([hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history), third-party, GPL-3.0; no list for Collab banners). Known wrong switch times of the list are corrected in `HSR_SWITCH_FIXES` (`pipeline/config.py`). 5★: a 5★ from the standard pool (`HSR_STANDARD_5` in `pipeline/config.py`) is a loss, and from 3.2 so is a Celestial Invitation character (`HSR_INVITATION`) obtained outside its own rate-up banner. Anything else is a win.
 - **Time** is converted from UTC to `DEFAULT_TZ`.
 - Adventure Rank / World Level are not in the export.
 

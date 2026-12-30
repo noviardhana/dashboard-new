@@ -11,7 +11,6 @@ main,Character Event,2023-08-29 19:55:14,Yelan,character,74.0,Guaranteed
 main,Character Event,2023-09-21 10:39:39,Tighnari,character,76.0,Lose
 main,Character Event,2023-09-28 20:59:07,Hu Tao,character,29.0,Guaranteed
 main,Character Event,2023-10-12 15:15:34,Diluc,character,76.0,Lose
-account3,Character Event,2023-10-20 22:58:09,Jean,character,25.0,Lose
 main,Standard,2023-11-01 09:43:48,Lost Prayer to the Sacred Winds,weapon,76.0,
 main,Character Event,2023-11-08 11:09:31,Furina,character,79.0,Guaranteed
 main,Character Event,2023-11-08 11:10:16,Furina,character,4.0,Win
@@ -19,7 +18,6 @@ main,Character Event,2023-12-18 13:10:45,Kamisato Ayato,character,74.0,Win
 main,Character Event,2023-12-18 14:25:12,Cyno,character,18.0,Win
 main,Character Event,2024-01-09 17:07:22,Diluc,character,74.0,Lose
 main,Character Event,2024-01-09 17:07:22,Raiden Shogun,character,3.0,Guaranteed
-account3,Standard,2024-01-20 05:38:12,Amos' Bow,weapon,15.0,
 main,Character Event,2024-02-02 05:53:22,Nahida,character,83.0,Win
 main,Character Event,2024-03-01 03:58:25,Yae Miko,character,79.0,Win
 main,Standard,2024-03-01 04:01:04,Keqing,character,80.0,
@@ -38,8 +36,6 @@ main,Weapon Event,2024-08-09 21:33:11,Lumidouce Elegy,weapon,68.0,Win
 main,Standard,2024-08-26 19:40:32,Primordial Jade Winged-Spear,weapon,74.0,
 main,Character Event,2024-09-01 05:11:43,Diluc,character,40.0,Lose
 main,Weapon Event,2024-09-18 09:08:54,Lost Prayer to the Sacred Winds,weapon,65.0,Lose
-account3,Character Event,2024-09-28 21:01:58,Raiden Shogun,character,78.0,Guaranteed
-account3,Standard,2024-09-28 21:06:39,Aquila Favonia,weapon,12.0,
 main,Character Event,2024-10-10 14:13:32,Xilonen,character,75.0,Guaranteed
 main,Weapon Event,2024-10-29 17:01:54,A Thousand Floating Dreams,weapon,66.0,Guaranteed
 main,Weapon Event,2024-11-16 03:43:28,Staff of Homa,weapon,63.0,Win
@@ -57,7 +53,6 @@ main,Character Event,2025-06-18 14:46:32,Skirk,character,75.0,Win
 main,Standard,2025-07-01 04:09:56,Keqing,character,26.0,
 main,Weapon Event,2025-07-01 06:52:11,Skyward Spine,weapon,67.0,Lose
 main,Character Event,2025-08-28 08:16:24,Dehya,character,77.0,Lose
-account2,Character Event,2025-09-10 21:35:40,Diluc,character,7.0,Lose
 main,Character Event,2025-09-10 21:45:26,Lauma,character,75.0,Guaranteed
 main,Standard,2025-09-10 22:29:28,Skyward Harp,weapon,26.0,
 main,Weapon Event,2025-09-30 18:16:37,Aqua Simulacra,weapon,34.0,Guaranteed
@@ -66,7 +61,6 @@ main,Character Event,2025-10-02 08:55:35,Yelan,character,72.0,Win
 main,Character Event,2025-10-22 12:17:10,Nefer,character,75.0,Win
 main,Weapon Event,2025-11-08 03:25:55,Aquila Favonia,weapon,65.0,Lose
 main,Character Event,2025-11-25 04:55:14,Arlecchino,character,25.0,Win
-account3,Character Event,2025-12-04 04:15:33,Yumemizuki Mizuki,character,76.0,Lose
 main,Standard,2025-12-16 03:46:03,Yumemizuki Mizuki,character,57.0,
 main,Character Event,2025-12-19 05:58:42,Durin,character,78.0,Win
 main,Character Event,2026-01-16 04:03:47,Columbina,character,77.0,Win

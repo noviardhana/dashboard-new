@@ -30,12 +30,12 @@ import pandas as pd
 
 if __package__:
     from . import achievements, stardb
-    from .config import DATA_DIR, DEFAULT_TZ, GI_CLEAN, HSR_CLEAN, HSR_INVITATION, HSR_STANDARD_5
+    from .config import DATA_DIR, DEFAULT_TZ, GI_CLEAN, HSR_CLEAN, HSR_INVITATION, HSR_STANDARD_5, HSR_SWITCH_FIXES
     from .utils import env_flag, get_logger, mask_uid
 else:
     import achievements
     import stardb
-    from config import DATA_DIR, DEFAULT_TZ, GI_CLEAN, HSR_CLEAN, HSR_INVITATION, HSR_STANDARD_5
+    from config import DATA_DIR, DEFAULT_TZ, GI_CLEAN, HSR_CLEAN, HSR_INVITATION, HSR_STANDARD_5, HSR_SWITCH_FIXES
     from utils import env_flag, get_logger, mask_uid
 
 log = get_logger("preprocess")
@@ -53,9 +53,6 @@ LOOKUPS = {
 OUT = {"gi": GI_CLEAN, "hsr": HSR_CLEAN}
 GI_BANNER_FILE = DATA_DIR / "gi_banners.json"
 HSR_BANNER_FILE = DATA_DIR / "hsr_banners.json"
-# the start / end times of the Star Rail list can be most of a day off, so around a banner change the 4* of
-# both phases count as rate-up
-HSR_SWITCH_MARGIN = 24 * 3600
 HSR_EVENT_TYPE = {"Character Event": "11", "Light Cone Event": "12"}   # no 4* rate-up list for Collab
 GI_EVENT_KIND = {"Character Event": "characters", "Weapon Event": "weapons"}
 # UTC offset of the Genshin server by the first digit of the UID (Asia/TW = 8 is the default)
@@ -83,10 +80,25 @@ def gi_featured(banners: list, kind: str, when_utc: pd.Timestamp, uid) -> set:
     return {s for b in banners if b["kind"] == kind and b["start"] <= stamp <= b["end"] for s in b["featured"]}
 
 
-def hsr_running(banners: list, gacha_type: str, when_utc: pd.Timestamp, margin: int = 0) -> list:
-    """Star Rail banners of `gacha_type` running at `when_utc`, give or take `margin` seconds."""
+def fix_switch_times(banners: list, fixes: dict = HSR_SWITCH_FIXES) -> list:
+    """Copy of the Star Rail banners with the known wrong switch times replaced."""
+    out = []
+    for b in banners:
+        b = dict(b)
+        for day, moment in fixes.items():
+            stamp = pd.Timestamp(moment).timestamp()
+            if pd.Timestamp(b["start"], unit="s").strftime("%Y-%m-%d") == day:
+                b["start"] = stamp
+            if pd.Timestamp(b["end"], unit="s").strftime("%Y-%m-%d") == day:
+                b["end"] = stamp - 1
+        out.append(b)
+    return out
+
+
+def hsr_running(banners: list, gacha_type: str, when_utc: pd.Timestamp) -> list:
+    """Star Rail banners of `gacha_type` running at `when_utc`."""
     stamp = when_utc.timestamp()
-    return [b for b in banners if b["type"] == gacha_type and b["start"] - margin <= stamp <= b["end"] + margin]
+    return [b for b in banners if b["type"] == gacha_type and b["start"] <= stamp <= b["end"]]
 
 
 def hsr_invitation_loss(item_id: int, when_utc: pd.Timestamp, uid, hsr_banners: list) -> bool:
@@ -111,7 +123,7 @@ def rate_up(game: str, banner: str, item_id: int, name: str, rarity: int, when, 
         return slug(name) in featured if featured else None
     if rarity == 4:
         kind = HSR_EVENT_TYPE.get(banner)
-        featured = {i for b in hsr_running(hsr_banners, kind, when, HSR_SWITCH_MARGIN) for i in b["rateup4"]} if kind else set()
+        featured = {i for b in hsr_running(hsr_banners, kind, when) for i in b["rateup4"]} if kind else set()
         return int(item_id) in featured if featured else None
     if rarity != 5 or banner not in ("Character Event", "Light Cone Event",
                                      "Collab Character Event", "Collab Light Cone Event"):
@@ -214,7 +226,7 @@ def run(args) -> int:
         raise FileNotFoundError(f"Lookup files not found. Run first: python -m pipeline fetch --games {game}")
     lookups = {t: load_json(DATA_DIR / f) for t, f in LOOKUPS[game].items()}
     gi_banners = load_json(GI_BANNER_FILE) if game == "gi" else []
-    hsr_banners = load_json(HSR_BANNER_FILE) if game == "hsr" else []
+    hsr_banners = fix_switch_times(load_json(HSR_BANNER_FILE)) if game == "hsr" else []
 
     df = pd.DataFrame([r for lb, a in selected for r in build_rows(game, a, lb, lookups, args.tz, gi_banners, hsr_banners)])
     df = df.sort_values(["account", "banner_type", "datetime", "pull_number"]).reset_index(drop=True)

@@ -90,3 +90,11 @@ def test_star_rail_four_star_rate_up():
                 pull(2, 1001, ts="2025-07-27T00:00:00Z"), pull(3, 1001, ts="2026-01-01T00:00:00Z")],
                game="hsr", lookups=lookups)
     assert [r["win_50_50"] for r in got] == ["Lose", "Guaranteed", "Win", None]
+
+
+def test_star_rail_switch_time_fix():
+    old = {"type": "11", "start": _ts("2025-05-21"), "end": _ts("2025-06-11 11:00"), "rateup": 1, "rateup4": [1]}
+    new = {"type": "11", "start": _ts("2025-06-11 23:00"), "end": _ts("2025-07-01"), "rateup": 2, "rateup4": [2]}
+    fixed = preprocess.fix_switch_times([old, new])
+    when = pd.Timestamp("2025-06-11 05:00", tz="UTC")
+    assert [b["rateup"] for b in preprocess.hsr_running(fixed, "11", when)] == [2]
