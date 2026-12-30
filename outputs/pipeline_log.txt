@@ -1,44 +1,115 @@
-Pipeline run 2026-12-30 11:51:15 SE Asia Standard Time: analytics
-Games: gi, hsr | stages: analytics
+Pipeline run 2026-12-30 04:52:28 UTC: all --no-sync
+Games: gi, hsr | stages: fetch, preprocess, analytics, sync
+
+$ python -m pipeline fetch --game gi
+Fetching https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/avatars.json ...
+  -> 126 item(s) found
+  -> +0 item(s) vs the previous file
+  -> saved to /home/runner/work/dashboard-new/dashboard-new/data/char_full.json
+Fetching https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json ...
+  -> 259 item(s) found
+  -> +0 item(s) vs the previous file
+  -> saved to /home/runner/work/dashboard-new/dashboard-new/data/weapon_full.json
+Fetching https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/banners.js ...
+  -> 219 banner(s) saved to /home/runner/work/dashboard-new/dashboard-new/data/gi_banners.json
+Fetching https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/achievement/en.json ...
+  -> 1923 achievement(s) saved to /home/runner/work/dashboard-new/dashboard-new/data/achievements_lookup_gi.json
+
+Summary: char_full.json=updated, weapon_full.json=updated, gi_banners.json=updated, achievements_lookup_gi.json=updated
+
+Done. Next, run: python -m pipeline preprocess --games gi
+
+$ python -m pipeline fetch --game hsr
+Fetching https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_new/en/characters.json ...
+  -> 101 item(s) found
+  -> +0 item(s) vs the previous file
+  -> saved to /home/runner/work/dashboard-new/dashboard-new/data/hsr_char_full.json
+Fetching https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_new/en/light_cones.json ...
+  -> 174 item(s) found
+  -> +0 item(s) vs the previous file
+  -> saved to /home/runner/work/dashboard-new/dashboard-new/data/hsr_lc_full.json
+Fetching https://raw.githubusercontent.com/sorrainee/hsr-warp-banner-history/main/index.json ...
+  -> 308 banner(s) saved to /home/runner/work/dashboard-new/dashboard-new/data/hsr_banners.json
+Fetching https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/index_new/en/achievements.json ...
+  -> 2024 achievement(s) saved to /home/runner/work/dashboard-new/dashboard-new/data/achievements_lookup_hsr.json
+
+Summary: hsr_char_full.json=updated, hsr_lc_full.json=updated, hsr_banners.json=updated, achievements_lookup_hsr.json=updated
+
+Done. Next, run: python -m pipeline preprocess --games hsr
+
+$ python -m pipeline preprocess --game gi
+Detected accounts:
+  - main: uid=887284572, pulls=5095 (stardb-export-30-12-2026.json)
+  - account2: uid=1817478961, pulls=100 (stardb-export-30-12-2026.json)
+  - account3: uid=885766583, pulls=283 (stardb-export-30-12-2026.json)
+
+Total rows: 5,478
+Time range: 2023-05-26 04:43:22 -> 2026-12-30 04:22:53 (Asia/Jakarta)
+banner_type
+Character Event    3503
+Weapon Event       1050
+Standard            885
+Beginners            40
+
+Output file saved to: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_gi.csv
+Achievements: 1,918 of 1,923 -> /home/runner/work/dashboard-new/dashboard-new/data/achievements_gi.csv
+
+$ python -m pipeline preprocess --game hsr
+Detected accounts:
+  - main: uid=834067799, pulls=4384 (stardb-export-30-12-2026.json)
+  - account2: uid=839841912, pulls=955 (stardb-export-30-12-2026.json)
+
+Total rows: 5,339
+Time range: 2024-05-09 20:57:03 -> 2026-12-30 04:18:58 (Asia/Jakarta)
+banner_type
+Character Event            3275
+Standard                    981
+Light Cone Event            725
+Collab Character Event      192
+Beginners                   100
+Collab Light Cone Event      66
+
+Output file saved to: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_hsr.csv
+Achievements: 1,781 of 2,024 -> /home/runner/work/dashboard-new/dashboard-new/data/achievements_hsr.csv
 
 $ python -m pipeline analytics --game gi
-Reading: D:\data\hoyoverse\gacha-stardb\data\data_clean_gi.csv
+Reading: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_gi.csv
 
 [1] Total Pull & Account Progress
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\01_total_pull_progress.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\01_total_pull_progress.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/01_total_pull_progress.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/01_total_pull_progress.png
 
 [2] Wish Timeline
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\02_timeline.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\02_timeline.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/02_timeline.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/02_timeline.png
 
 [3] 5★ Pity Distribution
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\03_pity_distribution_5star.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\03_pity_distribution_5star.png
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\03_pity_distribution_5star_summary.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/03_pity_distribution_5star.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/03_pity_distribution_5star.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/03_pity_distribution_5star_summary.csv
 
 [4] Win/Lose 50-50
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\04_win_lose_50_50.csv
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\04_win_rate_summary.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\04_win_lose_50_50.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/04_win_lose_50_50.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/04_win_rate_summary.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/04_win_lose_50_50.png
 
 [5] Top Character & Top Weapon
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\05_top_character.csv
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\05_top_weapon.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\05_top_character.png
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\05_top_weapon.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/05_top_character.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/05_top_weapon.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/05_top_character.png
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/05_top_weapon.png
 
 [6] Banner Performance
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\06_win_rate_by_era.csv
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\06_banner_performance.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\06_banner_performance.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/06_win_rate_by_era.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/06_banner_performance.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/06_banner_performance.png
 
 [7] Luck Score
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\07_luck_score.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\07_luck_score.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/07_luck_score.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/07_luck_score.png
 
 [8] Radiance check
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\gi\08_radiance_check.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/08_radiance_check.csv
  account     model  rolls  wins  actual_pct  expected_model_pct     z  impossible_losses  rolls_at_k0  rolls_at_k1  rolls_at_k2  rolls_at_k3  actual_minus_flat50_pp  lose_not_followed_by_guaranteed
     main     reset     22    13        59.1                53.4  0.54                  0           14            5            3            0                     9.1                                0
     main decrement     22    13        59.1                54.5  0.44                  0           10            8            4            0                     9.1                                0
@@ -47,45 +118,47 @@ account3 decrement      1     0         0.0                50.0 -1.00           
 account2     reset      1     0         0.0                50.0 -1.00                  0            1            0            0            0                   -50.0                                0
 account2 decrement      1     0         0.0                50.0 -1.00                  0            1            0            0            0                   -50.0                                0
 
-All insights saved to: D:\data\hoyoverse\gacha-stardb\outputs\gi
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\gi\09_achievements.png
+All insights saved to: /home/runner/work/dashboard-new/dashboard-new/outputs/gi
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/gi/09_achievements.png
 
 $ python -m pipeline analytics --game hsr
-Reading: D:\data\hoyoverse\gacha-stardb\data\data_clean_hsr.csv
+Reading: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_hsr.csv
 
 [1] Total Pull & Account Progress
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\01_total_pull_progress.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\01_total_pull_progress.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/01_total_pull_progress.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/01_total_pull_progress.png
 
 [2] Warp Timeline
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\02_timeline.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\02_timeline.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/02_timeline.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/02_timeline.png
 
 [3] 5★ Pity Distribution
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\03_pity_distribution_5star.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\03_pity_distribution_5star.png
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\03_pity_distribution_5star_summary.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/03_pity_distribution_5star.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/03_pity_distribution_5star.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/03_pity_distribution_5star_summary.csv
 
 [4] Win/Lose 50-50
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\04_win_lose_50_50.csv
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\04_win_rate_summary.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\04_win_lose_50_50.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/04_win_lose_50_50.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/04_win_rate_summary.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/04_win_lose_50_50.png
 
 [5] Top Character & Top Light Cone
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\05_top_character.csv
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\05_top_light_cone.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\05_top_character.png
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\05_top_light_cone.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/05_top_character.csv
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/05_top_light_cone.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/05_top_character.png
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/05_top_light_cone.png
 
 [6] Banner Performance
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\06_banner_performance.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\06_banner_performance.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/06_banner_performance.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/06_banner_performance.png
 
 [7] Luck Score
-  [csv] D:\data\hoyoverse\gacha-stardb\outputs\hsr\07_luck_score.csv
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\07_luck_score.png
+  [csv] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/07_luck_score.csv
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/07_luck_score.png
 
-All insights saved to: D:\data\hoyoverse\gacha-stardb\outputs\hsr
-  [png] D:\data\hoyoverse\gacha-stardb\outputs\hsr\09_achievements.png
+All insights saved to: /home/runner/work/dashboard-new/dashboard-new/outputs/hsr
+  [png] /home/runner/work/dashboard-new/dashboard-new/outputs/hsr/09_achievements.png
+
+[skip] sync: --no-sync given
 
 Finished with exit code 0
