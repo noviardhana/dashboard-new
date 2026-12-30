@@ -6,6 +6,7 @@ import pandas as pd
 from analytics.recap import period_recap
 from pipeline import calculator
 from pipeline.config import GI, HSR
+from pipeline.luck import compute_luck
 from pipeline.sync_gsheet import sync_stamp
 from synth import simulate
 
@@ -49,3 +50,12 @@ def test_recap_totals():
 
 def test_last_sync_is_wib():
     assert sync_stamp(datetime(2026, 12, 30, 20, 0, tzinfo=timezone.utc)) == "2026-12-31 03:00 WIB"
+
+
+def test_four_star_luck_is_separate():
+    rows = [("a", "Character Event", 4, 5, "Win"), ("a", "Character Event", 4, 9, "Lose")]
+    df = pd.DataFrame(rows, columns=["account", "banner_type", "rarity", "pity", "win_50_50"])
+    df["datetime"] = pd.Timestamp("2026-01-01")
+    row = compute_luck(df, GI, 4).iloc[0]
+    assert (row["n_4star"], row["win_rate_4star_pct"], row["win_rate_luck"]) == (2, 50.0, 50.0)
+    assert pd.isna(compute_luck(df.assign(is_5star=False), GI).iloc[0]["luck_score"])

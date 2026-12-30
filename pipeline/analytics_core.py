@@ -578,22 +578,38 @@ def insight_banner_performance(df, outdir, ctx):
 # ---------------------------------------------------------------------------
 # 7. Luck Score  (formula lives in luck.py, shared with the dashboard)
 # ---------------------------------------------------------------------------
+def luck_report(df: pd.DataFrame, cfg: GameConfig) -> pd.DataFrame:
+    """One tidy table: a row per account and rarity, main account first, 5★ before 4★."""
+    parts = []
+    for rarity in (5, 4):
+        t = compute_luck(df, cfg, rarity).rename(columns={
+            f"win_rate_{rarity}star_pct": "win_rate_pct", f"n_{rarity}star": "n_items"})
+        t.insert(1, "rarity", rarity)
+        parts.append(t)
+    out = pd.concat(parts, ignore_index=True)
+    return (out.sort_values(["account", "rarity"], ascending=[True, False],
+                            key=lambda s: s.replace("main", "") if s.name == "account" else s)
+            .reset_index(drop=True))
+
+
 def insight_luck_score(df, outdir, ctx):
     print("\n[7] Luck Score")
-    luck = compute_luck(df, ctx.cfg)
+    luck = luck_report(df, ctx.cfg)
     save_csv(luck, outdir / "07_luck_score.csv")
 
     zones = [(0, 45, "#d1545a", "Below average"), (45, 55, "#d9a441", "About average"),
              (55, 70, "#3aa99f", "Above average"), (70, 100, "#4f9d69", "Very lucky")]
-    n = len(luck)
-    fig, axes = plt.subplots(2, n, figsize=(max(7.5, 5.5 * n), 6.2), squeeze=False,
-                             gridspec_kw={"height_ratios": [3, 1]})
+    accounts = list(dict.fromkeys(luck["account"]))
+    n = len(accounts)
+    fig, axes = plt.subplots(4, n, figsize=(max(7.5, 5.5 * n), 12.0), squeeze=False,
+                             gridspec_kw={"height_ratios": [3, 1, 3, 1]})
 
     def angle(score):   # 0 = left end of the half circle, 100 = right end
         return 180 - 1.8 * score
 
-    for i, r in enumerate(luck.to_dict("records")):
-        ax = axes[0][i]
+    for r in luck.to_dict("records"):
+        i, top, rarity = accounts.index(r["account"]), 0 if r["rarity"] == 5 else 2, r["rarity"]
+        ax = axes[top][i]
         ax.set_aspect("equal")
         ax.axis("off")
         ax.set_xlim(-1.3, 1.3)
@@ -606,7 +622,7 @@ def insight_luck_score(df, outdir, ctx):
             ax.text(1.13 * np.cos(a_), 1.13 * np.sin(a_), str(tick), ha="center", va="center", fontsize=8, color=MUTED)
         score = r["luck_score"]
         if pd.isna(score):
-            value, verdict, color = "N/A", "No scored 5\u2605", MUTED
+            value, verdict, color = "N/A", f"No scored {rarity}\u2605", MUTED
         else:
             a_ = np.radians(angle(min(max(score, 0), 100)))
             ax.annotate("", xy=(0.84 * np.cos(a_), 0.84 * np.sin(a_)), xytext=(0, 0),
@@ -619,9 +635,9 @@ def insight_luck_score(df, outdir, ctx):
                 verdict, color = "Sample too small", MUTED
         ax.text(0, -0.22, value, ha="center", va="center", fontsize=28, fontweight="bold", color=INK)
         ax.text(0, -0.43, verdict, ha="center", va="center", fontsize=11, fontweight="bold", color=color)
-        ax.set_title(str(r["account"]), loc="center")
+        ax.set_title(f"{r['account']}  \u00b7  {rarity}\u2605", loc="center")
 
-        ax = axes[1][i]
+        ax = axes[top + 1][i]
         parts = [("Pity efficiency (60%)", r["avg_pity_luck"], LUCK_COLORS["pity"]),
                  ("Rate-up win luck (40%)", r["win_rate_luck"], LUCK_COLORS["win"])]
         for yi, (label, v, c) in enumerate(parts):
@@ -640,8 +656,8 @@ def insight_luck_score(df, outdir, ctx):
         ax.spines["bottom"].set_visible(False)
 
     finish(fig, outdir / "07_luck_score.png", ctx, "Luck Score",
-           note="60% pity efficiency + 40% rate-up win luck  \u00b7  5\u2605 only  \u00b7  win rate vs the expected chance of each pull "
-                "(banner + date; Genshin Character 55.17% from 5.0)  \u00b7  grey verdict = fewer than 5 scored 5\u2605")
+           note="60% pity efficiency + 40% rate-up win luck  \u00b7  5\u2605 and 4\u2605 scored separately  \u00b7  win rate vs the expected chance of each pull "
+                "(banner + date; Genshin Character 55.17% from 5.0)  \u00b7  grey verdict = fewer than 5 scored items")
     return luck
 
 

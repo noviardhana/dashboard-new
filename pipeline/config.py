@@ -94,6 +94,9 @@ class GameConfig:
     # per banner, consolidated 5* rate per pull in % (pity included). Used by the dashboard's "Actual vs Expected"
     # and "Rolling Efficiency". A banner without an entry (e.g. Beginners) is left out of those two charts.
     expected_rate_5: dict = field(default_factory=dict)
+    # 4★: consolidated rate per pull in % (pity included) and rate-up chance in %, same use as for 5★
+    expected_rate_4: dict = field(default_factory=dict)
+    rateup_chance_4: dict = field(default_factory=dict)
     # per banner, rate-up chance (%) that replaces `rateup_chance` for pulls ON/AFTER a date:
     # {banner: [(start_date "YYYY-MM-DD", pct, era label), ...]}. Used for the EXPECTED win rate (Luck Score,
     # KPI, win-rate markers). Pulls before the first start date keep `rateup_chance`.
@@ -143,6 +146,8 @@ GI = GameConfig(
     soft_pity={"Character Event": 74, "Chronicled Wish": 74, "Standard": 74, "Weapon Event": 63},   # community values
     expected_rate_5={"Character Event": 1.6, "Weapon Event": 1.85, "Chronicled Wish": 1.6, "Standard": 1.6},
     pull_limit={"Beginners": 20},
+    expected_rate_4={"Character Event": 13.0, "Weapon Event": 14.5, "Chronicled Wish": 13.0, "Standard": 13.0},
+    rateup_chance_4={"Character Event": 50, "Weapon Event": 75},
     pity_card_banners=["Character Event", "Weapon Event", "Chronicled Wish", "Standard", "Beginners"],
     summary_banners=[("Character Event", "Character"), ("Weapon Event", "Weapon")],
     currency="Primogems",
@@ -211,6 +216,9 @@ HSR = GameConfig(
         "Standard": 1.6,
     },
     pull_limit={"Beginners": 50},
+    expected_rate_4={"Character Event": 13.0, "Collab Character Event": 13.0, "Light Cone Event": 14.8,
+                     "Collab Light Cone Event": 14.8, "Standard": 13.0},
+    rateup_chance_4={"Character Event": 50, "Light Cone Event": 75},
     pity_card_banners=[
         "Character Event",
         "Light Cone Event",

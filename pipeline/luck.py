@@ -21,6 +21,8 @@ Both components are on a 0-100 scale where 50 means "exactly as expected":
                    0 wins -> 0,   expected rate -> 50,   all wins -> 100
     luck_score = 0.6 * pity_luck + 0.4 * win_luck   (re-weighted if one is missing)
 
+The 4* score is separate and uses the same formula with `expected_rate_4` and `rateup_chance_4`.
+
 An account with fewer than MIN_LUCK_5STAR scored 5* is flagged `small_sample`.
 """
 
@@ -97,20 +99,27 @@ def win_luck_value(actual_pct: float, expected_pct: float) -> float:
     return 50 + 50 * (actual_pct - expected_pct) / (100 - expected_pct)
 
 
-def compute_luck(df: pd.DataFrame, cfg: GameConfig) -> pd.DataFrame:
-    five = df[df["is_5star"]].copy()
+def compute_luck(df: pd.DataFrame, cfg: GameConfig, rarity: int = 5) -> pd.DataFrame:
+    """Luck Score of one rarity (5 or 4); the column names carry the rarity (n_5star / n_4star)."""
+    if rarity not in (4, 5):
+        raise ValueError("rarity must be 4 or 5")
+    five = df[df["rarity"] == rarity].copy()   # the pulls of the scored rarity
     banner = five["banner_type"].astype(object)
-    rate = pd.to_numeric(banner.map(getattr(cfg, "expected_rate_5", {}) or {}), errors="coerce")
+    rate = pd.to_numeric(banner.map(getattr(cfg, f"expected_rate_{rarity}", {}) or {}), errors="coerce")
     keep = (rate.notna() & five["pity"].notna()).to_numpy()   # banners without an expected rate are not scored
     five, rate = five[keep].copy(), rate[keep]                 # positional, safe with a duplicated index
     five["pity_luck"] = pity_luck_values(five["pity"], 100.0 / rate)
     pity_by_acc = five.groupby("account")["pity_luck"].mean()
     n5_by_acc = five.groupby("account").size()
 
-    dec = df[(df["rarity"] == 5) & df["win_50_50"].isin(["Win", "Lose"])].copy()
+    dec = df[(df["rarity"] == rarity) & df["win_50_50"].isin(["Win", "Lose"])].copy()
     dec["is_win"] = (dec["win_50_50"] == "Win").astype(float) * 100.0
     # expected per pull (banner + date), so pulls before and after a rule change are each judged by their own rate
-    dec["expected"] = rateup_expected(dec, cfg).fillna(50.0)
+    if rarity == 5:
+        dec["expected"] = rateup_expected(dec, cfg).fillna(50.0)
+    else:
+        dec["expected"] = pd.to_numeric(dec["banner_type"].astype(object).map(cfg.rateup_chance_4),
+                                        errors="coerce").fillna(50.0)
     actual_by_acc = dec.groupby("account")["is_win"].mean()
     expected_by_acc = dec.groupby("account")["expected"].mean()
     ndec_by_acc = dec.groupby("account").size()
@@ -133,11 +142,11 @@ def compute_luck(df: pd.DataFrame, cfg: GameConfig) -> pd.DataFrame:
         rows.append({
             "account": acc,
             "avg_pity_luck": round(pity_luck, 1) if pd.notna(pity_luck) else None,
-            "win_rate_5star_pct": round(actual, 1) if pd.notna(actual) else None,
+            f"win_rate_{rarity}star_pct": round(actual, 1) if pd.notna(actual) else None,
             "expected_win_rate_pct": round(expected, 1) if pd.notna(expected) else None,
             "win_rate_luck": round(win_luck, 1) if pd.notna(win_luck) else None,
             "luck_score": round(score, 1) if pd.notna(score) else None,
-            "n_5star": n5,                                  # 5* that count towards pity luck
+            f"n_{rarity}star": n5,                                  # items that count towards pity luck
             "n_decisive": int(ndec_by_acc.get(acc, 0)),     # Win/Lose outcomes behind win luck
             "small_sample": n5 < MIN_LUCK_5STAR,
         })
