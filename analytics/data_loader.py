@@ -19,9 +19,10 @@ def load_data(filepath: str | Path, game_key: str, *, strict: bool = True) -> pd
     df["banner_type"] = df["banner_type"].astype("string").str.strip()
     df["datetime"] = pd.to_datetime(df["datetime"], errors="coerce")
     df["rarity"] = pd.to_numeric(df["rarity"], errors="coerce")
-    df = df.dropna(subset=["account", "banner_type", "datetime", "rarity"])
+    df = df.dropna(subset=["account", "banner_type", "datetime"])
     df = df[df.account.ne("") & df.banner_type.ne("")]
-    df["rarity"] = df["rarity"].astype(int)
+    # An item missing from the lookup files has no rarity: keep the pull (0) so totals and current pity stay right.
+    df["rarity"] = df["rarity"].fillna(0).astype(int)
     for c in ("uid", "adventure_rank", "world_level", "pull_number", "pity", "pity4", "pity5"):
         if c not in df: df[c] = pd.NA
         else: df[c] = pd.to_numeric(df[c], errors="coerce")
