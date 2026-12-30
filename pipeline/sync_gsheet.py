@@ -70,15 +70,16 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 
 if __package__:
-    from .config import CREDENTIALS_DIR, GAMES, GameConfig, default_clean_csv
+    from .config import CREDENTIALS_DIR, DEFAULT_TZ, GAMES, GameConfig, default_clean_csv
     from .utils import get_logger, same_uid
 else:
-    from config import CREDENTIALS_DIR, GAMES, GameConfig, default_clean_csv
+    from config import CREDENTIALS_DIR, DEFAULT_TZ, GAMES, GameConfig, default_clean_csv
     from utils import get_logger, same_uid
 
 log = get_logger("sync")
@@ -144,6 +145,13 @@ def table_start(t: int) -> int:
 # ----------------------------------------------------------------------------
 # Data shaping (pure functions, no Google access)
 # ----------------------------------------------------------------------------
+def sync_stamp(now: datetime = None) -> str:
+    """"Last sync" text in DEFAULT_TZ (WIB); CI runners are on UTC."""
+    tz = ZoneInfo(DEFAULT_TZ)
+    now = now.astimezone(tz) if now else datetime.now(tz)
+    return f"{now:%Y-%m-%d %H:%M} WIB"
+
+
 def load_clean(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path)
     df["datetime"] = pd.to_datetime(df["datetime"], errors="coerce")
@@ -537,7 +545,7 @@ def _find_existing_tab(existing: dict, cfg: GameConfig, acc, uid, title: str, us
 
 def sync(frames, sh, include_3star=False, force=False, tab_name="uid"):
     """frames: list of (GameConfig, DataFrame). Returns (tabs_written, failed_titles)."""
-    synced_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    synced_at = sync_stamp()
     existing = {ws.title: ws for ws in sh.worksheets()}
     for t in existing:
         if t.startswith(OLD_PREFIX):
@@ -629,7 +637,7 @@ def parse_args(argv=None):
 
 def print_preview(frames, include_3star: bool, tab_name: str):
     """--dry-run: print each tab's tables without touching Google."""
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    stamp = sync_stamp()
     used = set()
     for cfg, df in frames:
         for acc in account_order(df):

@@ -45,6 +45,9 @@ from components import block_label, chart_note, badge, kpi_card
 from pipeline.luck import MIN_LUCK_5STAR, compute_luck, rateup_era, rateup_expected
 from achievements_view import render_achievements
 from analytics.accounts import by_uid, uid_names
+from analytics.recap import FREQUENCIES, period_recap
+from calculator_view import render_calculator
+from pipeline.calculator import status_label
 from viewer_view import render_viewer
 from analytics.data_loader import load_data as load_normalized_data
 from analytics.metrics import build_summary_stats as metric_summary_stats, current_pity, overall_luck
@@ -506,10 +509,12 @@ def render_pity_cards(df: pd.DataFrame, cfg: GameConfig):
         limit = pull_limit(cfg, banner)
         soft_txt += f" · {limit}-pull limit" if limit else ""
         top = cfg.banner_colors.get(banner, ACCENT_GOLD)
+        status = status_label(cfg, df, banner)
+        status_html = badge(status, ACCENT_TEAL if status == "Guaranteed" else ACCENT_GOLD) if status else ""
         with col:
             html_md(f"""
                 <div class="gx-card" style="border-top:3px solid {top};">
-                    <div class="gx-card-title">{banner}</div>
+                    <div class="gx-card-title">{banner} {status_html}</div>
                     <div class="gx-card-row">
                         <div class="gx-card-label">Lifetime {pull_plural(cfg.pull_word)}</div>
                         <div class="gx-card-value">{lifetime:,}</div>
@@ -1592,6 +1597,23 @@ def insight_pull_history(df, cfg, k):
         _render_history_table(df, cfg, k, 4)
 
 
+def insight_recap(df, cfg, k):
+    section_header("Recap", "Pulls, 5★ and luck per month or year")
+    df = account_filter(df, k, "recap")
+    choice = st.radio("Period", list(FREQUENCIES), horizontal=True, key=f"{k}_recap_period")
+    table = period_recap(df, cfg, FREQUENCIES[choice])
+    if table.empty:
+        st.warning("No pulls in the current selection.")
+        return
+    number = st.column_config.NumberColumn
+    show_df(table, column_config={"Avg 5★ pity": number(format="%.1f"), "Win rate %": number(format="%.0f"),
+                                  "Luck Score": number(format="%.0f")})
+    st.caption(f"Follows the filters above, so the first and last period can be partial. "
+               f"“small sample” = fewer than {MIN_LUCK_5STAR} scored 5★.")
+    st.download_button("⬇ Recap CSV", table.to_csv(index=False), f"{k}_recap_{choice.lower()}.csv", "text/csv",
+                       key=f"{k}_recap_dl")
+
+
 # ============================================================================
 # One game section
 # ============================================================================
@@ -1691,6 +1713,7 @@ def render_game(cfg: GameConfig, path: Path):
             ("Total Pulls", insight_total_pull),
             ("Banner", insight_banner_performance),
             ("Timeline", insight_timeline),
+            ("Recap", insight_recap),
         ]),
         ("Pity", [
             ("5★ Pity", insight_pity_distribution),
@@ -1759,7 +1782,7 @@ def main():
         "Select game", list(GAMES), format_func=lambda g: GAMES[g].title,
         key="game", label_visibility="collapsed",
     )
-    page = st.sidebar.radio("Page", ["Viewer", "Analytics", "Achievements"], key="page")
+    page = st.sidebar.radio("Page", ["Viewer", "Analytics", "Calculator", "Achievements"], key="page")
     st.sidebar.markdown("---")
     st.sidebar.caption("Each game is analysed independently. Filters apply only to the selected game.")
 
@@ -1767,6 +1790,8 @@ def main():
         st.session_state.pop("vw_shown", None)
     if page == "Achievements":
         render_achievements(GAMES[game])
+    elif page == "Calculator":
+        render_calculator(GAMES[game], paths[game])
     elif page == "Viewer":
         render_viewer(GAMES[game], paths[game])
     else:

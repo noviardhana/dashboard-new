@@ -36,7 +36,8 @@ Pull history analytics, an interactive dashboard and an optional auto-updating G
 | Component | Description |
 |---|---|
 | **Viewer** (default page) | Banner cards, statistics and every pull as an icon grid or list |
-| **Analytics** | Filters, KPIs, account comparison, charts and CSV export |
+| **Analytics** | Filters, KPIs, account comparison, monthly/yearly recap, charts and CSV export |
+| **Calculator** | Chance of getting a rate-up item with your saved currency and tickets |
 | **Achievements** | Progress per series with filters and search |
 | **Reports** | PNG and CSV files per game in `outputs/` |
 | **Google Sheets** (optional) | One tab per account, one table per banner |
@@ -97,7 +98,7 @@ Choose the game and page in the sidebar. Accounts are listed by UID, lowest firs
 
 ### Viewer
 
-- Current 5★ and 4★ pity per banner.
+- Current 5★ and 4★ pity per banner, with a **Guaranteed** / **50-50** (75-25) badge.
 - Pulls, currency spent, average pity, rate-up win rate and longest streaks.
 - Pull history with rarity filter, sorting and search.
 
@@ -116,9 +117,24 @@ Icons load from Paimon.moe and StarRailRes, so an internet connection is require
 |---|---|
 | Executive summary | Key facts for one account, or a comparison of all accounts |
 | Total pulls | Rarity share and cumulative pulls |
+| Recap | Pulls, currency, 5★, 4★, pity, win rate and Luck Score per month or year |
 | Banner performance | Your average pity and win rate against expected values |
 | Luck Score | One gauge per account with both components |
 | Other tabs | Timeline, pity, hazard rate, 50/50, items and history |
+
+The pity cards also show the **Guaranteed** / **50-50** badge. It comes from the last 5★ of the banner; there is no badge if that pull could not be judged. Star Rail results are estimates.
+
+### Calculator
+
+Pity and guarantee are filled in from your history and can be edited. Enter your currency (160 per pull), tickets and the number of copies to see the success chance, and the pulls and currency needed for 50%, 90% and certain.
+
+| Banner | Base rate | Ramp per pull from soft pity | Wanted item on a non-guaranteed 5★ |
+|---|---|---|---|
+| Character (both games, Collab) | 0.6% | +6% | 50% |
+| Genshin Weapon (Epitomized Path set) | 0.7% | +7% | 37.5% |
+| Light Cone (Collab too) | 0.8% | +7% | 75% |
+
+These are community values. Capturing Radiance is not included.
 
 ### Achievements
 
@@ -200,7 +216,7 @@ The workflow `.github/workflows/cml.yml` runs manually, or on a push to `main` t
 
 - `data/stardb-export*.json`
 - `pipeline/`, `analytics/`, `tests/`
-- `dashboard.py`, `viewer_view.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
+- `dashboard.py`, `viewer_view.py`, `calculator_view.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
 - `requirements*.txt`, `pytest.ini`, `runtime.txt` or the workflow file
 
 | Step | Action |
@@ -220,6 +236,8 @@ The workflow `.github/workflows/cml.yml` runs manually, or on a push to `main` t
 Actions are pinned to commit SHAs and must be upgraded by hand. In private repositories, the report links to charts instead of embedding them.
 
 ## Google Sheets sync
+
+`Last sync` is written in WIB (`DEFAULT_TZ`), also when run by GitHub Actions.
 
 1. Create a Google Sheet and copy its ID.
 2. In Google Cloud, enable the Google Sheets API and create a service account with a JSON key.
@@ -256,7 +274,7 @@ python -m pytest -q
 python tests/smoke_dashboard.py
 ```
 
-The tests cover export reading, pity and 50/50, Luck Score, Radiance, lookup validation, UID masking, Sheets tab matching and the pipeline runner.
+The tests cover the calculator, recap, pity status, export reading, pity and 50/50, Luck Score, Radiance, lookup validation, UID masking, Sheets tab matching and the pipeline runner.
 
 <details>
 <summary><b>Project structure</b></summary>
@@ -266,10 +284,11 @@ The tests cover export reading, pity and 50/50, Luck Score, Radiance, lookup val
 ├── dashboard.py              # app navigation and Analytics page
 ├── viewer_view.py            # Viewer page
 ├── achievements_view.py      # Achievements page
+├── calculator_view.py        # Calculator page
 ├── charts.py                 # Plotly helpers
 ├── components.py             # HTML/UI helpers
 ├── insights.py               # section and chart descriptions
-├── analytics/                # dashboard data layer (accounts, loading, filters, metrics)
+├── analytics/                # dashboard data layer (accounts, loading, filters, metrics, recap)
 ├── pipeline/
 │   ├── __main__.py           # command-line runner
 │   ├── config.py             # game rules, colours, paths, timezone
@@ -279,6 +298,7 @@ The tests cover export reading, pity and 50/50, Luck Score, Radiance, lookup val
 │   ├── analytics_core.py     # clean CSV to reports
 │   ├── achievements.py       # achievement data and report
 │   ├── luck.py               # Luck Score
+│   ├── calculator.py         # pull odds and 50-50 status
 │   ├── sync_gsheet.py        # Google Sheets sync
 │   └── utils.py              # logging, downloads, UID masking
 ├── tests/
@@ -315,6 +335,9 @@ The tests cover export reading, pity and 50/50, Luck Score, Radiance, lookup val
 
 ### 2026-12-30
 
+- **Added:** pull calculator, Guaranteed / 50-50 badges, monthly and yearly recap.
+- **Fixed:** `Last sync` showed UTC when synced by GitHub Actions.
+- **Fixed:** Viewer no longer crashes when an account has no known banner.
 - **Added:** Genshin Chronicled Wish support.
 - **Changed:** Star Rail Sheets tabs are named `HSR - <uid>`; old tabs are renamed on the next sync.
 - **Fixed:** pity meters follow the banner filter.

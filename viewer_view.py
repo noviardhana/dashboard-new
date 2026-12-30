@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 
 from analytics.accounts import ordered_accounts, uid_names
+from pipeline.calculator import status_label
 
 PAGE_SIZE = 100
 PAIMON = "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/static/images"
@@ -30,6 +31,7 @@ CSS = """
 .vw-card .total { font-size:1.45rem; font-weight:800; line-height:1.2; margin-bottom:0.45rem; }
 .vw-card .total small { font-size:0.68rem; font-weight:500; color:#8fa3bb; margin-left:0.3rem; }
 .vw-line { display:flex; justify-content:space-between; font-size:0.78rem; line-height:1.7; border-top:1px solid #24364d; }
+.vw-badge { display:inline-block; font-size:0.65rem; border:1px solid; border-radius:5px; padding:0 0.35rem; }
 .vw-5 { color:#f0c24b; } .vw-4 { color:#b79af0; }
 .vw-head { font-size:0.72rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:#8fa3bb;
            border-bottom:1px solid #24364d; padding-bottom:0.3rem; margin:1rem 0 0.2rem; }
@@ -187,6 +189,9 @@ def _render(cfg, path):
     df = df[df["account"] == account]
 
     banners = [b for b in cfg.banner_order if b in set(df["banner_type"])]
+    if not banners:
+        st.info("No pulls to show.")
+        return
     banner_key = f"{k}_vw_banner"
     # opening a game or switching account starts on the first banner (Character Event)
     shown = (k, account)
@@ -207,9 +212,14 @@ def _render(cfg, path):
             no_pity = banner == "Beginners"   # limited banner: a running pity means nothing
             p5 = "–" if no_pity else f"{s['pity5']}/{hard}"
             p4 = "–" if no_pity else f"{s['pity4']}/{cfg.hard_pity_4}"
+            status = status_label(cfg, df, banner)
+            badge = ""
+            if status:
+                colour = RESULT_COLOURS["Guaranteed"] if status == "Guaranteed" else "#f0c24b"
+                badge = f'<span class="vw-badge" style="color:{colour}; border-color:{colour}">{status}</span>'
             col.markdown(
                 f'<div class="vw-card{" on" if banner == selected else ""}">'
-                f'<div class="title">{banner}</div>'
+                f'<div class="title">{banner} {badge}</div>'
                 f'<div class="total">{s["total"]:,}<small>{cfg.pull_word.lower()}{"es" if cfg.pull_word.endswith("sh") else "s"}</small></div>'
                 f'<div class="vw-line"><span class="vw-5">★5 pity</span><span class="vw-5">{p5}</span></div>'
                 f'<div class="vw-line"><span class="vw-4">★4 pity</span><span class="vw-4">{p4}</span></div></div>',

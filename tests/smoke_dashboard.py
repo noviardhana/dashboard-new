@@ -44,6 +44,14 @@ for key, cfg in GAMES.items():
     else:
         print(f"Dashboard [{key}] analytics rendered OK")
 
+    at.session_state["page"] = "Calculator"
+    at.run()
+    if at.exception or at.error:
+        print(f"::warning::Dashboard [{key}] calculator page raised an exception")
+        failed = True
+    else:
+        print(f"Dashboard [{key}] calculator rendered OK")
+
     at.session_state["page"] = "Achievements"
     at.run()
     if at.exception or at.error:
