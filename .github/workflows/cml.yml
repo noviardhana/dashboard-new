@@ -74,7 +74,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for f in \
             data/char_full.json data/weapon_full.json data/gi_banners.json data/data_clean_gi.csv \
-            data/hsr_char_full.json data/hsr_lc_full.json data/data_clean_hsr.csv \
+            data/hsr_char_full.json data/hsr_lc_full.json data/hsr_banners.json data/data_clean_hsr.csv \
             data/achievements_lookup_gi.json data/achievements_gi.csv \
             data/achievements_lookup_hsr.json data/achievements_hsr.csv \
             outputs; do

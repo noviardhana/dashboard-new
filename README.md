@@ -76,6 +76,8 @@ streamlit run dashboard.py                # http://localhost:8501
 | `python -m pipeline all --dry-run` | Print what would run |
 | `python -m pipeline preprocess --games gi` | One stage (`fetch`, `preprocess`, `analytics`, `sync`) and/or one game |
 
+The console output of each run is also saved to `outputs/pipeline_log.txt` (the next run overwrites it; it can contain your UIDs).
+
 Games are detected from the files in `data/`. CI runs the Python version in `runtime.txt` (3.13).
 
 ## 📁 Project Structure

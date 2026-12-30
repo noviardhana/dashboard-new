@@ -68,3 +68,15 @@ def test_sync_credentials_accept_json_secret(monkeypatch, tmp_path):
     assert runner.has_sync_credentials()
     monkeypatch.delenv("GCP_SERVICE_ACCOUNT_JSON")
     assert not runner.has_sync_credentials()
+
+
+def test_run_log_is_saved_to_txt(tmp_path, monkeypatch):
+    def fake(argv=None):
+        print("step output")
+        return 0
+
+    monkeypatch.setattr(runner, "main", fake)
+    log = tmp_path / "pipeline_log.txt"
+    assert runner.run_logged(["all"], log) == 0
+    text = log.read_text(encoding="utf-8")
+    assert "step output" in text and "exit code 0" in text
