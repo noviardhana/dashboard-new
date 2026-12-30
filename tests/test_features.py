@@ -59,3 +59,8 @@ def test_four_star_luck_is_separate():
     row = compute_luck(df, GI, 4).iloc[0]
     assert (row["n_4star"], row["win_rate_4star_pct"], row["win_rate_luck"]) == (2, 50.0, 50.0)
     assert pd.isna(compute_luck(df.assign(is_5star=False), GI).iloc[0]["luck_score"])
+
+
+def test_reports_list_main_first():
+    from pipeline.analytics_core import account_sort_key
+    assert sorted(["account10", "main", "account2"], key=account_sort_key) == ["main", "account2", "account10"]

@@ -406,17 +406,17 @@ def account_order(df: pd.DataFrame) -> list:
     return by_uid(df["account"].unique())
 
 
-def luck_table(df: pd.DataFrame, cfg: GameConfig) -> pd.DataFrame:
+def luck_table(df: pd.DataFrame, cfg: GameConfig, rarity: int = 5) -> pd.DataFrame:
     """Luck Score per account using the shared formula from pipeline/luck.py."""
     d = df.copy()
     d["banner_type"] = d["banner_type"].astype(object)
-    return compute_luck(d, cfg)
+    return compute_luck(d, cfg, rarity)
 
 
-def luck_verdict(score: float, n5: int = None):
+def luck_verdict(score: float, n5: int = None, rarity: int = 5):
     """Verdict label + colour. With fewer than MIN_LUCK_5STAR scored 5★ the score is only flagged as a small sample."""
     if n5 is not None and n5 < MIN_LUCK_5STAR:
-        return f"Sample too small ({n5} 5★)", TEXT_MUTED
+        return f"Sample too small ({n5} {rarity}★)", TEXT_MUTED
     if score > 70:
         return "Very lucky", SUCCESS
     if score > 55:
@@ -1424,13 +1424,13 @@ def insight_banner_performance(df, cfg, k):
 LUCK_ZONES = [(0, 45, DANGER), (45, 55, ACCENT_GOLD), (55, 70, ACCENT_TEAL), (70, 100, SUCCESS)]
 
 
-def _luck_gauge(r: dict):
+def _luck_gauge(r: dict, rarity: int = 5):
     """Speedometer of one account's Luck Score on the four interpretation zones."""
     score = r["luck_score"]
     if pd.isna(score):
-        label, color = "No scored 5★", TEXT_MUTED
+        label, color = f"No scored {rarity}★", TEXT_MUTED
     else:
-        label, color = luck_verdict(score, int(r["n_5star"]))
+        label, color = luck_verdict(score, int(r[f"n_{rarity}star"]), rarity)
     fig = go.Figure(go.Indicator(
         mode="gauge" if pd.isna(score) else "gauge+number",
         value=0 if pd.isna(score) else float(score),
@@ -1465,10 +1465,11 @@ def _luck_components(r: dict):
 
 def insight_luck_score(df, cfg, k):
     section_header("Luck Score", "Pity efficiency and rate-up win luck, scored against expected rates")
-    if not df["is_5star"].any():
-        st.warning("No 5★ pulls in the current selection. Luck Score cannot be calculated.")
+    rarity = st.radio("Rarity", [5, 4], horizontal=True, format_func=lambda n: f"{n}★", key=f"{k}_luck_rarity")
+    if not df[f"is_{rarity}star"].any():
+        st.warning(f"No {rarity}★ pulls in the current selection. Luck Score cannot be calculated.")
         return
-    luck = luck_table(df, cfg)
+    luck = luck_table(df, cfg, rarity)
     col1, col2 = st.columns([3, 2])
     with col1:
         rows = luck.to_dict("records")
@@ -1476,7 +1477,7 @@ def insight_luck_score(df, cfg, k):
         for start in range(0, len(rows), per_row):
             for offset, (column, r) in enumerate(zip(st.columns(per_row), rows[start:start + per_row])):
                 with column:
-                    show(_luck_gauge(r), k, f"luck_{start + offset}" if start + offset else "luck")
+                    show(_luck_gauge(r, rarity), k, f"luck_{start + offset}" if start + offset else "luck")
                     _luck_components(r)
         ranked = luck.dropna(subset=["luck_score"])
         if len(ranked):
@@ -1484,12 +1485,12 @@ def insight_luck_score(df, cfg, k):
             small = luck.loc[luck["small_sample"], "account"].astype(str).tolist()
             chart_note(f"Highest score: <b>{html.escape(str(lead['account']))}</b> ({lead['luck_score']:.1f}). "
                        "50 means exactly as expected, above 50 is luckier than the expected rates predict. "
-                       + (f"Fewer than {MIN_LUCK_5STAR} scored 5★, so the score is mostly noise: "
+                       + (f"Fewer than {MIN_LUCK_5STAR} scored {rarity}★, so the score is mostly noise: "
                           f"{html.escape(', '.join(small))}." if small else ""))
     with col2:
-        eras = getattr(cfg, "rateup_eras", None) or {}
+        eras = (getattr(cfg, "rateup_eras", None) or {}) if rarity == 5 else {}
         parts = []
-        for b, v in cfg.rateup_chance.items():
+        for b, v in (cfg.rateup_chance if rarity == 5 else cfg.rateup_chance_4).items():
             if b in eras:
                 periods = sorted(eras[b])
                 txt = f"{b} {v}% before {periods[0][0]}" + "".join(f", {pct:g}% from {start} ({lab})" for start, pct, lab in periods)
@@ -1502,9 +1503,9 @@ def insight_luck_score(df, cfg, k):
             <div class="gx-card">
                 <div class="gx-card-title">How the score works</div>
                 <p style="color:{TEXT_SECONDARY}; font-size:0.88em; line-height:1.7; margin:0;">
-                    <b style="color:{TEXT_PRIMARY}">60% Pity efficiency</b>: 100 for a 5★ on pull 1, 50 at the banner's expected pity (1 ÷ consolidated rate), falling linearly with pity, averaged over all 5★. Banners without an expected rate (e.g. Beginners) are not scored.<br>
-                    <b style="color:{TEXT_PRIMARY}">40% Rate-up win luck</b>: 0 with no wins, 50 at the expected win rate, 100 with every 5★ rate-up won (5★ only).<br>
-                    <b style="color:{TEXT_PRIMARY}">Sample size</b>: with fewer than {MIN_LUCK_5STAR} scored 5★ the verdict reads "Sample too small" (columns n_5star, n_decisive).<br>
+                    <b style="color:{TEXT_PRIMARY}">60% Pity efficiency</b>: 100 for a {rarity}★ on pull 1, 50 at the banner's expected pity (1 ÷ consolidated rate), falling linearly with pity, averaged over all {rarity}★. Banners without an expected rate (e.g. Beginners) are not scored.<br>
+                    <b style="color:{TEXT_PRIMARY}">40% Rate-up win luck</b>: 0 with no wins, 50 at the expected win rate, 100 with every {rarity}★ rate-up won.<br>
+                    <b style="color:{TEXT_PRIMARY}">Sample size</b>: with fewer than {MIN_LUCK_5STAR} scored {rarity}★ the verdict reads "Sample too small" (columns n_{rarity}star, n_decisive).<br>
                     <b style="color:{TEXT_PRIMARY}">Expected rates</b>: {rates}.
                 </p>
                 <div class="gx-card-divider"></div>
@@ -1607,7 +1608,7 @@ def insight_recap(df, cfg, k):
         return
     number = st.column_config.NumberColumn
     show_df(table, column_config={"Avg 5★ pity": number(format="%.1f"), "Win rate %": number(format="%.0f"),
-                                  "Luck Score": number(format="%.0f")})
+                                  "Luck Score": number(format="%.0f"), "Luck 4★": number(format="%.0f")})
     st.caption(f"Follows the filters above, so the first and last period can be partial. "
                f"“small sample” = fewer than {MIN_LUCK_5STAR} scored 5★.")
     st.download_button("⬇ Recap CSV", table.to_csv(index=False), f"{k}_recap_{choice.lower()}.csv", "text/csv",

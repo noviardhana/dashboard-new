@@ -1,95 +1,95 @@
-account,banner_type,datetime,item_name,item_category,pity,win_50_50
-main,Character Event,2023-06-04 12:07:09,Yoimiya,character,76.0,Win
-main,Character Event,2023-06-13 17:07:51,Kaedehara Kazuha,character,15.0,Win
-main,Standard,2023-06-13 17:20:12,Wolf's Gravestone,weapon,77.0,
-main,Character Event,2023-06-25 09:14:55,Alhaitham,character,84.0,Win
-main,Character Event,2023-07-25 18:37:01,Dehya,character,81.0,Lose
-main,Character Event,2023-07-25 19:13:00,Sangonomiya Kokomi,character,43.0,Guaranteed
-main,Standard,2023-08-01 06:11:12,Mona,character,80.0,
-main,Character Event,2023-08-17 12:43:22,Diluc,character,78.0,Lose
-main,Character Event,2023-08-29 19:55:14,Yelan,character,74.0,Guaranteed
-main,Character Event,2023-09-21 10:39:39,Tighnari,character,76.0,Lose
-main,Character Event,2023-09-28 20:59:07,Hu Tao,character,29.0,Guaranteed
-main,Character Event,2023-10-12 15:15:34,Diluc,character,76.0,Lose
-account3,Character Event,2023-10-20 22:58:09,Jean,character,25.0,Lose
-main,Standard,2023-11-01 09:43:48,Lost Prayer to the Sacred Winds,weapon,76.0,
-main,Character Event,2023-11-08 11:09:31,Furina,character,79.0,Guaranteed
-main,Character Event,2023-11-08 11:10:16,Furina,character,4.0,Win
-main,Character Event,2023-12-18 13:10:45,Kamisato Ayato,character,74.0,Win
-main,Character Event,2023-12-18 14:25:12,Cyno,character,18.0,Win
-main,Character Event,2024-01-09 17:07:22,Diluc,character,74.0,Lose
-main,Character Event,2024-01-09 17:07:22,Raiden Shogun,character,3.0,Guaranteed
-account3,Standard,2024-01-20 05:38:12,Amos' Bow,weapon,15.0,
-main,Character Event,2024-02-02 05:53:22,Nahida,character,83.0,Win
-main,Character Event,2024-03-01 03:58:25,Yae Miko,character,79.0,Win
-main,Standard,2024-03-01 04:01:04,Keqing,character,80.0,
-main,Standard,2024-03-16 10:38:58,Qiqi,character,5.0,
-main,Character Event,2024-04-04 03:27:29,Neuvillette,character,78.0,Win
-main,Weapon Event,2024-04-10 15:54:44,Freedom-Sworn,weapon,22.0,Win
-main,Weapon Event,2024-04-11 04:07:34,Wolf's Gravestone,weapon,3.0,Lose
-main,Weapon Event,2024-04-18 06:46:46,Tome of the Eternal Flow,weapon,20.0,Guaranteed
-main,Character Event,2024-04-18 07:03:55,Neuvillette,character,10.0,Win
-main,Weapon Event,2024-06-05 10:17:32,Aquila Favonia,weapon,19.0,Lose
-main,Character Event,2024-06-05 10:21:29,Clorinde,character,75.0,Win
-main,Weapon Event,2024-06-17 03:16:21,Light of Foliar Incision,weapon,70.0,Guaranteed
-main,Character Event,2024-06-20 10:55:48,Tighnari,character,7.0,Lose
-main,Character Event,2024-07-22 19:01:22,Nilou,character,77.0,Guaranteed
-main,Weapon Event,2024-08-09 21:33:11,Lumidouce Elegy,weapon,68.0,Win
-main,Standard,2024-08-26 19:40:32,Primordial Jade Winged-Spear,weapon,74.0,
-main,Character Event,2024-09-01 05:11:43,Diluc,character,40.0,Lose
-main,Weapon Event,2024-09-18 09:08:54,Lost Prayer to the Sacred Winds,weapon,65.0,Lose
-account3,Character Event,2024-09-28 21:01:58,Raiden Shogun,character,78.0,Guaranteed
-account3,Standard,2024-09-28 21:06:39,Aquila Favonia,weapon,12.0,
-main,Character Event,2024-10-10 14:13:32,Xilonen,character,75.0,Guaranteed
-main,Weapon Event,2024-10-29 17:01:54,A Thousand Floating Dreams,weapon,66.0,Guaranteed
-main,Weapon Event,2024-11-16 03:43:28,Staff of Homa,weapon,63.0,Win
-main,Standard,2024-12-09 04:07:33,Dehya,character,76.0,
-main,Character Event,2024-12-10 18:40:19,Jean,character,77.0,Lose
-main,Character Event,2025-01-01 10:38:36,Mavuika,character,77.0,Guaranteed
-main,Character Event,2025-01-20 04:07:12,Citlali,character,74.0,Win
-main,Character Event,2025-02-04 06:29:42,Qiqi,character,58.0,Lose
-main,Character Event,2025-03-05 15:18:03,Furina,character,78.0,Guaranteed
-main,Weapon Event,2025-04-15 17:01:40,Elegy for the End,weapon,64.0,Win
-main,Character Event,2025-05-10 04:56:45,Escoffier,character,80.0,Win
-main,Standard,2025-05-10 05:32:27,Skyward Atlas,weapon,75.0,
-main,Weapon Event,2025-05-11 05:11:05,Verdict,weapon,65.0,Win
-main,Character Event,2025-06-18 14:46:32,Skirk,character,75.0,Win
-main,Standard,2025-07-01 04:09:56,Keqing,character,26.0,
-main,Weapon Event,2025-07-01 06:52:11,Skyward Spine,weapon,67.0,Lose
-main,Character Event,2025-08-28 08:16:24,Dehya,character,77.0,Lose
-account2,Character Event,2025-09-10 21:35:40,Diluc,character,7.0,Lose
-main,Character Event,2025-09-10 21:45:26,Lauma,character,75.0,Guaranteed
-main,Standard,2025-09-10 22:29:28,Skyward Harp,weapon,26.0,
-main,Weapon Event,2025-09-30 18:16:37,Aqua Simulacra,weapon,34.0,Guaranteed
-main,Character Event,2025-09-30 18:32:49,Yelan,character,24.0,Win
-main,Character Event,2025-10-02 08:55:35,Yelan,character,72.0,Win
-main,Character Event,2025-10-22 12:17:10,Nefer,character,75.0,Win
-main,Weapon Event,2025-11-08 03:25:55,Aquila Favonia,weapon,65.0,Lose
-main,Character Event,2025-11-25 04:55:14,Arlecchino,character,25.0,Win
-account3,Character Event,2025-12-04 04:15:33,Yumemizuki Mizuki,character,76.0,Lose
-main,Standard,2025-12-16 03:46:03,Yumemizuki Mizuki,character,57.0,
-main,Character Event,2025-12-19 05:58:42,Durin,character,78.0,Win
-main,Character Event,2026-01-16 04:03:47,Columbina,character,77.0,Win
-main,Character Event,2026-02-01 13:01:28,Diluc,character,76.0,Lose
-main,Character Event,2026-02-02 06:33:36,Ineffa,character,11.0,Guaranteed
-main,Character Event,2026-02-13 05:48:51,Tighnari,character,27.0,Lose
-main,Weapon Event,2026-03-17 17:14:43,Azurelight,weapon,69.0,Guaranteed
-main,Weapon Event,2026-03-28 03:51:00,Symphonist of Scents,weapon,33.0,Win
-main,Character Event,2026-04-09 18:07:22,Linnea,character,80.0,Guaranteed
-main,Standard,2026-05-21 05:01:36,Wolf's Gravestone,weapon,79.0,
-main,Character Event,2026-05-27 00:10:23,Nicole,character,76.0,Win
-main,Character Event,2026-05-27 03:24:54,Nicole,character,6.0,Win
-main,Weapon Event,2026-05-27 13:24:40,Angelos' Heptades,weapon,65.0,Win
-main,Weapon Event,2026-06-01 04:13:48,Athame Artis,weapon,12.0,Win
-main,Character Event,2026-07-03 04:58:47,Sandrone,character,57.0,Win
-main,Weapon Event,2026-07-10 04:16:49,Skyward Harp,weapon,67.0,Lose
-main,Character Event,2026-08-17 07:55:08,Jean,character,81.0,Lose
-main,Character Event,2026-08-25 03:07:28,Odette,character,33.0,Guaranteed
-main,Character Event,2026-09-28 03:15:58,Keqing,character,81.0,Lose
-main,Character Event,2026-10-01 04:17:55,Vodyanitsa,character,32.0,Guaranteed
-main,Standard,2026-10-02 01:16:10,Dehya,character,78.0,
-main,Weapon Event,2026-10-05 05:15:41,Beyond the Chrysalis,weapon,59.0,Guaranteed
-main,Weapon Event,2026-11-23 07:42:18,Starsealed Edict,weapon,53.0,Win
-main,Character Event,2026-11-25 15:51:35,Zibai,character,74.0,Win
-main,Character Event,2026-11-25 16:06:46,Yumemizuki Mizuki,character,1.0,Lose
-main,Character Event,2026-12-16 08:52:14,Anastasya,character,79.0,Guaranteed
+﻿account,banner_type,datetime,item_name,item_category,pity,win_50_50
+main,Character Event,2023-06-04 12:07:09,Yoimiya,character,76.00,Win
+main,Character Event,2023-06-13 17:07:51,Kaedehara Kazuha,character,15.00,Win
+main,Standard,2023-06-13 17:20:12,Wolf's Gravestone,weapon,77.00,
+main,Character Event,2023-06-25 09:14:55,Alhaitham,character,84.00,Win
+main,Character Event,2023-07-25 18:37:01,Dehya,character,81.00,Lose
+main,Character Event,2023-07-25 19:13:00,Sangonomiya Kokomi,character,43.00,Guaranteed
+main,Standard,2023-08-01 06:11:12,Mona,character,80.00,
+main,Character Event,2023-08-17 12:43:22,Diluc,character,78.00,Lose
+main,Character Event,2023-08-29 19:55:14,Yelan,character,74.00,Guaranteed
+main,Character Event,2023-09-21 10:39:39,Tighnari,character,76.00,Lose
+main,Character Event,2023-09-28 20:59:07,Hu Tao,character,29.00,Guaranteed
+main,Character Event,2023-10-12 15:15:34,Diluc,character,76.00,Lose
+main,Standard,2023-11-01 09:43:48,Lost Prayer to the Sacred Winds,weapon,76.00,
+main,Character Event,2023-11-08 11:09:31,Furina,character,79.00,Guaranteed
+main,Character Event,2023-11-08 11:10:16,Furina,character,4.00,Win
+main,Character Event,2023-12-18 13:10:45,Kamisato Ayato,character,74.00,Win
+main,Character Event,2023-12-18 14:25:12,Cyno,character,18.00,Win
+main,Character Event,2024-01-09 17:07:22,Diluc,character,74.00,Lose
+main,Character Event,2024-01-09 17:07:22,Raiden Shogun,character,3.00,Guaranteed
+main,Character Event,2024-02-02 05:53:22,Nahida,character,83.00,Win
+main,Character Event,2024-03-01 03:58:25,Yae Miko,character,79.00,Win
+main,Standard,2024-03-01 04:01:04,Keqing,character,80.00,
+main,Standard,2024-03-16 10:38:58,Qiqi,character,5.00,
+main,Character Event,2024-04-04 03:27:29,Neuvillette,character,78.00,Win
+main,Weapon Event,2024-04-10 15:54:44,Freedom-Sworn,weapon,22.00,Win
+main,Weapon Event,2024-04-11 04:07:34,Wolf's Gravestone,weapon,3.00,Lose
+main,Weapon Event,2024-04-18 06:46:46,Tome of the Eternal Flow,weapon,20.00,Guaranteed
+main,Character Event,2024-04-18 07:03:55,Neuvillette,character,10.00,Win
+main,Weapon Event,2024-06-05 10:17:32,Aquila Favonia,weapon,19.00,Lose
+main,Character Event,2024-06-05 10:21:29,Clorinde,character,75.00,Win
+main,Weapon Event,2024-06-17 03:16:21,Light of Foliar Incision,weapon,70.00,Guaranteed
+main,Character Event,2024-06-20 10:55:48,Tighnari,character,7.00,Lose
+main,Character Event,2024-07-22 19:01:22,Nilou,character,77.00,Guaranteed
+main,Weapon Event,2024-08-09 21:33:11,Lumidouce Elegy,weapon,68.00,Win
+main,Standard,2024-08-26 19:40:32,Primordial Jade Winged-Spear,weapon,74.00,
+main,Character Event,2024-09-01 05:11:43,Diluc,character,40.00,Lose
+main,Weapon Event,2024-09-18 09:08:54,Lost Prayer to the Sacred Winds,weapon,65.00,Lose
+main,Character Event,2024-10-10 14:13:32,Xilonen,character,75.00,Guaranteed
+main,Weapon Event,2024-10-29 17:01:54,A Thousand Floating Dreams,weapon,66.00,Guaranteed
+main,Weapon Event,2024-11-16 03:43:28,Staff of Homa,weapon,63.00,Win
+main,Standard,2024-12-09 04:07:33,Dehya,character,76.00,
+main,Character Event,2024-12-10 18:40:19,Jean,character,77.00,Lose
+main,Character Event,2025-01-01 10:38:36,Mavuika,character,77.00,Guaranteed
+main,Character Event,2025-01-20 04:07:12,Citlali,character,74.00,Win
+main,Character Event,2025-02-04 06:29:42,Qiqi,character,58.00,Lose
+main,Character Event,2025-03-05 15:18:03,Furina,character,78.00,Guaranteed
+main,Weapon Event,2025-04-15 17:01:40,Elegy for the End,weapon,64.00,Win
+main,Character Event,2025-05-10 04:56:45,Escoffier,character,80.00,Win
+main,Standard,2025-05-10 05:32:27,Skyward Atlas,weapon,75.00,
+main,Weapon Event,2025-05-11 05:11:05,Verdict,weapon,65.00,Win
+main,Character Event,2025-06-18 14:46:32,Skirk,character,75.00,Win
+main,Standard,2025-07-01 04:09:56,Keqing,character,26.00,
+main,Weapon Event,2025-07-01 06:52:11,Skyward Spine,weapon,67.00,Lose
+main,Character Event,2025-08-28 08:16:24,Dehya,character,77.00,Lose
+main,Character Event,2025-09-10 21:45:26,Lauma,character,75.00,Guaranteed
+main,Standard,2025-09-10 22:29:28,Skyward Harp,weapon,26.00,
+main,Weapon Event,2025-09-30 18:16:37,Aqua Simulacra,weapon,34.00,Guaranteed
+main,Character Event,2025-09-30 18:32:49,Yelan,character,24.00,Win
+main,Character Event,2025-10-02 08:55:35,Yelan,character,72.00,Win
+main,Character Event,2025-10-22 12:17:10,Nefer,character,75.00,Win
+main,Weapon Event,2025-11-08 03:25:55,Aquila Favonia,weapon,65.00,Lose
+main,Character Event,2025-11-25 04:55:14,Arlecchino,character,25.00,Win
+main,Standard,2025-12-16 03:46:03,Yumemizuki Mizuki,character,57.00,
+main,Character Event,2025-12-19 05:58:42,Durin,character,78.00,Win
+main,Character Event,2026-01-16 04:03:47,Columbina,character,77.00,Win
+main,Character Event,2026-02-01 13:01:28,Diluc,character,76.00,Lose
+main,Character Event,2026-02-02 06:33:36,Ineffa,character,11.00,Guaranteed
+main,Character Event,2026-02-13 05:48:51,Tighnari,character,27.00,Lose
+main,Weapon Event,2026-03-17 17:14:43,Azurelight,weapon,69.00,Guaranteed
+main,Weapon Event,2026-03-28 03:51:00,Symphonist of Scents,weapon,33.00,Win
+main,Character Event,2026-04-09 18:07:22,Linnea,character,80.00,Guaranteed
+main,Standard,2026-05-21 05:01:36,Wolf's Gravestone,weapon,79.00,
+main,Character Event,2026-05-27 00:10:23,Nicole,character,76.00,Win
+main,Character Event,2026-05-27 03:24:54,Nicole,character,6.00,Win
+main,Weapon Event,2026-05-27 13:24:40,Angelos' Heptades,weapon,65.00,Win
+main,Weapon Event,2026-06-01 04:13:48,Athame Artis,weapon,12.00,Win
+main,Character Event,2026-07-03 04:58:47,Sandrone,character,57.00,Win
+main,Weapon Event,2026-07-10 04:16:49,Skyward Harp,weapon,67.00,Lose
+main,Character Event,2026-08-17 07:55:08,Jean,character,81.00,Lose
+main,Character Event,2026-08-25 03:07:28,Odette,character,33.00,Guaranteed
+main,Character Event,2026-09-28 03:15:58,Keqing,character,81.00,Lose
+main,Character Event,2026-10-01 04:17:55,Vodyanitsa,character,32.00,Guaranteed
+main,Standard,2026-10-02 01:16:10,Dehya,character,78.00,
+main,Weapon Event,2026-10-05 05:15:41,Beyond the Chrysalis,weapon,59.00,Guaranteed
+main,Weapon Event,2026-11-23 07:42:18,Starsealed Edict,weapon,53.00,Win
+main,Character Event,2026-11-25 15:51:35,Zibai,character,74.00,Win
+main,Character Event,2026-11-25 16:06:46,Yumemizuki Mizuki,character,1.00,Lose
+main,Character Event,2026-12-16 08:52:14,Anastasya,character,79.00,Guaranteed
+account2,Character Event,2025-09-10 21:35:40,Diluc,character,7.00,Lose
+account3,Character Event,2023-10-20 22:58:09,Jean,character,25.00,Lose
+account3,Standard,2024-01-20 05:38:12,Amos' Bow,weapon,15.00,
+account3,Character Event,2024-09-28 21:01:58,Raiden Shogun,character,78.00,Guaranteed
+account3,Standard,2024-09-28 21:06:39,Aquila Favonia,weapon,12.00,
+account3,Character Event,2025-12-04 04:15:33,Yumemizuki Mizuki,character,76.00,Lose

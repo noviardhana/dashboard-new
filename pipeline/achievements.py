@@ -148,7 +148,9 @@ def summarize(df: pd.DataFrame) -> pd.DataFrame:
     out = d.groupby(["account", "category"], sort=False).agg(
         done=("done", "sum"), total=("done", "size"), reward_left=("left_reward", "sum")).reset_index()
     out["pct"] = (out["done"] / out["total"] * 100).round(1)
-    return out.sort_values(["account", "pct", "total"], ascending=[True, False, False]).reset_index(drop=True)
+    return out.sort_values(["account", "pct", "total"], ascending=[True, True, False],   # unfinished series first
+                           key=lambda s: s.map(lambda a: (a != "main", len(a), a)) if s.name == "account" else s
+                           ).reset_index(drop=True)
 
 
 def report(game: str):
@@ -161,7 +163,7 @@ def report(game: str):
     summary = summarize(pd.read_csv(csv_path(game)))
     out = OUTPUT_DIR / game
     out.mkdir(parents=True, exist_ok=True)
-    summary.to_csv(out / "09_achievements.csv", index=False)
+    summary.to_csv(out / "09_achievements.csv", index=False, float_format="%.2f", encoding="utf-8-sig")
     draw_summary(plt, summary[summary.account == "main"], game, out / "09_achievements.png")
     print(f"  [png] {out / '09_achievements.png'}")
 
@@ -177,22 +179,26 @@ def draw_summary(plt, rows: pd.DataFrame, game: str, path):
         ["left", "category"], ascending=[False, True])
     done, total = int(rows["done"].sum()), int(rows["total"].sum())
 
-    height = 0.46 * max(len(todo), 1) + 2.9
-    fig = plt.figure(figsize=(10, height))
+    height = 0.46 * max(len(todo), 1) + 3.5
+    fig = plt.figure(figsize=(13, height))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 10)
     ax.set_ylim(height, 0)   # inches, top to bottom
     ax.axis("off")
 
     title = "Genshin Impact" if game == "gi" else "Honkai: Star Rail"
-    ax.text(0.35, 0.42, f"{title} \u00b7 Achievements", fontsize=15, fontweight="bold", color=ink)
+    ax.text(0.35, 0.35, "Achievements", fontsize=15, fontweight="bold", color=ink, va="top")
+    ax.text(0.35, 0.72, f"{title}   \u00b7   main account", fontsize=9.5, color=muted, va="top")
+    ax.plot([0.35, 9.65], [1.02] * 2, color=accent, linewidth=1.8)
+    ax.plot([0.35, 9.65], [height - 0.5] * 2, color=line, linewidth=1)
+    ax.text(0.35, height - 0.22, "Source: StarDB export", fontsize=8, color=muted)
     stats = [(f"{total - done:,}", "remaining"), (f"{done / total:.1%}", f"{done:,} of {total:,} completed"),
              (f"{int(rows['reward_left'].sum()):,}", f"{currency} left")]
     for i, (value, label) in enumerate(stats):
-        ax.text(0.35 + i * 3.1, 1.12, value, fontsize=20, fontweight="bold", color=accent if i == 2 else ink)
-        ax.text(0.35 + i * 3.1, 1.42, label, fontsize=9, color=muted)
+        ax.text(0.35 + i * 3.1, 1.6, value, fontsize=20, fontweight="bold", color=accent if i == 2 else ink)
+        ax.text(0.35 + i * 3.1, 1.92, label, fontsize=9, color=muted)
 
-    y = 2.0
+    y = 2.5
     for x, label, align in ((0.35, "Series", "left"), (6.0, "Completed", "left"), (8.35, "Remaining", "right"),
                             (9.65, f"{currency} left", "right")):
         ax.text(x, y, label, fontsize=8.5, fontweight="bold", color=muted, ha=align)

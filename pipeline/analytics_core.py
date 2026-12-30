@@ -85,6 +85,7 @@ def apply_theme():
             "axes.linewidth": 0.8,
             "axes.spines.top": False,
             "axes.spines.right": False,
+            "axes.spines.left": False,
             "axes.labelcolor": INK,
             "axes.labelsize": 9.5,
             "axes.titlesize": 11,
@@ -103,6 +104,7 @@ def apply_theme():
             "ytick.labelsize": 9,
             "xtick.major.size": 0,
             "ytick.major.size": 0,
+            "font.family": "DejaVu Sans",   # ships with matplotlib: same look on Windows, Linux and CI
             "font.size": 10,
             "legend.frameon": False,
             "legend.fontsize": 9,
@@ -128,12 +130,23 @@ def make_context(df: pd.DataFrame, cfg: GameConfig) -> Context:
     return Context(cfg, subtitle, footer)
 
 
+ACCENTS = {"GI": "#D9A441", "HSR": "#6C5CE7"}
+
+
+def account_sort_key(name) -> tuple:
+    """main first, then account2, account3, ... account10."""
+    name = str(name)
+    digits = "".join(ch for ch in name if ch.isdigit())
+    return (name != "main", int(digits) if digits else 0, name)
+
+
 def save_csv(df: pd.DataFrame, path: Path):
-    df.to_csv(path, index=False)
+    """One style for every report: 2 decimals, dates to the second, UTF-8 with BOM so Excel reads it."""
+    df.to_csv(path, index=False, float_format="%.2f", date_format="%Y-%m-%d %H:%M:%S", encoding="utf-8-sig")
     print(f"  [csv] {path}")
 
 
-def finish(fig, path: Path, ctx: Context, title: str, note: str = None):
+def finish(fig, path: Path, ctx: Context, title: str, note: str = None, bottom: float = 0.5):
     """Left-aligned title + subtitle (+ optional note) at the top, source footer at the bottom."""
     _, h = fig.get_size_inches()
     fig.text(0.004, 1 - 0.14 / h, title, ha="left", va="top", fontsize=15, fontweight="bold", color=INK)
@@ -142,8 +155,10 @@ def finish(fig, path: Path, ctx: Context, title: str, note: str = None):
     if note:
         fig.text(0.004, 1 - 0.80 / h, note, ha="left", va="top", fontsize=8.5, color=MUTED, style="italic")
         top = 1.2
+    for y, color, width in ((1 - (top - 0.16) / h, ACCENTS.get(ctx.cfg.key, INK), 1.8), (0.42 / h, GRID, 1.0)):
+        fig.add_artist(Line2D([0.004, 0.996], [y, y], transform=fig.transFigure, color=color, linewidth=width))
     fig.text(0.004, 0.14 / h, ctx.footer, ha="left", va="bottom", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.5 / h, 1, 1 - top / h))
+    fig.tight_layout(rect=(0, bottom / h, 1, 1 - top / h))
     fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
     print(f"  [png] {path}")
@@ -220,6 +235,7 @@ def insight_total_pull(df, outdir, ctx):
     summary = df.groupby("account").agg(**agg).reset_index()
     summary["pct_5star"] = (summary["pull_5star"] / summary["total_pull"] * 100).round(2)
     summary["pct_4star"] = (summary["pull_4star"] / summary["total_pull"] * 100).round(2)
+    summary = summary.sort_values("account", key=lambda s: s.map(account_sort_key)).reset_index(drop=True)
     save_csv(summary, outdir / "01_total_pull_progress.csv")
 
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(12, 5), gridspec_kw={"width_ratios": [1, 1.7]})
@@ -233,20 +249,21 @@ def insight_total_pull(df, outdir, ctx):
     ax.text(0, 0.08, f"{total:,}", ha="center", va="center", fontsize=22, fontweight="bold", color=INK)
     ax.text(0, -0.18, words.lower(), ha="center", va="center", fontsize=9.5, color=MUTED)
     ax.legend(wedges, [f"{r}\u2605  {c:,}  ({c / total * 100:.2f}%)" for r, c in zip((5, 4, 3), counts)],
-              loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=1)
+              loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=1)
+    ax.set_ylim(-1.75, 1.05)   # room for the legend inside the panel
     ax.set_title("Rarity Share")
 
     # Right: cumulative pulls over time, every 5* marked on the line
-    for i, (account, g) in enumerate(df.sort_values("datetime", kind="stable").groupby("account")):
+    ordered = df.sort_values("datetime", kind="stable")
+    for i, account in enumerate(summary["account"]):
+        g = ordered[ordered["account"] == account]
         g = g.assign(cumulative=np.arange(1, len(g) + 1))
         color = ("#5B8FD6", "#4C9F70", "#C9576A", "#3EB5C9")[i % 4]
-        ax2.plot(g["datetime"], g["cumulative"], color=color, linewidth=2, label=account)
+        ax2.plot(g["datetime"], g["cumulative"], color=color, linewidth=2, label=f"{account}  ({len(g):,})")
         ax2.fill_between(g["datetime"], g["cumulative"], color=color, alpha=0.08)
         five = g[g["is_5star"]]
         ax2.scatter(five["datetime"], five["cumulative"], s=20, color=RARITY_COLORS[5], edgecolor="white",
                     linewidth=0.6, zorder=3, label="5\u2605 obtained" if i == 0 else None)
-        ax2.annotate(f"{len(g):,}", (g["datetime"].iloc[-1], len(g)), xytext=(0, 6), textcoords="offset points",
-                     ha="right", fontsize=10, fontweight="bold", color=INK)
     ax2.set_ylim(0, summary["total_pull"].max() * 1.12)
     ax2.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax2.set_title(f"Account Progress: cumulative {words.lower()}")
@@ -266,15 +283,15 @@ def insight_timeline(df, outdir, ctx):
     timeline = (
         df.groupby(["year_month", "banner_type"]).size().reset_index(name="pull_count").sort_values("year_month")
     )
-    save_csv(timeline, outdir / "02_timeline.csv")
-
     pivot = timeline.pivot(index="year_month", columns="banner_type", values="pull_count").fillna(0)
     pivot = pivot.reindex(columns=[b for b in cfg.banner_order if b in pivot.columns])
     # continuous month axis: months with no pulls show as empty instead of being skipped
     months = pd.period_range(pivot.index.min(), pivot.index.max(), freq="M").astype(str)
     pivot = pivot.reindex(months, fill_value=0)
+    table = pivot.astype(int).assign(total=pivot.sum(axis=1).astype(int)).rename_axis("month").reset_index()
+    save_csv(table, outdir / "02_timeline.csv")
 
-    fig, ax = plt.subplots(figsize=(12.5, 5.2))
+    fig, ax = plt.subplots(figsize=(13, 5.4))
     x = np.arange(len(pivot))
     bottom = np.zeros(len(pivot))
     for banner in pivot.columns:
@@ -294,8 +311,11 @@ def insight_timeline(df, outdir, ctx):
     ax.set_ylabel(f"{plural(cfg.pull_word)} per month")
     ax.set_ylim(0, bottom.max() * 1.12)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
-    ax.set_title(f"Monthly {plural(cfg.pull_word)} by Banner")
-    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0))
+    average = bottom[bottom > 0].mean()
+    ax.axhline(average, color=INK, linestyle="--", linewidth=1, label=f"Average per active month ({average:.0f})")
+    ax.set_title(f"Monthly {plural(cfg.pull_word)} by Banner", pad=34)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=5, borderaxespad=0.2)
+    ax.set_title(f"Monthly {plural(cfg.pull_word)} by Banner", pad=44)
 
     finish(fig, outdir / "02_timeline.png", ctx, f"{cfg.pull_word} Timeline")
     return timeline
@@ -309,7 +329,8 @@ def insight_pity_distribution(df, outdir, ctx):
     cfg = ctx.cfg
 
     five = df[df["is_5star"]].copy()
-    detail = five[["account", "banner_type", "datetime", "item_name", "item_category", "pity", "win_50_50"]].sort_values("datetime")
+    detail = five[["account", "banner_type", "datetime", "item_name", "item_category", "pity", "win_50_50"]].sort_values(
+        ["account", "datetime"], key=lambda s: s.map(account_sort_key) if s.name == "account" else s)
     save_csv(detail, outdir / "03_pity_distribution_5star.csv")
 
     # only banners that have at least one 5* with a pity value (int(NaN) / hist of nothing would fail)
@@ -324,7 +345,7 @@ def insight_pity_distribution(df, outdir, ctx):
     n = len(banners)
     ncols = min(3, n)
     nrows = math.ceil(n / ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(4.5 * ncols, 3.7 * nrows), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(13, 4.0 * nrows), sharey=True, squeeze=False)
     flat = axes.flatten()
 
     for ax, banner in zip(flat, banners):
@@ -366,7 +387,13 @@ def insight_win_lose(df, outdir, ctx):
     # 5* rows of a banner whose rate-up rule changed (Genshin Character: Radiance from 5.0) are split by era
     rate_df = add_era(df[df["win_50_50"].notna()], cfg)
     summary = rate_df.groupby(["banner_type", "rarity", "era", "win_50_50"]).size().reset_index(name="count")
-    save_csv(summary, outdir / "04_win_lose_50_50.csv")
+    wide = (summary.pivot_table(index=["banner_type", "rarity", "era"], columns="win_50_50", values="count", fill_value=0)
+            .reindex(columns=["Win", "Lose", "Guaranteed"], fill_value=0).astype(int))
+    wide["Total"] = wide.sum(axis=1)
+    wide = wide.reset_index().rename(columns=str.lower).rename_axis(columns=None)
+    wide = wide.sort_values(["banner_type", "rarity"], ascending=[True, False],
+                            key=lambda s: s.map(lambda b: banner_index(cfg, b)) if s.name == "banner_type" else s)
+    save_csv(wide, outdir / "04_win_lose_50_50.csv")
 
     # win rate = Win / (Win + Lose); Guaranteed is excluded from the rate calculation
     decisive = rate_df[rate_df["win_50_50"].isin(["Win", "Lose"])].copy()
@@ -425,11 +452,10 @@ def insight_win_lose(df, outdir, ctx):
             continue
         faded = row.n_decisive < LOW_SAMPLE
         ax2.barh(yi, row.win_rate_pct, 0.62, color=OUTCOME_COLORS["Win"], alpha=0.4 if faded else 1.0)
-        ax2.annotate(f"{row.win_rate_pct:.0f}%  (n={row.n_decisive})", (row.win_rate_pct, yi),
-                     xytext=(4, 0), textcoords="offset points", va="center", fontsize=8.5, color=INK)
+        ax2.text(104, yi, f"{row.win_rate_pct:.0f}%  (n={row.n_decisive})", va="center", fontsize=8.5, color=INK)
         if pd.notna(row.baseline_pct):
             ax2.plot([row.baseline_pct] * 2, [yi - 0.42, yi + 0.42], color=INK, linewidth=2)
-    ax2.set_xlim(0, 118)
+    ax2.set_xlim(0, 128)
     ax2.set_xticks([0, 25, 50, 75, 100])
     ax2.xaxis.set_major_formatter(mticker.PercentFormatter(decimals=0))
     vgrid(ax2)
@@ -469,7 +495,7 @@ def insight_top_items(df, outdir, ctx, top_n: int = 10):
     for category, label, table in (("character", "Character", top_char), (cfg.gear_category, cfg.gear_label, top_gear)):
         fig, axes = plt.subplots(1, 2, figsize=(13, 0.45 * top_n + 2.2))
         for ax, rarity in zip(axes, (5, 4)):
-            ax.set_title(f"{rarity}\u2605 {label}s", color=RARITY_COLORS[rarity])
+            ax.set_title(f"{rarity}\u2605 {label}s  \u00b7  times obtained", color=RARITY_COLORS[rarity])
             t = table[table["rarity"] == rarity].head(top_n).iloc[::-1]
             if t.empty:
                 ax.text(0.5, 0.5, "No data", ha="center", va="center", transform=ax.transAxes, color=MUTED)
@@ -479,9 +505,9 @@ def insight_top_items(df, outdir, ctx, top_n: int = 10):
             label_h(ax, bars, t["count_obtained"])
             ax.set_ylim(len(t) - top_n - 0.5, len(t) - 0.5)   # same row height in both charts
             ax.set_xlim(0, t["count_obtained"].max() * 1.12)
-            int_axis(ax.xaxis)
-            vgrid(ax)
-            ax.set_xlabel("Times obtained")
+            ax.set_xticks([])
+            ax.grid(False)
+            ax.spines["bottom"].set_visible(False)
         finish(fig, outdir / f"05_top_{category}.png", ctx, f"Top {label}s")
     return top_char, top_gear
 
@@ -536,7 +562,7 @@ def insight_banner_performance(df, outdir, ctx):
     tables = [data.dropna(subset=[actual, expected]) for actual, expected, *_ in panels]
     n_rows = max(1, *(len(t) for t in tables))
 
-    fig, axes = plt.subplots(1, 2, figsize=(15, 0.85 * n_rows + 2.8))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 0.85 * n_rows + 2.8))
     for ax, rows, (actual, expected, count, title, lower_is_better, fmt) in zip(axes, tables, panels):
         ax.set_title(title)
         vgrid(ax)
@@ -569,9 +595,9 @@ def insight_banner_performance(df, outdir, ctx):
         Line2D([0], [0], marker="o", linestyle="", markerfacecolor="white", markeredgecolor=MUTED, markersize=9, label="Expected"),
         Line2D([0], [0], color="#4f9d69", linewidth=4, label="Luckier than expected"),
         Line2D([0], [0], color="#d1545a", linewidth=4, label="Unluckier"),
-    ], loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.04))
+    ], loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.5 / fig.get_size_inches()[1]))
 
-    finish(fig, outdir / "06_banner_performance.png", ctx, "Banner Performance")
+    finish(fig, outdir / "06_banner_performance.png", ctx, "Banner Performance", bottom=0.95)
     return perf
 
 
@@ -588,7 +614,7 @@ def luck_report(df: pd.DataFrame, cfg: GameConfig) -> pd.DataFrame:
         parts.append(t)
     out = pd.concat(parts, ignore_index=True)
     return (out.sort_values(["account", "rarity"], ascending=[True, False],
-                            key=lambda s: s.replace("main", "") if s.name == "account" else s)
+                            key=lambda s: s.map(account_sort_key) if s.name == "account" else s)
             .reset_index(drop=True))
 
 
@@ -601,7 +627,7 @@ def insight_luck_score(df, outdir, ctx):
              (55, 70, "#3aa99f", "Above average"), (70, 100, "#4f9d69", "Very lucky")]
     accounts = list(dict.fromkeys(luck["account"]))
     n = len(accounts)
-    fig, axes = plt.subplots(4, n, figsize=(max(7.5, 5.5 * n), 12.0), squeeze=False,
+    fig, axes = plt.subplots(4, n, figsize=(max(13, 5.5 * n), 12.0), squeeze=False,
                              gridspec_kw={"height_ratios": [3, 1, 3, 1]})
 
     def angle(score):   # 0 = left end of the half circle, 100 = right end
@@ -655,9 +681,10 @@ def insight_luck_score(df, outdir, ctx):
         ax.spines["left"].set_visible(False)
         ax.spines["bottom"].set_visible(False)
 
+    rule = "; Genshin Character 55.17% from 5.0" if ctx.cfg.key == "GI" else ""
     finish(fig, outdir / "07_luck_score.png", ctx, "Luck Score",
-           note="60% pity efficiency + 40% rate-up win luck  \u00b7  5\u2605 and 4\u2605 scored separately  \u00b7  win rate vs the expected chance of each pull "
-                "(banner + date; Genshin Character 55.17% from 5.0)  \u00b7  grey verdict = fewer than 5 scored items")
+           note="60% pity efficiency + 40% rate-up win luck  \u00b7  5\u2605 and 4\u2605 scored separately  \u00b7  "
+                f"grey verdict = fewer than 5 scored items{rule}")
     return luck
 
 
@@ -727,6 +754,8 @@ def insight_radiance(df, outdir, ctx, start: str = RADIANCE_LAUNCH):
             rows.append({"account": acc, **run_radiance_model(rolls, mode),
                          "actual_minus_flat50_pp": flat50, "lose_not_followed_by_guaranteed": broken})
     out = pd.DataFrame(rows)
+    if not out.empty:
+        out = out.sort_values("account", key=lambda s: s.map(account_sort_key), kind="stable")
     if out.empty:
         print("  [skip] Only guaranteed rows, nothing to check.")
         return None

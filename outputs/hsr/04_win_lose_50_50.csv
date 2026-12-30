@@ -1,17 +1,7 @@
-banner_type,rarity,era,win_50_50,count
-Character Event,4,,Guaranteed,145
-Character Event,4,,Lose,146
-Character Event,4,,Win,130
-Character Event,5,,Guaranteed,14
-Character Event,5,,Lose,15
-Character Event,5,,Win,25
-Collab Character Event,5,,Guaranteed,1
-Collab Character Event,5,,Lose,1
-Collab Character Event,5,,Win,2
-Collab Light Cone Event,5,,Win,1
-Light Cone Event,4,,Guaranteed,17
-Light Cone Event,4,,Lose,18
-Light Cone Event,4,,Win,70
-Light Cone Event,5,,Guaranteed,3
-Light Cone Event,5,,Lose,3
-Light Cone Event,5,,Win,8
+﻿banner_type,rarity,era,win,lose,guaranteed,total
+Character Event,5,,25,15,14,54
+Character Event,4,,130,146,145,421
+Light Cone Event,5,,8,3,3,14
+Light Cone Event,4,,70,18,17,105
+Collab Character Event,5,,2,1,1,4
+Collab Light Cone Event,5,,1,0,0,1

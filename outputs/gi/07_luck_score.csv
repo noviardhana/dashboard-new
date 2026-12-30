@@ -1,7 +1,7 @@
-account,rarity,avg_pity_luck,win_rate_pct,expected_win_rate_pct,win_rate_luck,luck_score,n_items,n_decisive,small_sample
-main,5,53.1,61.1,59.1,52.5,52.9,88,54,False
-main,4,49.8,58.1,57.6,50.6,50.1,671,401,False
-account2,5,95.1,0.0,55.2,0.0,57.1,1,1,True
-account2,4,49.4,66.7,50.0,66.7,56.3,9,6,False
-account3,5,67.3,0.0,52.6,0.0,40.4,5,2,False
-account3,4,51.9,42.9,50.0,42.9,48.3,37,21,False
+﻿account,rarity,avg_pity_luck,win_rate_pct,expected_win_rate_pct,win_rate_luck,luck_score,n_items,n_decisive,small_sample
+main,5,53.10,61.10,59.10,52.50,52.90,88,54,False
+main,4,49.80,58.10,57.60,50.60,50.10,671,401,False
+account2,5,95.10,0.00,55.20,0.00,57.10,1,1,True
+account2,4,49.40,66.70,50.00,66.70,56.30,9,6,False
+account3,5,67.30,0.00,52.60,0.00,40.40,5,2,False
+account3,4,51.90,42.90,50.00,42.90,48.30,37,21,False

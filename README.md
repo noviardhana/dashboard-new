@@ -119,7 +119,7 @@ Icons load from Paimon.moe and StarRailRes, so an internet connection is require
 | Total pulls | Rarity share and cumulative pulls |
 | Recap | Pulls, currency, 5★, 4★, pity, win rate and Luck Score per month or year |
 | Banner performance | Your average pity and win rate against expected values |
-| Luck Score | One gauge per account with both components |
+| Luck Score | One gauge per account with both components, for 5★ or 4★ |
 | Other tabs | Timeline, pity, hazard rate, 50/50, items and history |
 
 The pity cards also show the **Guaranteed** / **50-50** badge. It comes from the last 5★ of the banner; there is no badge if that pull could not be judged. Star Rail results are estimates.
@@ -156,7 +156,7 @@ These are community values. Capturing Radiance is not included.
 | 04 | 50/50 results |
 | 05 | Top characters and weapons / Light Cones |
 | 06 | Banner performance |
-| 07 | Luck Score |
+| 07 | Luck Score, 5★ and 4★ (CSV: one row per account and rarity) |
 | 08 | Radiance check (Genshin only) |
 | 09 | Unfinished achievement series and remaining currency |
 
@@ -202,6 +202,16 @@ Both components range from 0 to 100, where 50 is exactly as expected. If one is 
 
 - **Pity luck:** `50 + 50 × (E − pity) / (E − 1)` per 5★, limited to 0–100, where `E = 100 / expected_rate_5`. Banners without an expected rate are not scored.
 - **Win luck:** 0 with no wins, 50 at the expected rate-up chance, 100 with every 50/50 won. Genshin Character expects 50% before version 5.0 and 55.17% from 5.0 (community Capturing Radiance model).
+
+**4★ Luck Score** is calculated the same way, but separately; it does not change the 5★ score.
+
+| Banner | Expected 4★ rate (pity included) | 4★ rate-up chance |
+|---|---|---|
+| Genshin Character / Weapon | 13% / 14.5% | 50% / 75% |
+| Star Rail Character / Light Cone | 13% / 14.8% | 50% / 75% |
+| Standard | 13% | – |
+
+Chronicled Wish uses 13% and Collab banners use the Star Rail values (assumed). Collab 4★ rate-up results are not available.
 
 | Score | Label |
 |---|---|
@@ -335,6 +345,9 @@ The tests cover the calculator, recap, pity status, export reading, pity and 50/
 
 ### 2026-12-30
 
+- **Changed:** reports share one header and footer style, list `main` first, and CSVs use 2 decimals (UTF-8 for Excel). `02_timeline.csv` and `04_win_lose_50_50.csv` are now one row per month / banner.
+- **Added:** 4★ Luck Score in the dashboard, recap and report 07.
+- **Changed:** `07_luck_score.csv` has one row per account and rarity (`rarity`, `win_rate_pct`, `n_items`).
 - **Added:** pull calculator, Guaranteed / 50-50 badges, monthly and yearly recap.
 - **Fixed:** `Last sync` showed UTC when synced by GitHub Actions.
 - **Fixed:** Viewer no longer crashes when an account has no known banner.
