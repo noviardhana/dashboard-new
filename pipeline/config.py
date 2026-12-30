@@ -115,16 +115,18 @@ GI = GameConfig(
     title="Genshin Impact",
     pull_word="Wish",
     source_label="StarDB export",
-    banner_order=["Character Event", "Weapon Event", "Standard", "Beginners"],
+    banner_order=["Character Event", "Weapon Event", "Chronicled Wish", "Standard", "Beginners"],
     banner_colors={
         "Character Event": "#D9A441",
         "Weapon Event": "#5B8FD6",
+        "Chronicled Wish": "#3EB5C9",
         "Standard": "#6BBF7B",
         "Beginners": "#C9576A",
     },
     hard_pity={
         "Character Event": 90,
         "Standard": 90,
+        "Chronicled Wish": 90,   # pity carries over between Chronicled Wishes only
         "Weapon Event": 80,   # agreed reference value (was 77 in the old analytics script)
         # Beginners' Wish has the standard 5* pity rules (90). 20 is its wish limit, see pull_limit below.
         "Beginners": 90,
@@ -138,17 +140,18 @@ GI = GameConfig(
     },
     gear_category="weapon",
     gear_label="Weapon",
-    soft_pity={"Character Event": 74, "Standard": 74, "Weapon Event": 63},
-    expected_rate_5={"Character Event": 1.6, "Weapon Event": 1.85, "Standard": 1.6},
+    soft_pity={"Character Event": 74, "Chronicled Wish": 74, "Standard": 74, "Weapon Event": 63},   # community values
+    expected_rate_5={"Character Event": 1.6, "Weapon Event": 1.85, "Chronicled Wish": 1.6, "Standard": 1.6},
     pull_limit={"Beginners": 20},
-    pity_card_banners=["Character Event", "Weapon Event", "Standard", "Beginners"],
+    pity_card_banners=["Character Event", "Weapon Event", "Chronicled Wish", "Standard", "Beginners"],
     summary_banners=[("Character Event", "Character"), ("Weapon Event", "Weapon")],
     currency="Primogems",
     sheet_prefix="GI",
-    sheet_banners=["Character Event", "Weapon Event", "Standard", "Beginners"],
+    sheet_banners=["Character Event", "Weapon Event", "Chronicled Wish", "Standard", "Beginners"],
     sheet_banner_style={
         "Character Event": ("🎯", "#fde7c2"),
         "Weapon Event": ("⚔️", "#d6e4f7"),
+        "Chronicled Wish": ("📜", "#cdeef3"),
         "Standard": ("🌌", "#d5efd9"),
         "Beginners": ("🔰", "#f6d3da"),
     },

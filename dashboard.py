@@ -1674,7 +1674,7 @@ def render_game(cfg: GameConfig, path: Path):
 
     block_label("Banner Pity Meters")
     st.caption("Pity is the number of pulls since the last item of the corresponding rarity was obtained, for each banner. Current pity uses the full available history for the selected account(s) and banner(s), not the date range.")
-    render_pity_section(scope_df, cfg)
+    render_pity_section(filter_banners(scope_df, banner_filter), cfg)
 
     block_label("Summary")
     st.caption("The automatic summary highlights the data period, rate-up outcomes, banner efficiency, monthly activity, and current pity.")

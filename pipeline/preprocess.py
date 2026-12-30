@@ -12,6 +12,7 @@ The export holds only item ids, types and UTC timestamps, so these columns are C
                           Star Rail: 4* by the rate-up list of hsr_banners.json (not for Collab);
                           5*: a 5* from the standard pool (config.HSR_STANDARD_5) or
                           a Celestial Invitation character off its own banner (config.HSR_INVITATION) is a loss
+                          Chronicled Wish: no result (the chosen Chronicled Path is not in the export)
                           "Guaranteed" = a rate-up item right after a loss of the same rarity and banner
 Time: `datetime` is converted from UTC to --tz (default Asia/Jakarta).
 
@@ -42,7 +43,8 @@ log = get_logger("preprocess")
 
 # StarDB banner key -> banner name (config.py), per game
 BANNERS = {
-    "gi": {"character": "Character Event", "weapon": "Weapon Event", "standard": "Standard", "beginner": "Beginners"},
+    "gi": {"character": "Character Event", "weapon": "Weapon Event", "chronicled": "Chronicled Wish", "standard": "Standard",
+           "beginner": "Beginners"},
     "hsr": {"character": "Character Event", "light_cone": "Light Cone Event", "collab": "Collab Character Event",
             "collab_lc": "Collab Light Cone Event", "standard": "Standard", "departure": "Beginners"},
 }

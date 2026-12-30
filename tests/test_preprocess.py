@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from pipeline import preprocess, stardb
+from pipeline.config import GI
 
 CHARS = {"1": {"name": "Furina", "rarity": 5}, "2": {"name": "Diluc", "rarity": 5}}
 WEAPONS = {"3": {"name": "Cool Steel", "rarity": 3}}
@@ -98,3 +99,16 @@ def test_star_rail_switch_time_fix():
     fixed = preprocess.fix_switch_times([old, new])
     when = pd.Timestamp("2025-06-11 05:00", tz="UTC")
     assert [b["rateup"] for b in preprocess.hsr_running(fixed, "11", when)] == [2]
+
+
+def test_chronicled_wish_has_its_own_pity_and_no_5050():
+    def pull(i):
+        return {"id": i, "item_id": 1, "type": "character", "timestamp": f"2026-01-01T00:00:{i:02d}Z"}
+
+    account = {"uid": 800000000, "banners": {"character": [pull(1)], "chronicled": [pull(2), pull(3)]}}
+    lookups = {"character": {"1": {"name": "Jean", "rarity": 5}}}
+    rows = preprocess.build_rows("gi", account, "main", lookups, "Asia/Jakarta", [])
+    chron = [r for r in rows if r["banner_type"] == "Chronicled Wish"]
+    assert [r["pity"] for r in chron] == [1, 1]
+    assert all(r["win_50_50"] is None for r in chron)
+    assert "Chronicled Wish" in GI.sheet_banners and GI.hard_pity["Chronicled Wish"] == 90

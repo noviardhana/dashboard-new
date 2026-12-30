@@ -13,7 +13,7 @@ Analytics, an interactive dashboard and an optional auto-updating Google Sheet b
 
 **🔗 Live app: [novi-dashboard-hoyo.streamlit.app](https://novi-dashboard-hoyo.streamlit.app/)**
 
-[Features](#-features) · [Quick Start](#-quick-start) · [Outputs](#-outputs) · [Automation](#-automation-github-actions) · [Troubleshooting](#-troubleshooting)
+[Features](#-features) · [Changelog](#-changelog) · [Quick Start](#-quick-start) · [Outputs](#-outputs) · [Automation](#-automation-github-actions) · [Troubleshooting](#-troubleshooting)
 
 </div>
 
@@ -28,6 +28,7 @@ Analytics, an interactive dashboard and an optional auto-updating Google Sheet b
 <summary><b>Full table of contents</b></summary>
 
 - [Features](#-features)
+- [Changelog](#-changelog)
 - [Quick Start](#-quick-start)
 - [Project Structure](#-project-structure)
 - [Outputs](#-outputs)
@@ -48,8 +49,35 @@ Analytics, an interactive dashboard and an optional auto-updating Google Sheet b
 | **Analytics** (Streamlit) | Filters (account, banners, date range), KPIs, executive summary or account comparison, donut, dumbbell and gauge charts, CSV export |
 | **Achievements** (Streamlit) | Progress per series with filters and search |
 | **Reports** | PNG and CSV files per game in `outputs/` |
-| **Google Sheets** (optional) | One tab per account, one table per banner |
+| **Google Sheets** (optional) | One tab per account (`GI - <uid>`, `HSR - <uid>`), one table per banner |
 | **CI** | GitHub Actions rebuilds data and outputs when a new export is pushed |
+
+## 📝 Changelog
+
+### 2026-12-30
+
+**Added: Genshin Chronicled Wish**
+
+| Area | Behaviour |
+|---|---|
+| Data | `chronicled` pulls from the StarDB export are kept (before, they were skipped with a warning) |
+| Pity | 90 hard pity, counted apart from all other banners and carried over between Chronicled Wishes |
+| Luck Score | Pity luck only, using a 1.6% consolidated 5★ rate (assumed equal to Character Event) |
+| 50/50 | Not judged: the export does not say which item was chosen in Chronicled Path |
+| Display | Own banner in the Viewer, Analytics and PNG reports when it has pulls; own table in Google Sheets |
+
+**Changed: Google Sheets tab names**
+
+Star Rail tabs are now `HSR - <uid>`, like `GI - <uid>`. Existing `HSR - <account>` tabs are renamed on the next sync, matched by the UID in cell B2. `--tab-name account` restores account names for both games (`--gi-tab-name` still works).
+
+**Fixed**
+
+| Area | Fix |
+|---|---|
+| Analytics | Pity meters now follow the banner filter |
+| Viewer | An item without a rarity no longer breaks the rarity styling of the other icons |
+| CI | A change to `viewer_view.py` now triggers the workflow |
+| Chart help | Corrected the texts of the rarity donut and the cumulative pulls chart |
 
 ## 🚀 Quick Start
 
@@ -140,6 +168,7 @@ The StarDB export holds only item ids, types and UTC timestamps.
 
 - **Pity** is counted per banner from the first pull in the export.
 - **50/50, Genshin** (4★ and 5★): compared with the rate-up items of the banners running at that time (Paimon.moe banner list). Pulls outside every known banner get no result.
+- **Chronicled Wish** has no 50/50 result (see [Changelog](#-changelog)).
 - **50/50, Star Rail** (estimate). 4★: compared with the rate-up 4★ of the Character / Light Cone banners running at that time ([hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history), third-party, GPL-3.0; no list for Collab banners). Known wrong switch times of the list are corrected in `HSR_SWITCH_FIXES` (`pipeline/config.py`). 5★: a 5★ from the standard pool (`HSR_STANDARD_5` in `pipeline/config.py`) is a loss, and from 3.2 so is a Celestial Invitation character (`HSR_INVITATION`) obtained outside its own rate-up banner. Anything else is a win.
 - **Time** is converted from UTC to `DEFAULT_TZ`.
 - Adventure Rank / World Level are not in the export.
@@ -217,6 +246,7 @@ The score is re-weighted if one component is missing.
 <details>
 <summary><b>Show banner rules</b></summary>
 
+- Genshin Chronicled Wish: hard pity 90, soft pity 74 (community value). Pity carries over between Chronicled Wishes; Fate Points do not and are not tracked.
 - `hard_pity` is the official 5★ guarantee. `pull_limit` is the maximum number of pulls a banner allows (Beginners: 20 wishes in Genshin, 50 warps in Star Rail); it is not a pity.
 - Banners in `pity_card_banners` get a pity meter; Beginners banners do not.
 - Current pity, lifetime pulls and hazard-rate exposure use the full history of the selected account(s); only the historical charts follow the date filter.
@@ -235,7 +265,7 @@ Modules accept extra options when run directly, for example `python pipeline/pre
 
 - A StarDB export (`data/stardb-export*.json`)
 - `pipeline/`, `analytics/`, `tests/`
-- `dashboard.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
+- `dashboard.py`, `viewer_view.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
 - `requirements*.txt`, `pytest.ini`, `runtime.txt`
 - The workflow file
 

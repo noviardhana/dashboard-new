@@ -177,6 +177,7 @@ def _render(cfg, path):
         st.warning(f"{path.name} not found. Run: python -m pipeline all --no-sync")
         return
     df = pd.read_csv(path, parse_dates=["datetime"])
+    df["rarity"] = df["rarity"].fillna(0).astype(int)   # one unmapped row would turn every rarity into 5.0
     names = uid_names(df)
     accounts, default = ordered_accounts(df)
     if len(accounts) > 1:

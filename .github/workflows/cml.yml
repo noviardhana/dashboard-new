@@ -10,6 +10,7 @@ on:
       - 'tests/**'
       - 'pytest.ini'
       - 'dashboard.py'
+      - 'viewer_view.py'
       - 'charts.py'
       - 'components.py'
       - 'achievements_view.py'
@@ -97,7 +98,7 @@ jobs:
       # variables > Actions): GSHEET_ID and GCP_SERVICE_ACCOUNT_JSON (the full
       # service-account JSON key, read straight from the environment, no key file).
       # Runs after the commit and continue-on-error, so a Google/API problem never delays or
-      # blocks the data update. Creates/updates one tab per account: "GI - <uid>" and "HSR - <account>".
+      # blocks the data update. Creates/updates one tab per account: "GI - <uid>" and "HSR - <uid>".
       # `pipeline all` would also work, but the data is already committed, so only sync runs here.
       - name: Sync to Google Sheets
         continue-on-error: true

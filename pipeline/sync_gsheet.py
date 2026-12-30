@@ -9,17 +9,17 @@ Sync the wish / warp history of both games to one Google Sheet:
 Layout
 ------
 One tab per account, named with the game prefix:
-    GI - <uid>        (e.g. "GI - 887284572")      see --gi-tab-name
-    HSR - <account>   (e.g. "HSR - Default")
+    GI - <uid>        (e.g. "GI - 887284572")      see --tab-name
+    HSR - <uid>       (e.g. "HSR - 800000000")
 Each tab holds one table per banner, side by side, with the columns
 No. | Date | Name | Rarity | Pity | Result.
-    GI : Character Event | Weapon Event | Standard | Beginners
+    GI : Character Event | Weapon Event | Chronicled Wish | Standard | Beginners
     HSR: Character Event | Light Cone Event | Collab Character Event |
          Collab Light Cone Event | Standard | Beginners
   - By default only 4* and 5* pulls are listed (--include-3star adds 3*).
   - Newest pull first. "No." is the pull's position inside its banner.
   - Above each table: pulls, 5*/4* counts and the current 5*/4* pity.
-  - Result = Win / Lose / Guaranteed (50-50 outcome; "-" on Standard/Beginners).
+  - Result = Win / Lose / Guaranteed (50-50 outcome; "-" on Chronicled Wish/Standard/Beginners).
 Banners, hard pity and colours come from config.py.
 
 Look
@@ -36,9 +36,10 @@ Safety (existing data is never deleted)
   - A tab is only rewritten if the new total pull count is >= the count
     already in the sheet (cell D2). A smaller export (e.g. a fresh browser
     with partial history) is skipped with a warning; use --force to override.
-  - Old GI tabs from before the prefix change (named after the account) are
-    renamed to the new "GI - ..." name, not duplicated. The same happens when
-    GACHA_MASK_UID is switched on or off ("GI - 887284572" <-> "GI - 88xxxxx72").
+  - Old tabs named after the account are renamed, not duplicated: GI tabs from
+    before the prefix change, and "HSR - <account>" tabs whose UID cell (B2)
+    matches. The same happens when GACHA_MASK_UID is switched on or off
+    ("GI - 887284572" <-> "GI - 88xxxxx72").
   - A tab is never cleared in place: the new content is written to a temporary
     tab ("~new <title>") first and swapped in only when that succeeded. If the
     write fails (quota, network) the existing tab stays exactly as it was.
@@ -103,6 +104,7 @@ COL_NO, COL_DATE, COL_NAME, COL_RARITY, COL_PITY, COL_RESULT = range(TABLE_WIDTH
 # 0-based row indexes inside a tab (row 2 is a thin spacer)
 ROW_TITLE, ROW_META, ROW_BANNER, ROW_SUMMARY, ROW_HEADER = 0, 1, 3, 4, 5
 ROW_DATA = 6
+UID_CELL = "B2"
 TOTAL_CELL = "D2"  # holds the account's total pulls (used by the safety check)
 
 # row heights in pixels
@@ -420,9 +422,9 @@ def clean_name(text) -> str:
     return re.sub(r"[\[\]\*\?:/\\]", "-", str(text)).strip()
 
 
-def tab_title(cfg: GameConfig, acc, uid, used: set, gi_tab_name: str = "uid") -> str:
-    """'GI - <uid>' (or 'GI - <account>') and 'HSR - <account>'."""
-    if cfg.key == "GI" and gi_tab_name == "uid" and str(uid):
+def tab_title(cfg: GameConfig, acc, uid, used: set, tab_name: str = "uid") -> str:
+    """'GI - <uid>' / 'HSR - <uid>'; the account name is used with tab_name="account" or without a UID."""
+    if tab_name == "uid" and str(uid):
         suffix = str(int(uid)) if isinstance(uid, (int, float, np.integer, np.floating)) else str(uid)
     else:
         suffix = clean_name(acc) or "account"
@@ -439,12 +441,26 @@ def legacy_titles(acc, uid) -> list:
     return [base, f"{base} ({uid})"]
 
 
-def find_renamed_gi_tab(existing: dict, cfg: GameConfig, uid, used: set):
-    """An existing 'GI - <uid>' tab whose UID is the masked / unmasked form of `uid` (GACHA_MASK_UID was toggled)."""
+def find_renamed_tab(existing: dict, cfg: GameConfig, uid, used: set):
+    """An existing '<game> - <uid>' tab whose UID is the masked / unmasked form of `uid` (GACHA_MASK_UID was toggled)."""
     prefix = f"{cfg.sheet_prefix} - "
     for title in existing:
         if title.startswith(prefix) and title not in used and same_uid(title[len(prefix):], uid):
             return title
+    return None
+
+
+def find_tab_by_uid(existing: dict, cfg: GameConfig, uid, used: set):
+    """An existing HSR tab under another name whose UID cell (B2) belongs to `uid`."""
+    prefix = f"{cfg.sheet_prefix} - "
+    for title, ws in existing.items():
+        if title.startswith(prefix) and title not in used:
+            try:
+                value = ws.acell(UID_CELL).value
+            except Exception:  # noqa: BLE001 - unreadable tab: leave it alone
+                continue
+            if value and same_uid(value, uid):
+                return title
     return None
 
 
@@ -499,29 +515,27 @@ def write_tab(sh, cfg, grid, title, old_ws, pos, existing):
 
 
 def _find_existing_tab(existing: dict, cfg: GameConfig, acc, uid, title: str, used: set):
-    """The tab to update for this account: same title, or a legacy / masked-UID GI tab that gets renamed."""
+    """The tab to update for this account: same title, or an older-named / masked-UID tab that gets renamed."""
     ws = existing.get(title)
-    if ws is not None or cfg.key != "GI":
+    if ws is not None:
         return ws
-    for old in legacy_titles(acc, uid):  # created before the "GI - ..." naming
-        if old in existing and old not in used:
-            ws = existing.pop(old)
-            ws.update_title(title)
-            existing[title] = ws
-            log.info(f"renamed tab '{old}' -> '{title}'")
-            return ws
-    if str(uid):
-        old = find_renamed_gi_tab(existing, cfg, uid, used)
-        if old:
-            ws = existing.pop(old)
-            ws.update_title(title)
-            existing[title] = ws
-            log.info(f"renamed tab '{old}' -> '{title}' (UID masking changed)")
-            return ws
-    return None
+    old = None
+    if cfg.key == "GI":  # created before the "GI - ..." naming
+        old = next((t for t in legacy_titles(acc, uid) if t in existing and t not in used), None)
+    if old is None and str(uid):
+        old = find_renamed_tab(existing, cfg, uid, used)
+        if old is None and cfg.key == "HSR":  # "HSR - <account>": matched by the UID stored in the tab
+            old = find_tab_by_uid(existing, cfg, uid, used)
+    if old is None:
+        return None
+    ws = existing.pop(old)
+    ws.update_title(title)
+    existing[title] = ws
+    log.info(f"renamed tab '{old}' -> '{title}'")
+    return ws
 
 
-def sync(frames, sh, include_3star=False, force=False, gi_tab_name="uid"):
+def sync(frames, sh, include_3star=False, force=False, tab_name="uid"):
     """frames: list of (GameConfig, DataFrame). Returns (tabs_written, failed_titles)."""
     synced_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     existing = {ws.title: ws for ws in sh.worksheets()}
@@ -534,7 +548,7 @@ def sync(frames, sh, include_3star=False, force=False, gi_tab_name="uid"):
         for acc in account_order(df):
             acc_df = df[df["account"] == acc]
             uid = uid_of(acc_df)
-            title = tab_title(cfg, acc, uid, used, gi_tab_name)
+            title = tab_title(cfg, acc, uid, used, tab_name)
             grid, _ = build_account_grid(cfg, acc_df, str(acc), synced_at, include_3star)
 
             ws = _find_existing_tab(existing, cfg, acc, uid, title, used)
@@ -600,8 +614,8 @@ def parse_args(argv=None):
     p.add_argument("--csv", "--gi-csv", dest="gi_csv", default=str(DEFAULT_CSV["GI"]), help="Genshin data_clean_gi.csv")
     p.add_argument("--hsr-csv", default=str(DEFAULT_CSV["HSR"]), help="Honkai: Star Rail data_clean_hsr.csv")
     p.add_argument("--games", default="gi,hsr", help="Comma-separated games to sync: gi, hsr (default: both)")
-    p.add_argument("--gi-tab-name", choices=["uid", "account"], default="uid",
-                   help="Genshin tab name: 'GI - <uid>' (default) or 'GI - <account>'")
+    p.add_argument("--tab-name", "--gi-tab-name", choices=["uid", "account"], default="uid",
+                   help="Tab names of both games: '<game> - <uid>' (default) or '<game> - <account>'")
     p.add_argument("--sheet-id", default=os.environ.get("GSHEET_ID"), help="Google Sheet id (or env GSHEET_ID)")
     p.add_argument("--secrets", default=str(DEFAULT_SECRETS), help="Path to secret.toml")
     p.add_argument("--creds", default=os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"),
@@ -613,14 +627,14 @@ def parse_args(argv=None):
     return p.parse_args(argv)
 
 
-def print_preview(frames, include_3star: bool, gi_tab_name: str):
+def print_preview(frames, include_3star: bool, tab_name: str):
     """--dry-run: print each tab's tables without touching Google."""
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     used = set()
     for cfg, df in frames:
         for acc in account_order(df):
             acc_df = df[df["account"] == acc]
-            title = tab_title(cfg, acc, uid_of(acc_df), used, gi_tab_name)
+            title = tab_title(cfg, acc, uid_of(acc_df), used, tab_name)
             grid, counts = build_account_grid(cfg, acc_df, str(acc), stamp, include_3star)
             print(f"\n=== Tab '{title}' ({len(acc_df):,} pulls, {n_cols(cfg)} columns) ===")
             for t, (name, n) in enumerate(zip(cfg.sheet_banners, counts)):
@@ -690,11 +704,11 @@ def main(argv=None) -> int:
         sys.exit("No data to sync: none of the selected CSV files exist.")
 
     if args.dry_run:
-        print_preview(frames, args.include_3star, args.gi_tab_name)
+        print_preview(frames, args.include_3star, args.tab_name)
         return 0
 
     sh = open_spreadsheet(args, load_secrets(Path(args.secrets)))
-    n, failed = sync(frames, sh, include_3star=args.include_3star, force=args.force, gi_tab_name=args.gi_tab_name)
+    n, failed = sync(frames, sh, include_3star=args.include_3star, force=args.force, tab_name=args.tab_name)
     print(f"\nDone. {n} tab(s) updated: {sh.url}")
     if failed:
         sys.exit(f"{len(failed)} tab(s) failed and were left unchanged: {', '.join(failed)}")

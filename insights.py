@@ -71,8 +71,9 @@ def section_header(title: str, subtitle: str = ""):
 # ----------------------------------------------------------------------------
 CHART_MEANINGS = {
     "total_pull":
-        "Share of 3★, 4★ and 5★ results within each account's pulls (100% stacked), which compares rarity "
-        "composition independently of total volume.",
+        "Donut of the share of 3★, 4★ and 5★ results across all pulls in the selection.",
+    "total_progress":
+        "Cumulative number of pulls over time, one line per account, with a marker on every 5★.",
     "timeline":
         "Number of pulls per calendar month, stacked by banner; the label above each bar is the monthly total.",
     "timeline_5star":
