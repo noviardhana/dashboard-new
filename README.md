@@ -1,372 +1,337 @@
 <div align="center">
 
-# Gacha Analytics
+# 🎲 Gacha Analytics
 
-**Genshin Impact & Honkai: Star Rail**
+### Genshin Impact & Honkai: Star Rail
 
-Pull history analytics, an interactive dashboard and an optional auto-updating Google Sheet.
+Analytics, an interactive dashboard and an optional auto-updating Google Sheet built from your gacha history.
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Charts-Plotly-3F4F75?logo=plotly&logoColor=white)
 ![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
-**[Open the live app](https://novi-dashboard-hoyo.streamlit.app/)**
+**🔗 Live app: [novi-dashboard-hoyo.streamlit.app](https://novi-dashboard-hoyo.streamlit.app/)**
+
+[Features](#-features) · [Quick Start](#-quick-start) · [Outputs](#-outputs) · [Automation](#-automation-github-actions) · [Troubleshooting](#-troubleshooting)
 
 </div>
 
-## Contents
+---
 
-- [Features](#features)
-- [Quick start](#quick-start)
-- [Updating data](#updating-data)
-- [Dashboard](#dashboard)
-- [Outputs](#outputs)
-- [Calculation rules](#calculation-rules)
-- [Automation](#automation)
-- [Google Sheets sync](#google-sheets-sync)
-- [Development](#development)
-- [Security and privacy](#security-and-privacy)
-- [Troubleshooting](#troubleshooting)
-- [Changelog](#changelog)
-- [Credits](#credits)
+| Game | Source | Accounts |
+|---|---|---|
+| Genshin Impact | [StarDB](https://stardb.gg) export (JSON) | One per UID |
+| Honkai: Star Rail | the same file | One per UID |
 
-## Features
+<details>
+<summary><b>Full table of contents</b></summary>
 
-| Component | Description |
+- [Features](#-features)
+- [Quick Start](#-quick-start)
+- [Project Structure](#-project-structure)
+- [Outputs](#-outputs)
+- [Automation](#-automation-github-actions)
+- [Google Sheets Sync](#-google-sheets-sync-optional)
+- [Testing](#-testing)
+- [Security & Privacy](#-security--privacy)
+- [Troubleshooting](#-troubleshooting)
+- [Credits](#-credits)
+
+</details>
+
+## ✨ Features
+
+| Feature | Description |
 |---|---|
-| **Viewer** (default page) | Banner cards, statistics and every pull as an icon grid or list |
-| **Analytics** | Filters, KPIs, account comparison, monthly/yearly recap, charts and CSV export |
-| **Calculator** | Chance of getting a rate-up item with your saved currency and tickets |
-| **Achievements** | Progress per series with filters and search |
+| **Viewer** (Streamlit, default page) | Banner cards, statistics and the icon grid or list of every pull, colour-coded by pity and 50/50 result |
+| **Analytics** (Streamlit) | Filters (account, banners, date range), KPIs, executive summary or account comparison, donut, dumbbell and gauge charts, CSV export |
+| **Achievements** (Streamlit) | Progress per series with filters and search |
 | **Reports** | PNG and CSV files per game in `outputs/` |
 | **Google Sheets** (optional) | One tab per account, one table per banner |
-| **GitHub Actions** | Rebuilds data and reports when a new export is pushed |
+| **CI** | GitHub Actions rebuilds data and outputs when a new export is pushed |
 
-Both games are read from a single [StarDB](https://stardb.gg) export (JSON). Each UID is treated as one account.
+## 🚀 Quick Start
 
-## Quick start
+**1. Install dependencies**
 
-Requires Python 3.13.
+```bash
+pip install -r requirements.txt
+```
 
-1. Install the dependencies:
+**2. Export your data** from StarDB and save it in `data/` as `stardb-export-DD-MM-YYYY.json` (one file holds both games). If a UID appears in several files, the newest file wins.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+**3. Run the pipeline** from the project root:
 
-2. Export your data from StarDB and save it as `data/stardb-export-DD-MM-YYYY.json`.
-
-3. Run the pipeline and open the dashboard from the project root:
-
-   ```bash
-   python -m pipeline all --no-sync
-   streamlit run dashboard.py          # http://localhost:8501
-   ```
+```bash
+python -m pipeline all --no-sync          # fetch -> preprocess -> analytics
+streamlit run dashboard.py                # http://localhost:8501
+```
 
 ### Pipeline commands
 
-Stages run in this order: `fetch` → `preprocess` → `analytics` → `sync`.
-
 | Command | Effect |
 |---|---|
-| `python -m pipeline all` | All stages; sync runs only when credentials exist |
-| `python -m pipeline all --no-sync` | All stages except Google Sheets |
+| `python -m pipeline all` | All stages, including Google Sheets sync when credentials exist |
 | `python -m pipeline all --dry-run` | Print what would run |
-| `python -m pipeline preprocess --games gi` | One stage for one game (`gi` or `hsr`) |
+| `python -m pipeline preprocess --games gi` | One stage (`fetch`, `preprocess`, `analytics`, `sync`) and/or one game |
 
-- Games are detected from the files in `data/`.
-- Each run is logged to `outputs/pipeline_log.txt`, which is overwritten every time and can contain your UIDs.
-- Modules accept extra options when run directly, for example `python pipeline/preprocess.py --game gi --uid <uid> --mask-uid`.
+The console output of each run is also saved to `outputs/pipeline_log.txt` (the next run overwrites it; it can contain your UIDs).
 
-## Updating data
+Games are detected from the files in `data/`. CI runs the Python version in `runtime.txt` (3.13).
 
-```bash
-git pull --rebase origin main
-# copy the new export into data/
-git add data/stardb-export*.json
-git commit -m "Update gacha data"
-git push
-```
-
-- GitHub Actions rebuilds `data/` and `outputs/` and commits them. Pull before your next change.
-- Keep older exports that contain accounts missing from newer ones. If a UID appears in several files, the newest file wins.
-
-## Dashboard
-
-Choose the game and page in the sidebar. Accounts are listed by UID, lowest first, and the `main` account is selected by default.
-
-### Viewer
-
-- Current 5★ and 4★ pity per banner, with a **Guaranteed** / **50-50** (75-25) badge.
-- Pulls, currency spent, average pity, rate-up win rate and longest streaks.
-- Pull history with rarity filter, sorting and search.
-
-| Colour | Pity | 50/50 (list view) |
-|---|---|---|
-| Green | Before soft pity | Win |
-| Orange | Soft pity | – |
-| Red | Hard pity | Lose |
-| Blue | – | Guaranteed |
-
-Icons load from Paimon.moe and StarRailRes, so an internet connection is required.
-
-### Analytics
-
-| Section | Content |
-|---|---|
-| Executive summary | Key facts for one account, or a comparison of all accounts |
-| Total pulls | Rarity share and cumulative pulls |
-| Recap | Pulls, currency, 5★, 4★, pity, win rate and Luck Score per month or year |
-| Banner performance | Your average pity and win rate against expected values |
-| Luck Score | One gauge per account with both components, for 5★ or 4★ |
-| Other tabs | Timeline, pity, hazard rate, 50/50, items and history |
-
-The pity cards also show the **Guaranteed** / **50-50** badge. It comes from the last 5★ of the banner; there is no badge if that pull could not be judged. Star Rail results are estimates.
-
-### Calculator
-
-Pity and guarantee are filled in from your history and can be edited. Enter your currency (160 per pull), tickets and the number of copies to see the success chance, and the pulls and currency needed for 50%, 90% and certain.
-
-| Banner | Base rate | Ramp per pull from soft pity | Wanted item on a non-guaranteed 5★ |
-|---|---|---|---|
-| Character (both games, Collab) | 0.6% | +6% | 50% |
-| Genshin Weapon (Epitomized Path set) | 0.7% | +7% | 37.5% |
-| Light Cone (Collab too) | 0.8% | +7% | 75% |
-
-These are community values. Capturing Radiance is not included.
-
-### Achievements
-
-- Filters for series, completion, order, version (Genshin) and hidden (Star Rail).
-- Totals include mutually exclusive achievements, so they can be higher than on stardb.gg.
-- Difficulty, completion percentage and Star Rail versions are not available.
-- Fetching Star Rail achievement data downloads about 60 MB.
-
-## Outputs
-
-- **Clean data:** `data/data_clean_gi.csv`, `data/data_clean_hsr.csv`
-- **Reports:** `outputs/gi/`, `outputs/hsr/`. PNG reports name accounts `main`, `account2`, and so on.
-
-| No. | Report |
-|---|---|
-| 01 | Total pulls and account progress |
-| 02 | Timeline |
-| 03 | 5★ pity distribution |
-| 04 | 50/50 results |
-| 05 | Top characters and weapons / Light Cones |
-| 06 | Banner performance |
-| 07 | Luck Score, 5★ and 4★ (CSV: one row per account and rarity) |
-| 08 | Radiance check (Genshin only) |
-| 09 | Unfinished achievement series and remaining currency |
-
-## Calculation rules
-
-Per-game settings are defined in `pipeline/config.py`.
-
-### Pity and time
-
-- Pity is counted per banner from the first pull in the export.
-- Timestamps are converted from UTC to `DEFAULT_TZ` (`Asia/Jakarta`).
-- Current pity, lifetime pulls and hazard-rate exposure use the full history and ignore the date filter.
-- `hard_pity` is the 5★ guarantee. `pull_limit` is a banner's pull cap (Beginners: 20 in Genshin, 50 in Star Rail).
-- Beginners banners have no pity meter.
-- Banner efficiency is the mean pity of obtained 5★. The dashboard does not rank banners with fewer than three 5★.
-- Adventure Rank and World Level are not in the export.
-
-### 50/50
-
-| Banner | Rule |
-|---|---|
-| Genshin, Character and Weapon Event (4★, 5★) | Compared with the rate-up list from Paimon.moe. Pulls outside known banners get no result. |
-| Genshin Chronicled Wish | Not judged: the chosen item is not in the export. |
-| Star Rail 4★ (estimate) | Compared with the Character / Light Cone rate-up list. Not available for Collab banners. |
-| Star Rail 5★ (estimate) | A standard-pool 5★ is a loss. From 3.2, so is a Celestial Invitation character obtained outside its own banner. |
-
-The Star Rail lists are maintained in `HSR_STANDARD_5`, `HSR_INVITATION` and `HSR_SWITCH_FIXES`.
-
-### Chronicled Wish
-
-- Hard pity 90, soft pity 74 (community value).
-- Pity is separate from other banners and carries over between Chronicled Wishes.
-- Fate Points are not tracked.
-- Luck Score uses pity only, with an assumed 1.6% consolidated 5★ rate.
-
-### Luck Score
-
-```text
-Luck Score = 0.6 × pity luck + 0.4 × rate-up win luck
-```
-
-Both components range from 0 to 100, where 50 is exactly as expected. If one is missing, the score is re-weighted.
-
-- **Pity luck:** `50 + 50 × (E − pity) / (E − 1)` per 5★, limited to 0–100, where `E = 100 / expected_rate_5`. Banners without an expected rate are not scored.
-- **Win luck:** 0 with no wins, 50 at the expected rate-up chance, 100 with every 50/50 won. Genshin Character expects 50% before version 5.0 and 55.17% from 5.0 (community Capturing Radiance model).
-
-**4★ Luck Score** is calculated the same way, but separately; it does not change the 5★ score.
-
-| Banner | Expected 4★ rate (pity included) | 4★ rate-up chance |
-|---|---|---|
-| Genshin Character / Weapon | 13% / 14.5% | 50% / 75% |
-| Star Rail Character / Light Cone | 13% / 14.8% | 50% / 75% |
-| Standard | 13% | – |
-
-Chronicled Wish uses 13% and Collab banners use the Star Rail values (assumed). Collab 4★ rate-up results are not available.
-
-| Score | Label |
-|---|---|
-| Above 70 | Very lucky |
-| Above 55 to 70 | Above average |
-| 45 to 55 | About average |
-| Below 45 | Below average |
-
-## Automation
-
-The workflow `.github/workflows/cml.yml` runs manually, or on a push to `main` that changes:
-
-- `data/stardb-export*.json`
-- `pipeline/`, `analytics/`, `tests/`
-- `dashboard.py`, `viewer_view.py`, `calculator_view.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
-- `requirements*.txt`, `pytest.ini`, `runtime.txt` or the workflow file
-
-| Step | Action |
-|---|---|
-| 1 | Install dependencies and run tests; a failure stops the run |
-| 2 | Run the pipeline without sync |
-| 3 | Smoke-test the dashboard (non-blocking) |
-| 4 | Commit `data/` and `outputs/` with `[skip ci]` |
-| 5 | Sync to Google Sheets (optional, non-blocking) |
-| 6 | Post the report as a commit comment |
-
-| Setting | Purpose |
-|---|---|
-| Secrets `GSHEET_ID`, `GCP_SERVICE_ACCOUNT_JSON` | Enable Google Sheets sync |
-| Variable `GACHA_MASK_UID=1` | Mask UIDs in the clean CSVs |
-
-Actions are pinned to commit SHAs and must be upgraded by hand. In private repositories, the report links to charts instead of embedding them.
-
-## Google Sheets sync
-
-`Last sync` is written in WIB (`DEFAULT_TZ`), also when run by GitHub Actions.
-
-1. Create a Google Sheet and copy its ID.
-2. In Google Cloud, enable the Google Sheets API and create a service account with a JSON key.
-3. Share the Sheet with the account's `client_email` as **Editor**.
-4. Create `credentials/secret.toml`:
-
-   ```toml
-   [gsheet]
-   spreadsheet_id = "<sheet id>"
-
-   [gcp_service_account]
-   # paste the fields of the JSON key here
-   ```
-
-5. Preview, then sync:
-
-   ```bash
-   python pipeline/sync_gsheet.py --dry-run
-   python pipeline/sync_gsheet.py
-   ```
-
-| Behaviour | Detail |
-|---|---|
-| Tab names | `GI - <uid>`, `HSR - <uid>`; use `--tab-name account` for account names |
-| Safety | A tab is replaced only after the new content is written |
-| Fewer pulls | The tab is skipped unless `--force` is used |
-| Missing accounts | Their tabs are left untouched |
-
-## Development
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest -q
-python tests/smoke_dashboard.py
-```
-
-The tests cover the calculator, recap, pity status, export reading, pity and 50/50, Luck Score, Radiance, lookup validation, UID masking, Sheets tab matching and the pipeline runner.
+## 📁 Project Structure
 
 <details>
-<summary><b>Project structure</b></summary>
+<summary><b>Show file tree</b></summary>
 
-```text
+```
 .
-├── dashboard.py              # app navigation and Analytics page
-├── viewer_view.py            # Viewer page
-├── achievements_view.py      # Achievements page
-├── calculator_view.py        # Calculator page
-├── charts.py                 # Plotly helpers
-├── components.py             # HTML/UI helpers
-├── insights.py               # section and chart descriptions
-├── analytics/                # dashboard data layer (accounts, loading, filters, metrics, recap)
-├── pipeline/
-│   ├── __main__.py           # command-line runner
-│   ├── config.py             # game rules, colours, paths, timezone
-│   ├── stardb.py             # export reader
-│   ├── fetch_lookup.py       # item and banner lists
-│   ├── preprocess.py         # export to clean CSV
-│   ├── analytics_core.py     # clean CSV to reports
-│   ├── achievements.py       # achievement data and report
-│   ├── luck.py               # Luck Score
-│   ├── calculator.py         # pull odds and 50-50 status
-│   ├── sync_gsheet.py        # Google Sheets sync
-│   └── utils.py              # logging, downloads, UID masking
-├── tests/
+├── dashboard.py              # Streamlit app: navigation and the Analytics page
+├── viewer_view.py            # dashboard page: wish / warp viewer
+├── achievements_view.py      # dashboard page: achievements
+├── charts.py                 # reusable Plotly chart helpers
+├── components.py             # reusable HTML/UI helpers (KPI cards, badges)
+├── insights.py               # "what it shows" texts for sections and charts
+├── analytics/                # UI-independent data layer used by the dashboard
+│   ├── __init__.py
+│   ├── accounts.py           # account labels (UID), order and default
+│   ├── data_loader.py        # CSV loading, normalization, integrity checks
+│   ├── filters.py            # account / banner / date filters
+│   └── metrics.py            # current pity, rate-up stats, summary stats
+├── pipeline/                 # data and analytics scripts
+│   ├── __init__.py
+│   ├── achievements.py       # achievement data and the 09 report
+│   ├── __main__.py           # `python -m pipeline ...`
+│   ├── config.py             # pity rules, banners, colours, paths, timezone
+│   ├── luck.py               # Luck Score formula
+│   ├── utils.py              # logging, lookup download/validation, UID masking
+│   ├── stardb.py             # StarDB export reader
+│   ├── fetch_lookup.py       # item names / rarity and banner lists (--game gi|hsr)
+│   ├── preprocess.py         # StarDB export -> clean CSV         (--game gi|hsr)
+│   ├── analytics_core.py     # clean CSV -> outputs/           (--game gi|hsr)
+│   └── sync_gsheet.py        # clean CSV -> Google Sheet (optional)
+├── tests/                    # pytest suite, smoke_dashboard.py
 ├── data/                     # exports, lookups, clean CSVs
-├── outputs/                  # generated reports
-├── credentials/              # git-ignored
+├── outputs/                  # generated charts and tables (gi/, hsr/)
+├── credentials/              # secret.toml (git-ignored)
+├── requirements.txt / requirements-dev.txt
+├── pytest.ini                # test paths and import paths
+├── runtime.txt               # Python version used by CI
 └── .github/workflows/cml.yml
 ```
 
 </details>
 
-## Security and privacy
+`pipeline/` produces the data and the PNG/CSV reports; `analytics/`, `viewer_view.py`, `achievements_view.py`, `charts.py`, `components.py` and `insights.py` are used only by the dashboard. `pipeline/config.py` is the single source of truth for per-game settings.
 
-> [!WARNING]
-> - Never commit the service-account key. Keep `credentials/` in `.gitignore`, and delete the key in Google Cloud if it leaks.
-> - The export contains your username and UIDs, and the clean CSVs contain UIDs. Use a private repository.
-> - `--mask-uid` and `GACHA_MASK_UID=1` mask generated output only, not the raw export. With masking on, Analytics shows `main`, `account2` instead of UIDs.
+### Stage order
 
-## Troubleshooting
+```mermaid
+flowchart LR
+    F[fetch] --> P[preprocess] --> A[analytics] --> S[sync]
+```
+
+Each module handles both games; pick one with `--game gi|hsr` (`python -m pipeline` does this for you).
+
+## 🧮 Computed columns
+
+The StarDB export holds only item ids, types and UTC timestamps.
+
+- **Pity** is counted per banner from the first pull in the export.
+- **50/50, Genshin** (4★ and 5★): compared with the rate-up items of the banners running at that time (Paimon.moe banner list). Pulls outside every known banner get no result.
+- **50/50, Star Rail** (estimate). 4★: compared with the rate-up 4★ of the Character / Light Cone banners running at that time ([hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history), third-party, GPL-3.0; no list for Collab banners). Known wrong switch times of the list are corrected in `HSR_SWITCH_FIXES` (`pipeline/config.py`). 5★: a 5★ from the standard pool (`HSR_STANDARD_5` in `pipeline/config.py`) is a loss, and from 3.2 so is a Celestial Invitation character (`HSR_INVITATION`) obtained outside its own rate-up banner. Anything else is a win.
+- **Time** is converted from UTC to `DEFAULT_TZ`.
+- Adventure Rank / World Level are not in the export.
+
+## 🖥️ Dashboard
+
+Pick the game and the page in the sidebar. Accounts are listed by UID, lowest first, and the `main` account is selected by default. With `GACHA_MASK_UID=1`, the Viewer shows the masked UID while Analytics falls back to `main`, `account2`, ….
+
+### Viewer
+
+- One card per banner with the current 5★ / 4★ pity. Character Event is selected when a game or account is opened.
+- Statistics of the chosen banner: pulls and currency spent, average pulls per 5★ / 4★, rate-up win rate, longest streaks.
+- History as an icon grid or list, with rarity buttons, sort order and search.
+
+| Colour | Pity | 50/50 (list view) |
+|---|---|---|
+| Green | Low (before soft pity) | Win |
+| Orange | Soft pity | – |
+| Red | Hard pity | Lose |
+| Blue | – | Guaranteed |
+
+Icons are loaded by the browser from Paimon.moe (Genshin) and StarRailRes (Star Rail), so they need an internet connection.
+
+### Analytics
+
+- **Executive summary:** key facts for one account, or a side-by-side table when **All accounts** is selected.
+- **Total pulls:** rarity donut and cumulative pulls with a marker on every 5★.
+- **Banner performance:** dumbbell charts of your average pity and win rate against the expected values (green = luckier, red = unluckier).
+- **Luck Score:** one gauge per account with its two components.
+- Further tabs: timeline, pity, hazard rate, 50/50, items and history.
+
+## 🏆 Achievements
+
+The **Achievements** page of the dashboard has filters (series, completion, version for Genshin, hidden for Star Rail, order), search and paging. Genshin data comes from Paimon.moe; Star Rail text from StarRailRes, with series names, Stellar Jade and hidden flags from DimbreathBot/TurnBasedGameData (a large download, about 60 MB). The totals count every achievement, including mutually exclusive ones, so they can be higher than on stardb.gg. Difficulty, completion percentage and Star Rail versions are not available.
+
+## 📊 Outputs
+
+- **Clean data:** `data/data_clean_gi.csv`, `data/data_clean_hsr.csv`
+- **Analytics:** `outputs/gi/` and `outputs/hsr/`, mostly as `.csv` + `.png` pairs (the PNG reports name accounts `main`, `account2`, …):
+
+| # | Insight |
+|---|---|
+| 01 | Total pulls and account progress (donut and cumulative line) |
+| 02 | Timeline |
+| 03 | 5★ pity distribution |
+| 04 | 50/50 win/lose |
+| 05 | Top items: one file for characters, one for weapons / light cones, each with 5★ and 4★ |
+| 06 | Banner performance (dumbbell: yours vs expected) |
+| 07 | Luck Score (gauge) |
+| 08 | Radiance check (Genshin only) |
+| 09 | Unfinished achievement series: remaining, percentage and Stellar Jade / Primogems left |
+
+### Luck Score
+
+Both components use a 0–100 scale where **50 means exactly as expected**. The formula lives in `pipeline/luck.py` and is shared by the PNG reports and the dashboard.
+
+```text
+Luck Score = 0.6 × pity luck + 0.4 × rate-up win luck
+```
+
+The score is re-weighted if one component is missing.
+
+- **Pity luck:** per 5★, `50 + 50 × (E − pity) / (E − 1)` limited to 0–100, where `E = 100 / expected_rate_5` of the banner (62.5 for a 1.6% banner). Pull 1 scores 100, pity `E` scores 50. Banners without an `expected_rate_5` entry (Beginners) are not scored.
+- **Rate-up win luck:** 0 with no wins, 50 at the banner's official rate-up chance (50% character, 75% weapon / light cone), 100 with every 50/50 won.
+
+| Score | Dashboard label |
+|---|---|
+| Above 70 | Very lucky |
+| 55–70 | Above average |
+| 45–55 | About average |
+| Below 45 | Below average |
+
+### Banner rules (`pipeline/config.py`)
+
+<details>
+<summary><b>Show banner rules</b></summary>
+
+- `hard_pity` is the official 5★ guarantee. `pull_limit` is the maximum number of pulls a banner allows (Beginners: 20 wishes in Genshin, 50 warps in Star Rail); it is not a pity.
+- Banners in `pity_card_banners` get a pity meter; Beginners banners do not.
+- Current pity, lifetime pulls and hazard-rate exposure use the full history of the selected account(s); only the historical charts follow the date filter.
+- Banner efficiency (dashboard and `06_banner_performance.png`) is the mean pity of the 5★ obtained, so the unfinished streak after the last 5★ is not counted. The dashboard does not rank banners with fewer than 3 5★.
+- Banners with a `pull_limit` show that limit in the pity distribution plots and in the Google Sheet summary (`limit 20 pulls`) instead of a hard-pity line.
+
+</details>
+
+### Module options
+
+Modules accept extra options when run directly, for example `python pipeline/preprocess.py --game gi --uid ... --mask-uid`. Timestamps are written in `DEFAULT_TZ` (`pipeline/config.py`, default `Asia/Jakarta`).
+
+## 🤖 Automation (GitHub Actions)
+
+`.github/workflows/cml.yml` runs manually from the **Actions** tab, or when any of these is pushed to `main`:
+
+- A StarDB export (`data/stardb-export*.json`)
+- `pipeline/`, `analytics/`, `tests/`
+- `dashboard.py`, `achievements_view.py`, `charts.py`, `components.py`, `insights.py`
+- `requirements*.txt`, `pytest.ini`, `runtime.txt`
+- The workflow file
+
+**Workflow steps**
+
+1. Install dependencies and run the tests (a failure stops the run before any data changes).
+2. `python -m pipeline all --no-sync`: detect exports, fetch lookups, preprocess, analytics.
+3. Smoke-test the dashboard (`tests/smoke_dashboard.py`).
+4. Commit `data/` and `outputs/` to `main` (`[skip ci]`); the run fails if the push does not succeed.
+5. Sync to Google Sheets (optional, key read from the `GCP_SERVICE_ACCOUNT_JSON` secret) and post a report as a commit comment.
+
+Actions are pinned to a commit SHA; update the SHA by hand to upgrade an action.
+
+| Setting | Purpose |
+|---|---|
+| Secrets `GSHEET_ID`, `GCP_SERVICE_ACCOUNT_JSON` | Enable the Google Sheets sync (skipped without them) |
+| Variable `GACHA_MASK_UID=1` | Mask the UIDs in the clean CSVs |
+
+In a private repository the report links to charts instead of embedding them.
+
+### Updating data
+
+```bash
+git pull --rebase origin main
+# add the new StarDB export to data/
+git add data/ && git commit -m "update gacha data" && git push
+```
+
+## 📗 Google Sheets Sync (optional)
+
+1. Create a Google Sheet and copy its ID.
+2. In Google Cloud, enable the **Google Sheets API** and create a **service account** with a JSON key.
+3. Share the Sheet with the service account's `client_email` as **Editor**.
+4. Create `credentials/secret.toml` (git-ignored):
+
+```toml
+[gsheet]
+spreadsheet_id = "<sheet id>"
+
+[gcp_service_account]
+# paste the fields of the JSON key here
+```
+
+5. Run the sync:
+
+```bash
+python pipeline/sync_gsheet.py --preprocess   # raw data -> CSV -> Sheet
+python pipeline/sync_gsheet.py --dry-run      # preview, no Google access
+```
+
+> **Note:** Existing data is never deleted. A tab is replaced only after the new content is fully written, and skipped if the new export has fewer pulls (`--force` overrides).
+
+## 🧪 Testing
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+<details>
+<summary><b>Show test coverage</b></summary>
+
+The suite covers:
+
+- StarDB reading, pity and 50/50 computation
+- Luck Score and Radiance model
+- Lookup / banner parsing and validation
+- UID masking and Google Sheets tab matching
+- Game configs and the pipeline runner
+
+</details>
+
+`tests/smoke_dashboard.py` is not collected by pytest; CI runs it as a separate step.
+
+## 🔒 Security & Privacy
+
+> **Warning**
+> - Never commit the service-account key; `credentials/` must stay in `.gitignore`.
+> - The StarDB export contains your username and UIDs, and the clean CSVs contain the UIDs. Use a private repository. `--mask-uid` / `GACHA_MASK_UID=1` masks only the generated output, not the raw export in `data/`.
+> - If a key leaks, delete it in Google Cloud and create a new one.
+
+## 🔧 Troubleshooting
 
 | Issue | Fix |
 |---|---|
-| "No export found" | Add `stardb-export-DD-MM-YYYY.json` to `data/` |
-| `FileNotFoundError` for a lookup | Run `python -m pipeline fetch` |
-| Rows without rarity or name | Run `fetch`, then `preprocess` |
-| Missing icons | Check the connection; new items may not have an image yet |
-| `ModuleNotFoundError` | Run commands from the project root |
-| `git push` rejected | Run `git pull --rebase origin main`, then push |
-| `git pull` blocked by unstaged changes | Commit or stash your changes first |
-| `403` or `SpreadsheetNotFound` | Share the Sheet with `client_email` and enable the Sheets API |
-| Streamlit Cloud "file not found" | Set the main file to `dashboard.py` |
+| "No export found" | Put `stardb-export-DD-MM-YYYY.json` in `data/` |
+| `FileNotFoundError` for lookup | Run `python -m pipeline fetch` first |
+| Icons are missing in the Viewer | Check the internet connection; a brand-new item may not have an image yet |
+| Rows without rarity / name mapping | New item: re-run `python -m pipeline fetch`, then `preprocess` |
+| `ModuleNotFoundError: pipeline` / `analytics` | Run `streamlit run dashboard.py` from the project root |
+| `git push` rejected | `git pull --rebase origin main`, then push |
+| `403` / `SpreadsheetNotFound` | Share the Sheet with `client_email` as Editor and enable the Sheets API |
+| Streamlit Cloud "file not found" | Set the app's main file to `dashboard.py` |
 
-## Changelog
+## 🙏 Credits
 
-### 2026-12-30
+Pull history from [StarDB](https://stardb.gg). Genshin item data from [EnkaNetwork](https://github.com/EnkaNetwork/API-docs), Genshin banners from [Paimon.moe](https://github.com/MadeBaruna/paimon-moe), Star Rail item data from [StarRailRes](https://github.com/Mar-7th/StarRailRes), Star Rail banners from [hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history) (GPL-3.0). Genshin Impact and Honkai: Star Rail are trademarks of HoYoverse/miHoYo. This is an independent, unaffiliated project.
 
-- **Changed:** reports share one header and footer style, list `main` first, and CSVs use 2 decimals (UTF-8 for Excel). `02_timeline.csv` and `04_win_lose_50_50.csv` are now one row per month / banner.
-- **Added:** 4★ Luck Score in the dashboard, recap and report 07.
-- **Changed:** `07_luck_score.csv` has one row per account and rarity (`rarity`, `win_rate_pct`, `n_items`).
-- **Added:** pull calculator, Guaranteed / 50-50 badges, monthly and yearly recap.
-- **Fixed:** `Last sync` showed UTC when synced by GitHub Actions.
-- **Fixed:** Viewer no longer crashes when an account has no known banner.
-- **Added:** Genshin Chronicled Wish support.
-- **Changed:** Star Rail Sheets tabs are named `HSR - <uid>`; old tabs are renamed on the next sync.
-- **Fixed:** pity meters follow the banner filter.
-- **Fixed:** an item without rarity no longer breaks Viewer icon styling.
-- **Fixed:** changes to `viewer_view.py` trigger the workflow.
-- **Fixed:** two chart descriptions.
-
-## Credits
-
-| Data | Source |
-|---|---|
-| Pull history | [StarDB](https://stardb.gg) |
-| Genshin items | [EnkaNetwork](https://github.com/EnkaNetwork/API-docs) |
-| Genshin banners and achievements | [Paimon.moe](https://github.com/MadeBaruna/paimon-moe) |
-| Star Rail items and achievement text | [StarRailRes](https://github.com/Mar-7th/StarRailRes) |
-| Star Rail achievement metadata | [TurnBasedGameData](https://github.com/DimbreathBot/TurnBasedGameData) |
-| Star Rail banners | [hsr-warp-banner-history](https://github.com/sorrainee/hsr-warp-banner-history) (GPL-3.0) |
-
-Genshin Impact and Honkai: Star Rail are trademarks of HoYoverse/miHoYo. This is an independent, unaffiliated project.
+**License:** the project code is MIT (`LICENSE`). Exception: `data/hsr_banners.json` is a modified copy of third-party data under GPL-3.0, see [`data/LICENSE-hsr_banners.txt`](data/LICENSE-hsr_banners.txt).
