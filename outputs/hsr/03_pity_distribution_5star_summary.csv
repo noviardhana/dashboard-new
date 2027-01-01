@@ -1,7 +1,7 @@
 ﻿banner_type,count,mean,median,min,max,std
-Character Event,54,59.87,73.50,2.00,82.00,23.94
+Character Event,46,58.74,71.50,2.00,82.00,24.45
 Light Cone Event,14,50.50,68.00,6.00,73.00,26.79
-Collab Character Event,4,47.75,54.50,3.00,79.00,34.71
+Collab Character Event,3,40.00,38.00,3.00,79.00,38.04
 Collab Light Cone Event,1,66.00,66.00,66.00,66.00,
-Standard,16,57.50,77.00,2.00,80.00,28.16
-Beginners,2,50.00,50.00,50.00,50.00,0.00
+Standard,12,58.42,77.00,2.00,80.00,29.68
+Beginners,1,50.00,50.00,50.00,50.00,

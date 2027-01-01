@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-TEXT_PRIMARY = "#eef3f9"
+TEXT_PRIMARY = "#efefef"
 
 def apply_layout(fig, title, xaxis_title=None, yaxis_title=None, height=380, legend=False, yaxis_range=None, **extra):
     fig.update_layout(title=title, xaxis_title=xaxis_title, yaxis_title=yaxis_title, height=height, showlegend=legend, **extra)
@@ -14,7 +14,7 @@ def apply_layout(fig, title, xaxis_title=None, yaxis_title=None, height=380, leg
 
 def _monthly_star_chart(pv: pd.DataFrame, cfg, star: int):
     fig = go.Figure()
-    for banner in pv.columns:
+    for banner in pv.columns[pv.sum() > 0]:   # no legend entry for a banner with nothing to show
         fig.add_trace(go.Bar(x=pv.index, y=pv[banner], name=banner, marker_color=cfg.banner_colors.get(banner, "#999999")))
     total = pv.sum(axis=1)
     fig.add_trace(go.Scatter(x=total.index, y=total.values, mode="text", text=[f"{int(v)}" if v else "" for v in total.values],
@@ -23,7 +23,8 @@ def _monthly_star_chart(pv: pd.DataFrame, cfg, star: int):
     apply_layout(fig, f"{star}★ Obtained per Month", "Month", f"{star}★ obtained", height=340,
                  barmode="stack", hovermode="x unified", legend=True)
     fig.update_yaxes(range=[0, max(int(total.max()), 1) * 1.25])
-    fig.update_layout(legend_itemclick=False, legend_itemdoubleclick=False)
+    fig.update_layout(legend_itemclick=False, legend_itemdoubleclick=False, margin=dict(l=12, r=14, t=80, b=12),
+                      legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, traceorder="normal"))
     return fig
 
 def _kde(vals, grid):

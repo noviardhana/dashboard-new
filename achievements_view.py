@@ -18,20 +18,20 @@ ALL = "All"
 CSS = """
 <style>
 .st-key-ach_page_root { max-width:900px; margin:0 auto; }
-.ach-totals { color:#8fa3bb; font-size:0.82rem; line-height:1.7; padding-bottom:1rem; }
-.ach-totals b { color:#eef3f9; }
+.ach-totals { color:#9a9fa8; font-size:0.82rem; line-height:1.7; padding-bottom:1rem; }
+.ach-totals b { color:#efefef; }
 .ach-card { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
-            padding:0.8rem 1rem; margin-bottom:0.45rem; background:#121e2f; border:1px solid #24364d;
+            padding:0.8rem 1rem; margin-bottom:0.45rem; background:#1a1d21; border:1px solid #2d3238;
             border-radius:8px; }
 .ach-title { font-weight:700; font-size:0.9rem; line-height:1.4; }
-.ach-desc { color:#8fa3bb; font-size:0.78rem; line-height:1.5; margin:0.15rem 0 0.55rem; }
+.ach-desc { color:#9a9fa8; font-size:0.78rem; line-height:1.5; margin:0.15rem 0 0.55rem; }
 .ach-chips { display:flex; flex-wrap:wrap; gap:0.35rem; }
-.ach-chips span { border:1px solid #2c415c; border-radius:999px; padding:0.05rem 0.6rem;
-                  font-size:0.68rem; font-weight:650; color:#c1cddd; }
-.ach-chips .ach-reward { color:#f0a742; }
-.ach-check { flex:none; width:1.25rem; height:1.25rem; border:1px solid #405b76; border-radius:5px;
+.ach-chips span { border:1px solid #3a4048; border-radius:999px; padding:0.05rem 0.6rem;
+                  font-size:0.68rem; font-weight:650; color:#c7c9cd; }
+.ach-chips .ach-reward { color:#d28e05; }
+.ach-check { flex:none; width:1.25rem; height:1.25rem; border:1px solid #454c55; border-radius:5px;
              display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800; }
-.ach-check.on { background:#55c2b2; border-color:#55c2b2; color:#0b1220; }
+.ach-check.on { background:#338ced; border-color:#338ced; color:#111315; }
 </style>
 """
 

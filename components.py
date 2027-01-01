@@ -15,7 +15,7 @@ def badge(text: str, color: str) -> str:
     return (f'<span class="gx-badge" style="background:{color}26; color:{color}; '
             f'border:1px solid {color}55;">{text}</span>')
 
-def kpi_card(label: str, value: str, sub: str = "", color: str = "#f2a641", value_size: str = "1.6em") -> str:
+def kpi_card(label: str, value: str, sub: str = "", color: str = "#efefef", value_size: str = "1.6em") -> str:
     return (f'<div class="kpi-card"><div class="kpi-label">{label}</div>'
             f'<div class="kpi-value" style="color:{color}; font-size:{value_size};">{value}</div>'
             f'<div class="kpi-sub">{sub}</div></div>')

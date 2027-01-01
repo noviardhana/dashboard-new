@@ -3,9 +3,9 @@
 Every description states WHAT is measured, HOW it is estimated and HOW to read it, in neutral
 statistical language. Wording must stay in sync with the estimators in dashboard.py:
 
-    * Hazard Rate   - discrete hazard per pull with right-censoring and Wilson 95% intervals
+    * Chance per Pull - discrete hazard per pull with right-censoring and Wilson 95% intervals
     * Pity CDF      - Kaplan-Meier estimate (unfinished streak is censored, not dropped)
-    * Rolling mean  - moving average with a +/- 2 standard-error band around the expected value
+    * Pity Trend    - moving average with a +/- 2 standard-error band around the expected value
     * Luck Score    - 60% pity efficiency + 40% rate-up win luck, 50 = as expected
 """
 import html
@@ -16,50 +16,35 @@ import streamlit as st
 # Section-level descriptions (shown next to each section title)
 # ----------------------------------------------------------------------------
 SECTION_MEANINGS = {
-    "Total Pulls & Account Progress":
-        "Descriptive summary of pull volume and the observed rarity composition (3★/4★/5★) of each account.",
-    "5★ Pity Distribution":
-        "Empirical distribution of the number of pulls needed to obtain a 5★, per banner, with a Kaplan-Meier "
-        "cumulative curve that accounts for the unfinished streak.",
-    "Hazard Rate":
-        "Estimated probability of a 5★ on a given pull, conditional on none having occurred yet (discrete hazard), "
-        "with 95% Wilson confidence intervals.",
-    "4★ Pity Distribution":
-        "Empirical distribution of the number of pulls needed to obtain a 4★, per banner.",
-    "5★ Pity Timeline":
-        "Chronological record of the pity at which each 5★ was obtained, grouped by 50-50 outcome.",
-    "5★ Actual vs Expected":
-        "Observed cumulative 5★ count compared with the expectation implied by each banner's consolidated rate.",
-    "Rolling Pulls per 5★":
-        "Moving average of the pity of the last N 5★, tested against the expected value with a ±2 standard-error band.",
-    "50-50 Win/Lose":
-        "Observed rate-up outcomes (Win, Lose, Guaranteed) and the win proportion among decisive outcomes, "
-        "compared with the expected rate-up probability.",
-    "Banner Performance":
-        "Comparison of volume, mean pity per 5★ and rate-up win proportion across banners, against expected values.",
-    "Luck Score":
-        "Composite index of pity efficiency (60%) and rate-up win luck (40%) relative to expectation; 50 means "
-        "the account performed exactly as expected.",
-    "Pull History":
-        "Chronological list of every 5★ and 4★ obtained, with banner and item-type filters.",
+    "Totals & Progress": "How many pulls each account has made and how they split into 3★, 4★ and 5★.",
+    "Monthly Activity": "When you pulled: monthly volume by banner, with the 5★ and 4★ obtained.",
+    "Period Recap": "One row per month or year: pulls, results and luck.",
+    "5★ Pity Spread": "How many pulls each 5★ took to land, per banner.",
+    "Chance per Pull": "The observed chance of a 5★ on a pull, given none so far: where soft pity takes effect.",
+    "5★ Timeline": "Every 5★ in date order, with the pity it took and its 50-50 outcome.",
+    "4★ Pity Spread": "How many pulls each 4★ took to land, per banner.",
+    "Luck Score": "One number for overall luck: 60% pity efficiency, 40% rate-up wins. 50 means as expected.",
+    "50-50 Results": "How often you won, lost or were guaranteed the rate-up item.",
+    "Banner Comparison": "Average pity and rate-up win rate of each banner against the expected value.",
+    "Actual vs Expected 5★": "Your running 5★ count against the count the official rates predict.",
+    "Pity Trend": "Moving average of your recent 5★ pity: is it improving or getting worse?",
+    "Full History": "Every 5★ and 4★ pull, newest first, with filters.",
 }
 
 
 def section_meaning(title: str, fallback: str = "") -> str:
     if title in SECTION_MEANINGS:
         return SECTION_MEANINGS[title]
-    if title.endswith(" Timeline") and title.split(" ", 1)[0] in {"Wish", "Warp"}:
-        return ("Time series of monthly pull volume by banner, plus the number of 5★ and 4★ obtained per month.")
-    if title.startswith("Top Character &"):
-        return "Frequency table of the most commonly obtained 4★ and 5★ characters and weapons / Light Cones."
-    if title.startswith("Latest 5★"):
-        return "The most recent 5★ obtained on each banner, newest first, with pity and 50-50 outcome."
+    if title.startswith("Most Obtained"):
+        return "The characters and gear you received most often."
+    if title.startswith("Recent 5★"):
+        return "The latest 5★ on each banner, with pity and 50-50 outcome."
     return fallback
 
 
 def section_header(title: str, subtitle: str = ""):
     meaning = section_meaning(title, subtitle)
-    sub = f'<span class="gx-section-subtitle">What it shows: {html.escape(meaning)}</span>' if meaning else ""
+    sub = f'<span class="gx-section-subtitle">{html.escape(meaning)}</span>' if meaning else ""
     st.markdown(
         f'<div class="gx-section"><span class="gx-section-title">{html.escape(title)}</span>{sub}</div>',
         unsafe_allow_html=True,

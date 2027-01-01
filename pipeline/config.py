@@ -65,6 +65,10 @@ HSR_SWITCH_FIXES = {"2025-06-11": "2025-06-11 04:00:00+00:00"}
 # Timezone of the `datetime` column in every data_clean*.csv, so both games are comparable.
 DEFAULT_TZ = "Asia/Jakarta"
 
+# The banner colours (light surface) stepped for the dark dashboard, same order, both validated for colour blindness.
+DARK_STEPS = {"#257de0": "#338ced", "#f47230": "#e76624", "#00b894": "#00a888", "#f2a600": "#d28e05",
+              "#ee7fac": "#e24d8b", "#008a17": "#0aac23"}
+
 # --- Capturing Radiance (Genshin Character Event, from version 5.0) -------
 # Community counter model, NOT verified against official sources (see analytics_core.insight_radiance):
 # counter k = lost 50/50s; chance of the featured 5* at the next non-guaranteed 5*: k=0/1: 50%, k=2: 75%, k=3: 100%.
@@ -120,11 +124,11 @@ GI = GameConfig(
     source_label="StarDB export",
     banner_order=["Character Event", "Weapon Event", "Chronicled Wish", "Standard", "Beginners"],
     banner_colors={
-        "Character Event": "#D9A441",
-        "Weapon Event": "#5B8FD6",
+        "Character Event": "#257de0",
+        "Weapon Event": "#f47230",
         "Chronicled Wish": "#3EB5C9",
-        "Standard": "#6BBF7B",
-        "Beginners": "#C9576A",
+        "Standard": "#ee7fac",
+        "Beginners": "#008a17",
     },
     hard_pity={
         "Character Event": 90,
@@ -176,12 +180,12 @@ HSR = GameConfig(
         "Beginners",
     ],
     banner_colors={
-        "Character Event": "#D9A441",
-        "Light Cone Event": "#5B8FD6",
-        "Collab Character Event": "#D6783E",
-        "Collab Light Cone Event": "#3EB5C9",
-        "Standard": "#6BBF7B",
-        "Beginners": "#C9576A",
+        "Character Event": "#257de0",
+        "Light Cone Event": "#f47230",
+        "Collab Character Event": "#00b894",
+        "Collab Light Cone Event": "#f2a600",
+        "Standard": "#ee7fac",
+        "Beginners": "#008a17",
     },
     hard_pity={
         "Character Event": 90,

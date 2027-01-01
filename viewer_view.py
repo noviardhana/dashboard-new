@@ -20,42 +20,42 @@ RESULT_TEXT = {"Win": "Won", "Lose": "Lost", "Guaranteed": "Guaranteed"}
 
 RARITY_COLOURS = {5: "#f0c24b", 4: "#b79af0", 3: "#6ea8e8"}
 PITY_COLOURS = {"low": "#6fd39a", "soft": "#f5a742", "hard": "#f2645e"}
-RESULT_COLOURS = {"Win": "#6fd39a", "Lose": "#f2645e", "Guaranteed": "#55c2e0"}
+RESULT_COLOURS = {"Win": "#6fd39a", "Lose": "#f2645e", "Guaranteed": "#338ced"}
 
 CSS = """
 <style>
 .st-key-viewer_root { max-width:1050px; margin:0 auto; }
-.vw-card { background:#121e2f; border:1px solid #24364d; border-radius:10px; padding:0.7rem 0.8rem; }
-.vw-card.on { border-color:#f0a742; background:#17263a; box-shadow:0 0 0 1px #f0a742; }
+.vw-card { background:#1a1d21; border:1px solid #2d3238; border-radius:10px; padding:0.7rem 0.8rem; }
+.vw-card.on { border-color:#338ced; background:#22262b; box-shadow:0 0 0 1px #338ced; }
 .vw-card .title { font-size:0.8rem; font-weight:700; line-height:1.3; min-height:2.6em; }
 .vw-card .total { font-size:1.45rem; font-weight:800; line-height:1.2; margin-bottom:0.45rem; }
-.vw-card .total small { font-size:0.68rem; font-weight:500; color:#8fa3bb; margin-left:0.3rem; }
-.vw-line { display:flex; justify-content:space-between; font-size:0.78rem; line-height:1.7; border-top:1px solid #24364d; }
+.vw-card .total small { font-size:0.68rem; font-weight:500; color:#9a9fa8; margin-left:0.3rem; }
+.vw-line { display:flex; justify-content:space-between; font-size:0.78rem; line-height:1.7; border-top:1px solid #2d3238; }
 .vw-badge { display:inline-block; font-size:0.65rem; border:1px solid; border-radius:5px; padding:0 0.35rem; }
 .vw-5 { color:#f0c24b; } .vw-4 { color:#b79af0; }
-.vw-head { font-size:0.72rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:#8fa3bb;
-           border-bottom:1px solid #24364d; padding-bottom:0.3rem; margin:1rem 0 0.2rem; }
+.vw-head { font-size:0.72rem; font-weight:700; color:#9a9fa8;
+           border-bottom:1px solid #2d3238; padding-bottom:0.3rem; margin:1rem 0 0.2rem; }
 .vw-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.6rem; margin:0.2rem 0; }
 @media (max-width:700px) { .vw-stats { grid-template-columns:1fr; } }
-.vw-stat { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; background:#121e2f;
-           border:1px solid #24364d; border-radius:10px; padding:0.7rem 0.9rem; }
+.vw-stat { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; background:#1a1d21;
+           border:1px solid #2d3238; border-radius:10px; padding:0.7rem 0.9rem; }
 .vw-stat b { font-size:0.82rem; display:block; }
-.vw-stat small { color:#8fa3bb; font-size:0.7rem; }
+.vw-stat small { color:#9a9fa8; font-size:0.7rem; }
 .vw-stat > span { font-size:1.3rem; font-weight:800; }
-.vw-legend { display:flex; flex-wrap:wrap; gap:0.3rem 1rem; font-size:0.72rem; color:#8fa3bb; }
+.vw-legend { display:flex; flex-wrap:wrap; gap:0.3rem 1rem; font-size:0.72rem; color:#9a9fa8; }
 .vw-legend i { display:inline-block; width:0.65rem; height:0.65rem; border-radius:3px; margin-right:0.35rem; }
 .vw-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:0.6rem; margin:0.2rem 0 0.8rem; }
-.vw-item { --c:#3a5070; position:relative; aspect-ratio:1; border:2px solid var(--c); border-radius:8px;
-           background:#16253a; overflow:hidden; }
+.vw-item { --c:#3a4048; position:relative; aspect-ratio:1; border:2px solid var(--c); border-radius:8px;
+           background:#1f2328; overflow:hidden; }
 .vw-item.r5 { border-bottom:5px solid #f0c24b; } .vw-item.r4 { border-bottom:5px solid #b79af0; }
 .vw-item.r3 { border-bottom:5px solid #6ea8e8; }
-.vw-item .art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; color:#d5deea; font-size:0.66rem; text-align:center; }
+.vw-item .art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; color:#d6d8dc; font-size:0.66rem; text-align:center; }
 .vw-item span { position:absolute; background:var(--c); color:#fff; font-size:0.66rem; font-weight:800;
                 line-height:1; padding:0.14rem 0.28rem; z-index:2; }
-.vw-item .pity { top:0; left:0; border-radius:0 0 5px 0; color:#0b1220; }
+.vw-item .pity { top:0; left:0; border-radius:0 0 5px 0; color:#111315; }
 .vw-item .no { bottom:0; right:0; border-radius:5px 0 0 0; }
 .vw-item.vw-low { --c:#6fd39a; } .vw-item.vw-soft { --c:#f5a742; } .vw-item.vw-hard { --c:#f2645e; }
-.vw-item.vw-low .no, .vw-item.vw-soft .no, .vw-item.vw-hard .no { color:#0b1220; }
+.vw-item.vw-low .no, .vw-item.vw-soft .no, .vw-item.vw-hard .no { color:#111315; }
 """
 
 # rarity buttons in their own colour: outlined when off, filled when on (order = 3, 4, 5)
@@ -65,7 +65,7 @@ for _i, _r in enumerate((3, 4, 5), start=1):
     CSS += (f'{_sel} {{ border-color:{_c} !important; color:{_c} !important; }}\n'
             f'{_sel} p {{ color:inherit !important; font-weight:700; }}\n'
             f'{_sel}[aria-pressed="true"] '
-            f'{{ background:{_c} !important; color:#0b1220 !important; }}\n')
+            f'{{ background:{_c} !important; color:#111315 !important; }}\n')
 CSS += "</style>"
 
 
@@ -126,7 +126,7 @@ def list_styler(table: pd.DataFrame, soft: int, hard: int):
     """Colours the rarity, pity and 50/50 cells of the list view."""
     def paint(row):
         css = pd.Series("", index=row.index)
-        css["rarity"] = f"color:{RARITY_COLOURS.get(row['rarity'], '#d5deea')}; font-weight:700"
+        css["rarity"] = f"color:{RARITY_COLOURS.get(row['rarity'], '#d6d8dc')}; font-weight:700"
         tier = pity_tier(row["pity"], row["rarity"], soft, hard)
         if tier:
             c = PITY_COLOURS[tier]

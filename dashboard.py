@@ -54,7 +54,8 @@ from analytics.metrics import build_summary_stats as metric_summary_stats, curre
 from analytics.filters import apply_filters, filter_accounts, filter_banners
 from charts import _monthly_star_chart, _kde
 from insights import section_header, chart_meaning
-from pipeline.config import GAMES, HSR_CLEAN, GameConfig, default_clean_csv
+from dataclasses import replace
+from pipeline.config import DARK_STEPS, GAMES, HSR_CLEAN, GameConfig, default_clean_csv
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -72,25 +73,25 @@ DEFAULT_DATA = {
 # ----------------------------------------------------------------------------
 # Design tokens — dark navy theme matching .streamlit/config.toml
 # ----------------------------------------------------------------------------
-BG_APP = "#0b1220"
-BG_SIDEBAR = "#0b1220"
-BG_CARD = "#121e2f"
-BG_CARD_ALT = "#17263a"
-BG_ELEVATED = "#1b2b40"
-TEXT_PRIMARY = "#eef3f9"
-TEXT_SECONDARY = "#c1cddd"
-TEXT_MUTED = "#91a3b9"
-DIVIDER = "rgba(238, 243, 249, 0.12)"
+BG_APP = "#111315"
+BG_SIDEBAR = "#111315"
+BG_CARD = "#1a1d21"
+BG_CARD_ALT = "#22262b"
+BG_ELEVATED = "#272c32"
+TEXT_PRIMARY = "#efefef"
+TEXT_SECONDARY = "#c7c9cd"
+TEXT_MUTED = "#9a9fa8"
+DIVIDER = "rgba(239, 239, 239, 0.10)"
 
-ACCENT_GOLD = "#f2a641"
-ACCENT_PURPLE = "#ad91e8"
-ACCENT_BLUE = "#79b8f2"
-ACCENT_TEAL = "#55c2b2"
-SUCCESS = "#54c78b"
-DANGER = "#ff7777"
+ACCENT_GOLD = "#d28e05"
+ACCENT_PURPLE = "#9887ef"
+ACCENT_BLUE = "#338ced"
+ACCENT_TEAL = "#338ced"
+SUCCESS = "#0aac23"
+DANGER = "#eb6263"
 
 FONT_DISPLAY = FONT_BODY = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+FONT_MONO = FONT_BODY
 
 RARITY_COLORS = {3: ACCENT_BLUE, 4: ACCENT_PURPLE, 5: ACCENT_GOLD}
 RESULT_COLORS = {"Win": SUCCESS, "Lose": DANGER, "Guaranteed": ACCENT_TEAL}
@@ -159,31 +160,31 @@ html_md(f"""
     [data-testid="stSidebar"] > div:first-child {{ padding-top: 1rem; }}
 
     .gx-sidebar-brand {{ padding: 0.35rem 0.35rem 1rem; }}
-    .gx-sidebar-mark {{ color: {ACCENT_TEAL}; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }}
+    .gx-sidebar-mark {{ color: {ACCENT_TEAL}; font-size: 0.68rem; font-weight: 700; }}
     .gx-sidebar-name {{ color: {TEXT_PRIMARY}; font-size: 1.28rem; font-weight: 750; line-height: 1.2; margin-top: 0.25rem; }}
     .gx-sidebar-caption {{ color: {TEXT_MUTED}; font-size: 0.76rem; margin-top: 0.35rem; line-height: 1.5; }}
-    .gx-side-section {{ color: {TEXT_MUTED}; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 0.3rem 0 0.55rem; }}
+    .gx-side-section {{ color: {TEXT_MUTED}; font-size: 0.66rem; font-weight: 700; margin: 0.3rem 0 0.55rem; }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label p {{ color: {TEXT_SECONDARY}; font-weight: 600; }}
 
-    .gx-hero {{ display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: {BG_CARD}; border: 1px solid {DIVIDER}; border-left: 3px solid {ACCENT_TEAL}; border-radius: 10px; padding: 0.8rem 1.1rem; margin: 0 0 0.4rem; }}
-    .gx-hero-eyebrow {{ font-size: 0.65rem; font-weight: 700; letter-spacing: 0.11em; color: {ACCENT_TEAL}; text-transform: uppercase; margin-bottom: 0.25rem; }}
+    .gx-hero {{ display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 10px; padding: 0.8rem 1.1rem; margin: 0 0 0.4rem; }}
+    .gx-hero-eyebrow {{ font-size: 0.65rem; font-weight: 700; color: {ACCENT_TEAL}; margin-bottom: 0.25rem; }}
     .gx-hero-title {{ font-size: 1.45rem; font-weight: 750; color: {TEXT_PRIMARY}; line-height: 1.15; }}
     .gx-chip {{ display: inline-block; background: {BG_CARD_ALT}; border: 1px solid {DIVIDER}; color: {TEXT_SECONDARY}; font-size: 0.72rem; padding: 0.35rem 0.65rem; border-radius: 6px; }}
 
     .st-key-gi_filter_panel, .st-key-hsr_filter_panel {{ background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 10px; padding: 0.55rem 0.85rem 0.25rem; margin: 0 0 0.9rem; }}
     [data-testid="stWidgetLabel"] p {{ color: {TEXT_SECONDARY}; font-size: 0.76rem; font-weight: 600; }}
-    [data-baseweb="select"] > div {{ background: #121e2f; border-color: {DIVIDER}; border-radius: 7px; }}
-    [data-baseweb="tag"] {{ background: #1d3a43; border: 1px solid #315765; color: #bce8df; }}
+    [data-baseweb="select"] > div {{ background: #1a1d21; border-color: {DIVIDER}; border-radius: 7px; }}
+    [data-baseweb="tag"] {{ background: #22262b; border: 1px solid #3a4048; color: #ececec; }}
     [data-testid="stSlider"] [data-baseweb="slider"] {{ padding-top: 0.2rem; }}
 
     .gx-section {{ display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid {DIVIDER}; padding-bottom: 0.55rem; margin: 0.35rem 0 0.8rem; }}
     .gx-section-title {{ font-size: 1.02rem; font-weight: 750; color: {TEXT_PRIMARY}; }}
     .gx-section-subtitle {{ color: {TEXT_MUTED}; font-size: 0.75rem; margin-left: 0.1rem; }}
     .block-label {{ display: flex; align-items: center; gap: 0.6rem; margin: 1.35rem 0 0.65rem; }}
-    .block-label-text {{ font-size: 0.66rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: {TEXT_MUTED}; white-space: nowrap; }}
+    .block-label-text {{ font-size: 0.66rem; font-weight: 700; color: {TEXT_MUTED}; white-space: nowrap; }}
     .block-label-line {{ flex: 1; height: 1px; background: {DIVIDER}; }}
 
-    .gx-card {{ background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 9px; padding: 0.9rem 1rem; margin-bottom: 0.65rem; }}
+    .gx-card {{ font-variant-numeric: tabular-nums; background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 9px; padding: 0.9rem 1rem; margin-bottom: 0.65rem; }}
     .gx-card-title {{ font-family: {FONT_DISPLAY}; font-size: 0.88rem; font-weight: 700; color: {TEXT_PRIMARY}; margin-bottom: 0.65rem; }}
     .gx-card-row {{ display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem; padding: 0.42rem 0 0.12rem; }}
     .gx-card-divider {{ border-top: 1px solid {DIVIDER}; margin-top: 0.65rem; }}
@@ -192,20 +193,20 @@ html_md(f"""
     .gx-card-value {{ font-family: {FONT_MONO}; font-size: 1.22rem; font-weight: 700; color: {TEXT_PRIMARY}; }}
     .gx-gold {{ color: {ACCENT_GOLD}; }}
     .gx-purple {{ color: {ACCENT_PURPLE}; }}
-    .pity-bar-track {{ height: 5px; border-radius: 999px; background: #26374c; overflow: hidden; margin-top: 0.45rem; }}
+    .pity-bar-track {{ height: 5px; border-radius: 999px; background: #2d3238; overflow: hidden; margin-top: 0.45rem; }}
     .pity-bar-fill {{ height: 100%; border-radius: 999px; }}
 
-    .kpi-card {{ background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 9px; padding: 0.85rem 0.95rem; height: 118px; margin-bottom: 0.6rem; overflow: auto; }}
-    .kpi-label {{ color: {TEXT_MUTED}; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }}
+    .kpi-card {{ font-variant-numeric: tabular-nums; background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 9px; padding: 0.85rem 0.95rem; height: 118px; margin-bottom: 0.6rem; overflow: auto; }}
+    .kpi-label {{ color: {TEXT_MUTED}; font-size: 0.65rem; font-weight: 700; }}
     .kpi-value {{ font-family: {FONT_MONO}; font-weight: 700; margin: 0.5rem 0 0.25rem; min-height: 2rem; display: flex; align-items: center; line-height: 1.2; overflow-wrap: anywhere; }}
     .kpi-sub {{ color: {TEXT_SECONDARY}; font-size: 0.69rem; line-height: 1.4; }}
     .gx-badge {{ display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 700; padding: 0.18rem 0.42rem; border-radius: 5px; margin-right: 0.22rem; }}
     .summary-list {{ color: {TEXT_SECONDARY}; font-size: 0.82rem; line-height: 1.7; padding-left: 1.05rem; margin: 0; }}
     .summary-list li {{ padding: 0.1rem 0; }}
     .summary-list b {{ color: {TEXT_PRIMARY}; }}
-    .chart-note {{ color: {TEXT_SECONDARY}; font-size: 0.74rem; line-height: 1.55; background: #17263a; border-left: 2px solid {ACCENT_TEAL}; border-radius: 0 6px 6px 0; padding: 0.5rem 0.7rem; margin: 0.45rem 0 0.85rem; }}
+    .chart-note {{ color: {TEXT_SECONDARY}; font-size: 0.74rem; line-height: 1.55; background: #22262b; border-left: 2px solid {ACCENT_TEAL}; border-radius: 0 6px 6px 0; padding: 0.5rem 0.7rem; margin: 0.45rem 0 0.85rem; }}
     .chart-note b {{ color: {TEXT_PRIMARY}; }}
-    .gx-chart-guide {{ color: {TEXT_MUTED}; font-size: 0.72rem; line-height: 1.45; margin: 0.25rem 0 0.8rem; padding-left: 0.6rem; border-left: 2px solid #40536a; }}
+    .gx-chart-guide {{ color: {TEXT_MUTED}; font-size: 0.72rem; line-height: 1.45; margin: 0.25rem 0 0.8rem; padding-left: 0.6rem; border-left: 2px solid #454c55; }}
     .gx-chart-guide b {{ color: {TEXT_SECONDARY}; font-weight: 700; }}
 
     [data-testid="stMetric"] {{ background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 8px; padding: 0.65rem 0.8rem; }}
@@ -217,14 +218,14 @@ html_md(f"""
     [data-baseweb="tab-highlight"] {{ background: {ACCENT_TEAL} !important; height: 2px; }}
     [data-baseweb="tab-panel"] {{ padding-top: 0.8rem; }}
     [data-baseweb="tab-panel"] [data-baseweb="tab-list"] {{ border-bottom: none; gap: 0.3rem; padding-bottom: 0.1rem; }}
-    [data-baseweb="tab-panel"] [data-baseweb="tab"] {{ background: #121e2f; border: 1px solid {DIVIDER}; border-radius: 6px; padding: 0.3rem 0.65rem; font-size: 0.72rem; }}
-    [data-baseweb="tab-panel"] [data-baseweb="tab"][aria-selected="true"] {{ background: #22364d; border-color: #405b76; color: {TEXT_PRIMARY}; }}
+    [data-baseweb="tab-panel"] [data-baseweb="tab"] {{ background: #1a1d21; border: 1px solid {DIVIDER}; border-radius: 6px; padding: 0.3rem 0.65rem; font-size: 0.72rem; }}
+    [data-baseweb="tab-panel"] [data-baseweb="tab"][aria-selected="true"] {{ background: #272c32; border-color: #454c55; color: {TEXT_PRIMARY}; }}
     [data-baseweb="tab-panel"] [data-baseweb="tab-highlight"], [data-baseweb="tab-panel"] [data-baseweb="tab-border"] {{ display: none; }}
     [data-testid="stDataFrame"] {{ border: 1px solid {DIVIDER}; border-radius: 8px; overflow: hidden; }}
     [data-testid="stExpander"] {{ border: 1px solid {DIVIDER}; border-radius: 8px; background: {BG_CARD}; }}
     [data-testid="stPlotlyChart"] {{ background: {BG_CARD}; border: 1px solid {DIVIDER}; border-radius: 9px; padding: 0.2rem 0.25rem 0; }}
-    .stDownloadButton > button {{ background: #22364d; color: {TEXT_PRIMARY}; border: 1px solid #405b76; border-radius: 7px; font-weight: 650; min-height: 2.45rem; }}
-    .stDownloadButton > button:hover {{ background: #2a4059; border-color: {ACCENT_BLUE}; color: {TEXT_PRIMARY}; }}
+    .stDownloadButton > button {{ background: #272c32; color: {TEXT_PRIMARY}; border: 1px solid #454c55; border-radius: 7px; font-weight: 650; min-height: 2.45rem; }}
+    .stDownloadButton > button:hover {{ background: #30363d; border-color: {ACCENT_BLUE}; color: {TEXT_PRIMARY}; }}
     [data-testid="stCaptionContainer"] {{ color: {TEXT_MUTED}; }}
     .gx-footer {{ text-align: center; color: {TEXT_MUTED}; font-size: 0.68rem; padding: 1rem 0 0.3rem; border-top: 1px solid {DIVIDER}; margin-top: 1.8rem; }}
 
@@ -272,7 +273,8 @@ def pity_vlines(fig, hard, reach, soft=None):
                       annotation_font_color=TEXT_SECONDARY, annotation_position="top left")
     if hard <= reach:
         fig.add_vline(x=hard, line_dash="dot", line_color=TEXT_MUTED, annotation_text=f"hard {hard}",
-                      annotation_font_color=TEXT_MUTED, annotation_position="top right")
+                      annotation_font_color=TEXT_MUTED, annotation_position="top left",
+                      annotation_yshift=-14 if soft else 0)   # one line below the soft label
 
 
 def tick_marker(name, symbol="line-ns", size=26, **xy):
@@ -438,7 +440,6 @@ def render_hero(cfg: GameConfig, title: str, period: str):
     html_md(f"""
         <div class="gx-hero">
             <div>
-                <div class="gx-hero-eyebrow">{cfg.title} · {cfg.pull_word} Analytics</div>
                 <div class="gx-hero-title">{html.escape(title)}</div>
             </div>
             <span class="gx-chip">{html.escape(period)}</span>
@@ -606,7 +607,7 @@ def _comparison_summary(facts: dict, cfg: GameConfig) -> str:
         cells = "".join(
             f'<td style="text-align:right; padding:0.35rem 0.6rem;'
             f'{" color:#f0c24b; font-weight:750;" if i in marks else ""}">{t}</td>' for i, t in enumerate(texts))
-        rows.append(f'<tr style="border-top:1px solid #24364d;"><td style="padding:0.35rem 0.6rem;">{label}</td>{cells}</tr>')
+        rows.append(f'<tr style="border-top:1px solid #2d3238;"><td style="padding:0.35rem 0.6rem;">{label}</td>{cells}</tr>')
 
     all_ = [facts[a] for a in accounts]
     stats = [f["stats"] for f in all_]
@@ -672,7 +673,7 @@ def banner_filter_radio(df: pd.DataFrame, cfg: GameConfig, k: str, key: str, all
 
 def insight_total_pull(df, cfg, k):
     w = cfg.pull_word
-    section_header("Total Pulls & Account Progress", "Rarity breakdown per account")
+    section_header("Totals & Progress")
     summary = (
         df.groupby("account")
         .agg(
@@ -702,7 +703,7 @@ def insight_total_pull(df, cfg, k):
         show(fig, k, "total_pull")
     with col2:
         fig = go.Figure()
-        palette = ["#5b8fd6", "#6bbf7a", "#d96c8a", "#55c2b2", "#e08a4f"]
+        palette = ["#5b8fd6", "#6bbf7a", "#d96c8a", "#338ced", "#e08a4f"]
         for i, acc in enumerate(account_order(df)):
             d = df[df["account"] == acc].sort_values("datetime", kind="stable")
             d = d.assign(total=range(1, len(d) + 1))
@@ -724,7 +725,7 @@ def insight_total_pull(df, cfg, k):
                    f"5★ share ranges from {summary['pct_5star'].min():.2f}% to {summary['pct_5star'].max():.2f}%.")
     else:
         chart_note(f"{int(top['total_pull']):,} {plural_lc(w)}: {int(top['pull_5star'])} five-star ({top['pct_5star']:.2f}%), "
-                   f"{int(top['pull_4star'])} four-star, {int(top['pull_3star'])} three-star.")
+                   f"{int(top['pull_4star'])} four-star, {int(top['pull_3star']):,} three-star.")
 
     with st.container():
         if summary["adventure_rank"].notna().any():
@@ -762,7 +763,7 @@ def _monthly_star_counts(df, cfg, star: int) -> pd.DataFrame:
 
 def insight_timeline(df, cfg, k):
     w = cfg.pull_word
-    section_header(f"{w} Timeline", f"Monthly {w.lower()} volume and 5★ / 4★ obtained, by banner and account")
+    section_header("Monthly Activity")
     df = account_filter(df, k, "timeline", all_label="Total")
     # The totals are recomputed from the banners picked here.
     all_banners = banners_in(cfg, df)
@@ -814,14 +815,25 @@ def insight_timeline(df, cfg, k):
     data_details(timeline)
 
 
+def _split_by_sample(five, banners):
+    """(banners with enough 5★ to chart, banners with too few)."""
+    counts = five["banner_type"].astype(str).value_counts()
+    enough = [str(b) for b in banners if counts.get(str(b), 0) >= MIN_5STAR_COMPARE]
+    return enough, [str(b) for b in banners if str(b) not in enough]
+
+
 def insight_pity_distribution(df, cfg, k):
-    section_header("5★ Pity Distribution", "How many pulls each 5★ took to land, per banner")
+    section_header("5★ Pity Spread")
     five = df[df["is_5star"]].copy()
     if five.empty:
         st.warning("No 5★ pulls in the current selection.")
         return
     banners = order_banners(cfg, five["banner_type"].dropna().unique())
-    banners = [b for b in banners if (five["banner_type"] == b).any()]
+    banners, few = _split_by_sample(five, banners)
+    if few:
+        st.caption(f"Not charted (fewer than {MIN_5STAR_COMPARE} 5★): {', '.join(few)}.")
+    if not banners:
+        return
     block_label("Histogram + density curve")
     for col, banner in cols_grid(banners):
         vals = five.loc[five["banner_type"] == banner, "pity"].dropna()
@@ -851,17 +863,15 @@ def insight_pity_distribution(df, cfg, k):
                + soft_note)
     block_label("Cumulative probability (CDF)")
     fig = go.Figure()
-    cdf_notes, small = [], []
+    cdf_notes = []
     for banner in banners:
         res = _km_cdf(df, cfg, str(banner))
         if res is None:
             continue
         x, y = res
         n = int(five.loc[five["banner_type"].astype(str) == str(banner), "pity"].notna().sum())
-        if n < MIN_5STAR_COMPARE:
-            small.append(str(banner))
         fig.add_trace(go.Scatter(
-            x=x, y=y, mode="lines", name=f"{banner} (n={n})", opacity=0.45 if n < MIN_5STAR_COMPARE else 1,
+            x=x, y=y, mode="lines", name=f"{banner} (n={n})",
             line=dict(shape="hv", width=2.4, color=banner_color(cfg, banner)),
             hovertemplate=f"{banner}: %{{y:.1f}}% of 5★ by pity %{{x:.0f}}<extra></extra>",
         ))
@@ -880,8 +890,7 @@ def insight_pity_distribution(df, cfg, k):
     chart_note("Read it as: by pull X, about Y% of 5★ land. Estimated with Kaplan-Meier, so the streak you are currently on "
                "counts as 'not landed yet' instead of being dropped, which keeps median and 90% from looking too lucky. "
                "Values are pulls (the first pull where the curve reaches the level) within the selected date range. "
-               + " · ".join(cdf_notes) + "."
-               + (f" Faded lines have fewer than {MIN_5STAR_COMPARE} 5★: {', '.join(small)}." if small else ""))
+               + " · ".join(cdf_notes) + ".")
 
     data_details(five[["account", "banner_type", "datetime", "item_name", "item_category", "pity", "win_50_50"]]
                 .astype({"banner_type": str}).sort_values(["banner_type", "datetime"]))
@@ -973,14 +982,16 @@ def _km_cdf(df, cfg, banner):
 
 
 def insight_hazard_rate(df, cfg, k):
-    section_header("Hazard Rate", "Chance of a 5★ on each pull given none yet: where soft pity really starts for you")
+    section_header("Chance per Pull")
     # Hazard exposure uses the complete selected-account/banner history. A banner
     # with no observed 5★ still contributes censored pulls to the risk set.
     five = df[df["is_5star"]]
-    banners = banners_in(cfg, df)
-    if not banners:
+    if df.empty:
         st.warning("No pulls in the current account/banner selection.")
         return
+    banners, few = _split_by_sample(five, banners_in(cfg, df))
+    if few:
+        st.caption(f"Not charted (fewer than {MIN_5STAR_COMPARE} 5★): {', '.join(few)}.")
     all_tables = []
     for col, banner in cols_grid(banners):
         soft = cfg.soft_pity.get(banner)
@@ -1030,7 +1041,7 @@ def insight_hazard_rate(df, cfg, k):
 
 
 def insight_pity_4(df, cfg, k):
-    section_header("4★ Pity Distribution", "How many pulls each 4★ took to land, per banner")
+    section_header("4★ Pity Spread")
     four = df[df["is_4star"] & df["pity"].notna()]
     if four.empty:
         st.warning("No 4★ pulls in the current selection.")
@@ -1071,7 +1082,7 @@ def _longest_runs(df) -> dict:
 
 
 def insight_pity_timeline(df, cfg, k):
-    section_header("5★ Pity Timeline", "Pity of every 5★ over time, coloured by 50-50 outcome")
+    section_header("5★ Timeline")
     df = account_filter(df, k, "pity_timeline")
     df, banner = banner_filter_radio(df, cfg, k, "pity_timeline")
     five = df[df["is_5star"] & df["pity"].notna()].copy()
@@ -1115,7 +1126,7 @@ def insight_pity_timeline(df, cfg, k):
 
 
 def insight_expected_vs_actual(df, cfg, k):
-    section_header("5★ Actual vs Expected", "Cumulative 5★ obtained against what the official consolidated rate predicts")
+    section_header("Actual vs Expected 5★")
     df = account_filter(df, k, "expected")
     df, banner = banner_filter_radio(df, cfg, k, "expected")
     if df.empty:
@@ -1163,8 +1174,8 @@ def insight_expected_vs_actual(df, cfg, k):
     data_details(daily)
 
 
-def insight_rolling_efficiency(df, cfg, k):
-    section_header("Rolling Pulls per 5★", "Moving average of the pity of your last N 5★: is your efficiency improving?")
+def insight_rolling_efficiency(df, cfg, k, history=None):
+    section_header("Pity Trend")
     df = account_filter(df, k, "rolling", allow_all=False)   # pity sequences of different accounts must not be mixed
     five = df[df["is_5star"] & df["pity"].notna()].sort_values(["datetime", "seq"])
     if five.empty:
@@ -1203,9 +1214,11 @@ def insight_rolling_efficiency(df, cfg, k):
                 fig.add_hrect(y0=max(e - half, 1), y1=e + half, fillcolor=color, opacity=0.10, line_width=0)
                 bands.append(f"{banner} {max(e - half, 1):.0f}–{e + half:.0f}")
         # pity of the streak still running (no 5★ yet): shown apart, it is not part of the average
-        cur = current_pity(df[df["banner_type"].astype(str) == banner], banner, 5)
+        full = df if history is None else history[history["account"].isin(df["account"].unique())]
+        full = full[full["banner_type"].astype(str) == banner]
+        cur = current_pity(full, banner, 5)
         if isinstance(cur, int) and cur > 0:
-            last_dt = df.loc[df["banner_type"].astype(str) == banner, "datetime"].max()
+            last_dt = full["datetime"].max()
             fig.add_trace(go.Scatter(
                 x=[last_dt], y=[cur], mode="markers", name=f"{banner} (current streak)", legendgroup=banner,
                 marker=dict(color=color, size=12, symbol="circle-open", line=dict(width=2.5)),
@@ -1266,13 +1279,12 @@ def _era_note(rows) -> str:
 
 
 def insight_win_lose(df, cfg, k):
-    section_header("50-50 Win/Lose", "Rate-up outcomes by banner and rarity")
+    section_header("50-50 Results")
     rate_df = df[df["win_50_50"].notna()].copy()
     if rate_df.empty:
         st.warning("No 50-50 data in the current selection.")
         return
-    col1, col2 = st.columns(2)
-    with col1:
+    with st.container():
         summary = rate_df.groupby(["banner_type", "rarity", "win_50_50"], observed=True).size().reset_index(name="count")
         pivot = summary.pivot_table(index=["banner_type", "rarity"], columns="win_50_50", values="count", fill_value=0, observed=True)
         pivot = pivot.reindex(columns=[c for c in ["Win", "Lose", "Guaranteed"] if c in pivot.columns])
@@ -1286,7 +1298,7 @@ def insight_win_lose(df, cfg, k):
         tot = rate_df["win_50_50"].value_counts()
         chart_note(f"Overall: {int(tot.get('Win', 0))} won, {int(tot.get('Lose', 0))} lost, {int(tot.get('Guaranteed', 0))} guaranteed. "
                    "Guaranteed = the rate-up item came from the guarantee after losing the previous 50-50.")
-    with col2:
+    with st.container():
         wr = _winrate_rows(df, cfg)
         fig = go.Figure()
         fig.add_trace(go.Bar(x=wr["label"], y=wr["win_rate"], marker_color=SUCCESS,
@@ -1324,7 +1336,7 @@ def _top_items_chart(sub, k, category: str, label: str, rarity_label: str, name:
 
 
 def insight_top_items(df, cfg, k, top_n: int = 10):
-    section_header(f"Top Character & {cfg.gear_label}", "Most frequently obtained 4★ and 5★ items")
+    section_header(f"Most Obtained Characters & {cfg.gear_label}s")
     df = account_filter(df, k, "top_items")
     # One row per rarity so the Character and gear charts stay aligned.
     for rarity in (5, 4):
@@ -1339,7 +1351,7 @@ def insight_top_items(df, cfg, k, top_n: int = 10):
 
 def insight_banner_performance(df, cfg, k):
     w = cfg.pull_word
-    section_header("Banner Performance", "Volume, efficiency and rate-up win rate across banners")
+    section_header("Banner Comparison")
     perf = (df.groupby("banner_type", observed=True)
             .agg(total_pull=("item_id", "count"), pull_5star=("is_5star", "sum"), pull_4star=("is_4star", "sum")).reset_index())
     perf["banner_type"] = perf["banner_type"].astype(str)
@@ -1380,7 +1392,7 @@ def insight_banner_performance(df, cfg, k):
             ends.append(max(v, e))
             texts.append(f"{fmt.format(v)} ({diff:+.1f}, n={int(r[count])})")
         fig.add_trace(go.Scatter(x=rows[expected], y=labels, mode="markers", name="Expected",
-                                 marker=dict(size=14, color="#121e2f", line=dict(width=2.5, color=TEXT_SECONDARY)),
+                                 marker=dict(size=14, color="#1a1d21", line=dict(width=2.5, color=TEXT_SECONDARY)),
                                  hovertemplate="Expected: %{x:.1f}<extra></extra>"))
         fig.add_trace(go.Scatter(x=rows[actual], y=labels, mode="markers", name="Yours",
                                  marker=dict(size=16, color=[banner_color(cfg, b) for b in rows["banner_type"]]),
@@ -1464,7 +1476,7 @@ def _luck_components(r: dict):
 
 
 def insight_luck_score(df, cfg, k):
-    section_header("Luck Score", "Pity efficiency and rate-up win luck, scored against expected rates")
+    section_header("Luck Score")
     rarity = st.radio("Rarity", [5, 4], horizontal=True, format_func=lambda n: f"{n}★", key=f"{k}_luck_rarity")
     if not df[f"is_{rarity}star"].any():
         st.warning(f"No {rarity}★ pulls in the current selection. Luck Score cannot be calculated.")
@@ -1522,7 +1534,7 @@ def insight_luck_score(df, cfg, k):
 
 
 def insight_latest_5star(df, cfg, k, top_n: int = 10):
-    section_header(f"Latest 5★ Characters & {cfg.gear_label}s", f"The {top_n} most recent 5★ per banner, newest first")
+    section_header(f"Recent 5★ Characters & {cfg.gear_label}s")
     df = account_filter(df, k, "latest_5star")
     five = df[df["is_5star"]].copy()
     if five.empty:
@@ -1535,10 +1547,12 @@ def insight_latest_5star(df, cfg, k, top_n: int = 10):
         win, lose = int((b["win_50_50"] == "Win").sum()), int((b["win_50_50"] == "Lose").sum())
         guar = int((b["win_50_50"] == "Guaranteed").sum())
         rate = f"{win / (win + lose) * 100:.0f}% win rate" if win + lose else "no decisive 50-50s"
+        badges = (f'{badge(f"{win} Win", SUCCESS)}{badge(f"{lose} Lose", DANGER)}'
+                  f'{badge(f"{guar} Guaranteed", ACCENT_TEAL)} · {rate}') if win + lose + guar else "No 50-50 on this banner"
         html_md(f"""
             <div class="gx-section" style="margin-top:22px;">
                 <span class="gx-section-title">{banner}</span>
-                <span class="gx-section-subtitle">{badge(f"{win} Win", SUCCESS)}{badge(f"{lose} Lose", DANGER)}{badge(f"{guar} Guaranteed", ACCENT_TEAL)} · {rate}</span>
+                <span class="gx-section-subtitle">{badges}</span>
             </div>
             """)
         latest = _pull_table(b.head(top_n)[["datetime", "item_name", "item_category", "pity", "win_50_50"]])
@@ -1585,11 +1599,11 @@ def _render_history_table(df, cfg, k, rarity: int):
         "No.": st.column_config.NumberColumn("No.", format="%d", width="small"),
         "Pity": st.column_config.ProgressColumn("Pity", format="%d", min_value=0, max_value=max_pity),
     })
-    st.caption("No. = pull order within the account, counted using the current filters. Newest first.")
+    st.caption(f"No. = order of this {rarity}★ within the account, counted using the current filters. Newest first.")
 
 
 def insight_pull_history(df, cfg, k):
-    section_header("Pull History", "Every 5★ and 4★ pull, newest first")
+    section_header("Full History")
     df = account_filter(df, k, "history")
     tab5, tab4 = st.tabs(["5★ History", "4★ History"])
     with tab5:
@@ -1599,7 +1613,7 @@ def insight_pull_history(df, cfg, k):
 
 
 def insight_recap(df, cfg, k):
-    section_header("Recap", "Pulls, 5★ and luck per month or year")
+    section_header("Period Recap")
     df = account_filter(df, k, "recap")
     choice = st.radio("Period", list(FREQUENCIES), horizontal=True, key=f"{k}_recap_period")
     table = period_recap(df, cfg, FREQUENCIES[choice])
@@ -1607,7 +1621,10 @@ def insight_recap(df, cfg, k):
         st.warning("No pulls in the current selection.")
         return
     number = st.column_config.NumberColumn
-    show_df(table, column_config={"Avg 5★ pity": number(format="%.1f"), "Win rate %": number(format="%.0f"),
+    # Text so that empty periods read "-" instead of "None"; figure-space padding keeps the sort order numeric.
+    view = table.assign(**{"Win rate %": table["Win rate %"].map(
+        lambda v: "-" if pd.isna(v) else f"{v:.0f}".rjust(3, "\u2007"))})
+    show_df(view, column_config={"Avg 5★ pity": number(format="%.1f"), 
                                   "Luck Score": number(format="%.0f"), "Luck 4★": number(format="%.0f")})
     st.caption(f"Follows the filters above, so the first and last period can be partial. "
                f"“small sample” = fewer than {MIN_LUCK_5STAR} scored 5★.")
@@ -1707,38 +1724,44 @@ def render_game(cfg: GameConfig, path: Path):
     render_executive_summary(display_df, cfg, pity_history)
 
     block_label("Detailed Analysis")
-    st.caption("Choose an analysis group, then open a tab to view its charts and data details.")
-    # Two levels: a few groups on top, the individual analyses as sub-tabs inside each group.
+    st.caption("Read left to right: how much you pulled, how long each 5★ took, whether that was lucky, and what you got.")
+    # Two levels: one question per group, the analyses that answer it as sub-tabs (headline view first).
     groups = [
-        ("Overview", [
-            ("Total Pulls", insight_total_pull),
-            ("Banner", insight_banner_performance),
-            ("Timeline", insight_timeline),
-            ("Recap", insight_recap),
+        ("Activity", "How much did you pull, and when?", [
+            ("Totals & Progress", insight_total_pull),
+            ("Monthly Activity", insight_timeline),
+            ("Period Recap", insight_recap),
         ]),
-        ("Pity", [
-            ("5★ Pity", insight_pity_distribution),
-            ("Hazard Rate", insight_hazard_rate),
-            ("4★ Pity", insight_pity_4),
+        ("Pity", "How many pulls did each rare item take?", [
+            ("5★ Pity Spread", insight_pity_distribution),
+            ("Chance per Pull", insight_hazard_rate),
+            ("5★ Timeline", insight_pity_timeline),
+            ("4★ Pity Spread", insight_pity_4),
         ]),
-        ("Luck & 50-50", [
+        ("Luck", "Were those results better or worse than the expected rates?", [
             ("Luck Score", insight_luck_score),
+            ("50-50 Results", insight_win_lose),
+            ("Banner Comparison", insight_banner_performance),
             ("Actual vs Expected", insight_expected_vs_actual),
-            ("Rolling Efficiency", insight_rolling_efficiency),
-            ("50-50", insight_win_lose),
-            ("Pity Timeline", insight_pity_timeline),
+            ("Pity Trend", insight_rolling_efficiency),
         ]),
-        ("Items & History", [
-            ("Top Items", insight_top_items),
-            ("Latest 5★", insight_latest_5star),
-            ("History", insight_pull_history),
+        ("Collection", "What did you get?", [
+            ("Most Obtained", insight_top_items),
+            ("Recent 5★", insight_latest_5star),
+            ("Full History", insight_pull_history),
         ]),
     ]
-    for group_tab, (_, views) in zip(st.tabs([name for name, _ in groups]), groups):
+    for group_tab, (_, question, views) in zip(st.tabs([g[0] for g in groups]), groups):
         with group_tab:
+            st.caption(question)
             for sub_tab, (_, view) in zip(st.tabs([name for name, _ in views]), views):
                 with sub_tab:
-                    view(pity_history if view is insight_hazard_rate else display_df, cfg, k)
+                    if view is insight_hazard_rate:
+                        view(pity_history, cfg, k)
+                    elif view is insight_rolling_efficiency:
+                        view(display_df, cfg, k, pity_history)
+                    else:
+                        view(display_df, cfg, k)
 
     _, download_col = st.columns([4, 1])
     with download_col:
@@ -1756,6 +1779,11 @@ def render_game(cfg: GameConfig, path: Path):
 # ============================================================================
 # Main app
 # ============================================================================
+# the dashboard is dark: use the dark steps of the banner colours
+GAMES = {key: replace(cfg, banner_colors={b: DARK_STEPS.get(c, c) for b, c in cfg.banner_colors.items()})
+         for key, cfg in GAMES.items()}
+
+
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--gi-data", type=str, default=None, help="Genshin Impact data_clean CSV")
@@ -1773,10 +1801,8 @@ def main():
     }
 
     html_sidebar('<div class="gx-sidebar-brand">'
-        '<div class="gx-sidebar-mark">Personal analytics</div>'
         '<div class="gx-sidebar-name">Gacha Analytics</div>'
         '<div class="gx-sidebar-caption">Pull history, pity, banner performance, and account comparisons.</div>'
-        '<div class="gx-sidebar-caption">Data processed from your StarDB export.</div>'
         '</div>')
     html_sidebar('<div class="gx-side-section">Workspace</div>')
     game = st.sidebar.radio(
