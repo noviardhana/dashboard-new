@@ -1,4 +1,4 @@
-Pipeline run 2027-01-02 14:10:59 UTC: all --no-sync
+Pipeline run 2027-01-02 14:57:18 UTC: all --no-sync
 Games: gi, hsr | stages: fetch, preprocess, analytics, sync
 
 $ python -m pipeline fetch --game gi
@@ -39,16 +39,16 @@ Done. Next, run: python -m pipeline preprocess --games hsr
 
 $ python -m pipeline preprocess --game gi
 Detected accounts:
-  - main: uid=887284572, pulls=5095 (stardb-export-30-12-2026.json)
-  - account2: uid=1817478961, pulls=100 (stardb-export-30-12-2026.json)
-  - account3: uid=885766583, pulls=283 (stardb-export-30-12-2026.json)
+  - main: uid=887284572, pulls=5118 (stardb-export-2-1-2027.json)
+  - account2: uid=1817478961, pulls=100 (stardb-export-2-1-2027.json)
+  - account3: uid=885766583, pulls=283 (stardb-export-2-1-2027.json)
 
-Total rows: 5,478
-Time range: 2023-05-26 04:43:22 -> 2026-12-30 04:22:53 (Asia/Jakarta)
+Total rows: 5,501
+Time range: 2023-05-26 04:43:22 -> 2027-01-02 03:54:08 (Asia/Jakarta)
 banner_type
-Character Event    3503
+Character Event    3520
 Weapon Event       1050
-Standard            885
+Standard            891
 Beginners            40
 
 Output file saved to: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_gi.csv
@@ -56,21 +56,21 @@ Achievements: 1,918 of 1,923 -> /home/runner/work/dashboard-new/dashboard-new/da
 
 $ python -m pipeline preprocess --game hsr
 Detected accounts:
-  - main: uid=834067799, pulls=4384 (stardb-export-30-12-2026.json)
-  - account2: uid=839841912, pulls=955 (stardb-export-30-12-2026.json)
+  - main: uid=834067799, pulls=4399 (stardb-export-2-1-2027.json)
+  - account2: uid=839841912, pulls=970 (stardb-export-2-1-2027.json)
 
-Total rows: 5,339
-Time range: 2024-05-09 20:57:03 -> 2026-12-30 04:18:58 (Asia/Jakarta)
+Total rows: 5,369
+Time range: 2024-05-09 20:57:03 -> 2027-01-02 19:08:08 (Asia/Jakarta)
 banner_type
-Character Event            3275
-Standard                    981
-Light Cone Event            725
+Character Event            3291
+Standard                    987
+Light Cone Event            733
 Collab Character Event      192
 Beginners                   100
 Collab Light Cone Event      66
 
 Output file saved to: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_hsr.csv
-Achievements: 1,781 of 2,024 -> /home/runner/work/dashboard-new/dashboard-new/data/achievements_hsr.csv
+Achievements: 1,790 of 2,024 -> /home/runner/work/dashboard-new/dashboard-new/data/achievements_hsr.csv
 
 $ python -m pipeline analytics --game gi
 Reading: /home/runner/work/dashboard-new/dashboard-new/data/data_clean_gi.csv

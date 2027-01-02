@@ -3587,6 +3587,23 @@ gi,main,887284572,Character Event,,3182,2026-12-27 03:45:16,13303,Black Tassel,w
 gi,main,887284572,Character Event,,3183,2026-12-28 06:44:56,15304,Slingshot,weapon,3,,5,39,,True,1798412760000081372,2026-12-28,2026-12,False,False,True
 gi,main,887284572,Character Event,,3184,2026-12-29 03:09:13,15302,Sharpshooter's Oath,weapon,3,,6,40,,True,1798488360000017872,2026-12-29,2026-12,False,False,True
 gi,main,887284572,Character Event,,3185,2026-12-30 04:22:53,15302,Sharpshooter's Oath,weapon,3,,7,41,,True,1798578360000033472,2026-12-30,2026-12,False,False,True
+gi,main,887284572,Character Event,,3186,2026-12-31 11:51:52,12301,Ferrous Shadow,weapon,3,,8,42,,True,1798689960000185872,2026-12-31,2026-12,False,False,True
+gi,main,887284572,Character Event,,3187,2027-01-01 03:40:41,11405,Lion's Roar,weapon,4,9,9,43,Lose,True,1798747560000987072,2027-01-01,2027-01,False,True,False
+gi,main,887284572,Character Event,,3188,2027-01-01 03:40:49,14301,Magic Guide,weapon,3,,1,44,,True,1798747560000989172,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3189,2027-01-01 03:40:54,12301,Ferrous Shadow,weapon,3,,2,45,,True,1798747560000989972,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3190,2027-01-01 03:40:58,14301,Magic Guide,weapon,3,,3,46,,True,1798747560000991572,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3191,2027-01-01 03:41:03,14301,Magic Guide,weapon,3,,4,47,,True,1798747560000994572,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3192,2027-01-01 03:41:10,14301,Magic Guide,weapon,3,,5,48,,True,1798747560000996172,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3193,2027-01-01 04:51:51,15302,Sharpshooter's Oath,weapon,3,,6,49,,True,1798751160000568472,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3194,2027-01-01 04:51:59,12305,Debate Club,weapon,3,,7,50,,True,1798751160000569372,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3195,2027-01-01 04:52:05,12301,Ferrous Shadow,weapon,3,,8,51,,True,1798751160000569972,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3196,2027-01-01 04:52:11,14304,Emerald Orb,weapon,3,,9,52,,True,1798751160000570872,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3197,2027-01-01 06:59:28,10000043,Sucrose,character,4,10,10,53,Guaranteed,True,1798758360000694872,2027-01-01,2027-01,False,True,False
+gi,main,887284572,Character Event,,3198,2027-01-01 06:59:45,11301,Cool Steel,weapon,3,,1,54,,True,1798758360000698272,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3199,2027-01-01 07:00:38,11306,Skyrider Sword,weapon,3,,2,55,,True,1798761960000008172,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3200,2027-01-01 08:18:50,11301,Cool Steel,weapon,3,,3,56,,True,1798765560000247372,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3201,2027-01-01 08:18:58,11306,Skyrider Sword,weapon,3,,4,57,,True,1798765560000248772,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Character Event,,3202,2027-01-02 03:54:08,14403,Sacrificial Fragments,weapon,4,5,5,58,Lose,True,1798833960000199872,2027-01-02,2027-01,False,True,False
 gi,main,887284572,Standard,,1,2023-05-26 04:43:22,14304,Emerald Orb,weapon,3,,1,1,,False,0,2023-05-26,2023-05,False,False,True
 gi,main,887284572,Standard,,2,2023-05-26 04:43:35,11306,Skyrider Sword,weapon,3,,2,2,,False,1,2023-05-26,2023-05,False,False,True
 gi,main,887284572,Standard,,3,2023-05-26 04:43:47,12302,Bloodtainted Greatsword,weapon,3,,3,3,,False,2,2023-05-26,2023-05,False,False,True
@@ -4428,6 +4445,12 @@ gi,main,887284572,Standard,,838,2026-12-16 09:32:35,15304,Slingshot,weapon,3,,8,
 gi,main,887284572,Standard,,839,2026-12-16 10:55:58,12305,Debate Club,weapon,3,,9,30,,True,1797390360026562572,2026-12-16,2026-12,False,False,True
 gi,main,887284572,Standard,,840,2026-12-21 04:32:17,10000064,Yun Jin,character,4,10,10,31,,True,1797800760000138672,2026-12-21,2026-12,False,True,False
 gi,main,887284572,Standard,,841,2026-12-25 04:12:44,15403,Sacrificial Bow,weapon,4,1,1,32,,True,1798146360000025072,2026-12-25,2026-12,False,True,False
+gi,main,887284572,Standard,,842,2026-12-31 12:38:34,11302,Harbinger of Dawn,weapon,3,,1,33,,True,1798693560000156072,2026-12-31,2026-12,False,False,True
+gi,main,887284572,Standard,,843,2027-01-01 03:41:17,11302,Harbinger of Dawn,weapon,3,,2,34,,True,1798747560000998772,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Standard,,844,2027-01-01 03:41:21,11301,Cool Steel,weapon,3,,3,35,,True,1798747560001000672,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Standard,,845,2027-01-01 03:41:26,11302,Harbinger of Dawn,weapon,3,,4,36,,True,1798747560001001172,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Standard,,846,2027-01-01 03:41:31,11301,Cool Steel,weapon,3,,5,37,,True,1798747560001002172,2027-01-01,2027-01,False,False,True
+gi,main,887284572,Standard,,847,2027-01-01 03:41:36,11306,Skyrider Sword,weapon,3,,6,38,,True,1798747560001004272,2027-01-01,2027-01,False,False,True
 gi,main,887284572,Weapon Event,,1,2023-09-03 00:39:26,12301,Ferrous Shadow,weapon,3,,1,1,,False,0,2023-09-03,2023-09,False,False,True
 gi,main,887284572,Weapon Event,,2,2023-09-03 00:39:36,11302,Harbinger of Dawn,weapon,3,,2,2,,False,1,2023-09-03,2023-09,False,False,True
 gi,main,887284572,Weapon Event,,3,2023-09-03 00:39:45,11302,Harbinger of Dawn,weapon,3,,3,3,,False,2,2023-09-03,2023-09,False,False,True
